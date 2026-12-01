@@ -35,6 +35,8 @@ const FdeWorkshopPage = lazy(() => import('./components/FdeWorkshopPage').then((
 const ApidsStoryLandingPage = lazy(() => import('./components/landing/ApidsStoryLandingPage').then((module) => ({ default: module.ApidsStoryLandingPage })));
 const ApidaStoryLandingPage = lazy(() => import('./components/landing/ApidaStoryLandingPage').then((module) => ({ default: module.ApidaStoryLandingPage })));
 const FdeStoryLandingPage = lazy(() => import('./components/landing/FdeStoryLandingPage').then((module) => ({ default: module.FdeStoryLandingPage })));
+const InboundApidsLandingPage = lazy(() => import('./components/inbound/InboundApidsLandingPage').then((module) => ({ default: module.InboundApidsLandingPage })));
+const InboundApidaLandingPage = lazy(() => import('./components/inbound/InboundApidaLandingPage').then((module) => ({ default: module.InboundApidaLandingPage })));
 import { LandingThankYouPage } from './components/landing/LandingThankYouPage';
 const TrackingDashboard = lazy(() => import('./components/dashboard/TrackingDashboard').then((module) => ({ default: module.TrackingDashboard })));
 
@@ -128,7 +130,9 @@ function App() {
       activePage.startsWith('lp-apida') ||
       activePage.startsWith('lp-apids') ||
       activePage.startsWith('lp-fde') ||
-      activePage === 'lp-thank-you'
+      activePage === 'lp-thank-you' ||
+      activePage === 'inbound-apida' ||
+      activePage === 'inbound-apids'
     ) {
       ensureGoogleTagLoaded();
     }
@@ -532,6 +536,28 @@ function App() {
         <FdeStoryLandingPage
           onNavigateHome={() => navigateToPage('home')}
           onRegistrationSuccess={() => navigateToPage('lp-fde-thank-you')}
+        />
+      </Suspense>
+    );
+  }
+
+  if (activePage === 'inbound-apids') {
+    return (
+      <Suspense fallback={<div className="route-loading" aria-label="Loading page content" />}>
+        <InboundApidsLandingPage
+          onNavigateHome={() => navigateToPage('home')}
+          onRegistrationSuccess={() => navigateToPage('lp-apids-thank-you')}
+        />
+      </Suspense>
+    );
+  }
+
+  if (activePage === 'inbound-apida') {
+    return (
+      <Suspense fallback={<div className="route-loading" aria-label="Loading page content" />}>
+        <InboundApidaLandingPage
+          onNavigateHome={() => navigateToPage('home')}
+          onRegistrationSuccess={() => navigateToPage('lp-apida-thank-you')}
         />
       </Suspense>
     );

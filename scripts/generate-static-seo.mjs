@@ -89,6 +89,8 @@ const generatedRoutes = [
   '/lp/apids',
   '/lp/apida',
   '/lp/fde',
+  '/inbound/apids',
+  '/inbound/apida',
   '/lp/apida/thank-you',
   '/lp/apids/thank-you',
   '/lp/fde/thank-you',

@@ -119,6 +119,8 @@ export const getPageFromPath = (pathname: string): string => {
   if (normalizedPath === '/lp/apids' || normalizedPath === '/lp/apids/') return 'lp-apids';
   if (normalizedPath === '/lp/apida' || normalizedPath === '/lp/apida/') return 'lp-apida';
   if (normalizedPath === '/lp/fde' || normalizedPath === '/lp/fde/') return 'lp-fde';
+  if (normalizedPath === '/inbound/apids' || normalizedPath === '/inbound/apids/') return 'inbound-apids';
+  if (normalizedPath === '/inbound/apida' || normalizedPath === '/inbound/apida/') return 'inbound-apida';
   if (normalizedPath === '/lp/apida/thank-you' || normalizedPath === '/lp/apida/thanks-you') return 'lp-apida-thank-you';
   if (normalizedPath === '/lp/apids/thank-you' || normalizedPath === '/lp/apids/thanks-you') return 'lp-apids-thank-you';
   if (normalizedPath === '/lp/fde/thank-you' || normalizedPath === '/lp/fde/thanks-you') return 'lp-fde-thank-you';
@@ -146,6 +148,8 @@ export const getPathFromPage = (pageId: string) => {
   if (pageId === 'lp-apids') return '/lp/apids/';
   if (pageId === 'lp-apida') return '/lp/apida/';
   if (pageId === 'lp-fde') return '/lp/fde/';
+  if (pageId === 'inbound-apids') return '/inbound/apids/';
+  if (pageId === 'inbound-apida') return '/inbound/apida/';
   if (pageId === 'lp-apida-thank-you') return '/lp/apida/thank-you/';
   if (pageId === 'lp-apids-thank-you') return '/lp/apids/thank-you/';
   if (pageId === 'lp-fde-thank-you') return '/lp/fde/thank-you/';

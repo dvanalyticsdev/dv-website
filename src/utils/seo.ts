@@ -223,6 +223,20 @@ const basePages: Record<string, { title: string; description: string; image?: st
     image: '/fde-training-banner.png',
     noindex: true,
   },
+  'inbound-apids': {
+    title: 'Industrial Data Science & AI Program (APIDS) | DV Analytics',
+    description:
+      'Master Industrial Data Science with Cloud AI Deployment. Classroom training in Bangalore & Bhubaneswar + Live Online Pan-India. 100% Placement Support.',
+    image: '/courses-poster/APIDS.png',
+    noindex: true,
+  },
+  'inbound-apida': {
+    title: 'Advance Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA) | DV Analytics',
+    description:
+      'Master Industrial Data Analytics, Power BI, SQL, Predictive Analytics & Business Intelligence with Live Mentorship and Placement Support.',
+    image: '/apida-training-banner.png',
+    noindex: true,
+  },
   'lp-apida-thank-you': {
     title: 'Thank You for Registering - APIDA | DV Analytics',
     description: "You're all set! Your registration for the Advance Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA) has been received. Our career advisor will reach out shortly.",
