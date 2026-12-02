@@ -45,6 +45,766 @@ export interface BlogPost {
 
 export const blogsData: BlogPost[] = [
   {
+    "id": "blog-46",
+    "title": "AI Agent vs Chatbot vs Workflow: What Is the Difference?",
+    "excerpt": "Chatbot, workflow or AI agent? A clear comparison of who chooses the steps, cost, risk and when to use each.",
+    "date": "November 26, 2026",
+    "author": "DV Editorial Team",
+    "image": "/blogs/gen_ai_vs_traditional_ds.jpg",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Who Chooses the Steps?",
+        "text": "The difference is who chooses the steps. In a chatbot, you ask and it answers. In a workflow, a developer fixes the steps in advance. In an AI agent, the model chooses the steps itself while it runs.",
+        "flowSteps": [
+          {
+            "step": "1",
+            "title": "Chatbot",
+            "desc": "You ask, it answers"
+          },
+          {
+            "step": "2",
+            "title": "Workflow",
+            "desc": "Developer fixes the steps"
+          },
+          {
+            "step": "3",
+            "title": "AI Agent",
+            "desc": "The model picks the steps"
+          }
+        ],
+        "caption": "Who chooses the steps? Chatbot, workflow, AI agent"
+      },
+      {
+        "heading": "What Is a Chatbot?",
+        "text": "A chatbot talks with you in text. You send a message and it replies. A simple chatbot follows scripted rules. A modern one is powered by an LLM and can answer in natural language.",
+        "para2": "A basic chatbot does not take actions in other systems. It gives answers. If you ask \"where is my order?\", it can explain how to check, but it cannot look up your order unless it is connected to a tool."
+      },
+      {
+        "heading": "What Is a Workflow?",
+        "text": "A workflow is a fixed series of steps, where some steps may use an LLM. A developer decides the order in advance.",
+        "para2": "Example: a support-ticket workflow.",
+        "list": [
+          "1. Read the incoming email.",
+          "2. Ask the LLM to label it: billing, technical or other.",
+          "3. Send it to the matching team.",
+          "4. Draft a reply for a human to approve."
+        ],
+        "extra": "The LLM does useful work, but the path never changes. That makes it predictable, cheap and easy to test."
+      },
+      {
+        "heading": "What Is an AI Agent?",
+        "text": "An agent is given a goal and a set of tools, and it decides which steps to take. It runs a loop: think, act, observe, repeat. Different requests can take completely different paths.",
+        "para2": "Example: \"Find out why last week's sales dropped.\" The agent might query the database, notice one region fell, check the website error log, then look at a competitor's price change. No developer wrote that exact path."
+      },
+      {
+        "heading": "Side-by-Side Comparison",
+        "table": {
+          "headers": ["", "Chatbot", "Workflow", "AI agent"],
+          "rows": [
+            ["Who chooses the steps?", "You, one question at a time", "A developer, in advance", "The model, while it runs"],
+            ["Uses tools?", "Usually not", "Yes, in a fixed order", "Yes, in any order it picks"],
+            ["Predictable?", "Mostly", "Very", "Less"],
+            ["Cost per task", "Low", "Low to medium", "Medium to high"],
+            ["Easy to test?", "Easy", "Easy", "Harder"],
+            ["Best for", "Questions and answers", "Repeatable, known processes", "Open-ended problems"]
+          ]
+        }
+      },
+      {
+        "heading": "A Travel Example for All Three",
+        "list": [
+          "Chatbot: you ask \"What is the best time to visit Goa?\" and it answers from general knowledge.",
+          "Workflow: you submit dates and a budget. A fixed pipeline searches flights, then hotels, then emails you a summary.",
+          "Agent: you say \"Plan a four-day Goa trip under ₹30,000, and change it if hotels are too expensive.\" It searches, compares, adjusts the plan and explains the choices."
+        ]
+      },
+      {
+        "heading": "Which One Should You Choose?",
+        "text": "Ask three questions:",
+        "list": [
+          "1. Do I know the steps in advance? If yes, use a workflow.",
+          "2. Does the task only need an answer? If yes, a chatbot or a single prompt is enough.",
+          "3. Do the steps depend on what is found along the way? If yes, consider an agent."
+        ],
+        "extra": "Many production systems are mixtures: a workflow with one agent step inside it for the unpredictable part."
+      },
+      {
+        "heading": "Why Do People Say \"Agent\" for Everything?",
+        "text": "The word is popular, so many products that are really workflows get called agents. A useful test is simple: if the order of steps was written by a developer, it is a workflow. If the model decides the order at runtime, it is an agent.",
+        "para2": "Neither is better by default. A reliable workflow beats a flaky agent for a task you understand well."
+      },
+      {
+        "heading": "What Are the Trade-Offs of Using an Agent?",
+        "list": [
+          "Flexibility: agents handle new situations that you did not plan for.",
+          "Cost: each loop is another model call, so tasks cost more and take longer.",
+          "Reliability: more freedom means more ways to go wrong.",
+          "Testing: the same input may take different paths, so you need test sets and logs."
+        ]
+      },
+      {
+        "heading": "How Can You Start Safely?",
+        "text": "Begin with a single prompt. If that is not enough, build a workflow. Add an agent step only where fixed rules clearly fail. Put limits on each agent: a maximum number of steps, a short tools list, and human approval for risky actions."
+      },
+      {
+        "heading": "FAQ",
+        "list": [
+          "Is ChatGPT a chatbot or an agent? It is mainly a chatbot. When it uses tools such as search or code and picks its own steps, it behaves like an agent.",
+          "Can a workflow contain an agent? Yes. Many real systems use a workflow for the known parts and an agent for the open-ended part.",
+          "Are agents always better than workflows? No. Use a workflow when you can write down the steps. It is cheaper and more predictable."
+        ],
+        "extra": "Want to build chatbots, workflows and agents yourself? DV Analytics trains you to build all three and choose the right one for each problem, step by step, with expert mentors. For admissions, call +91-8095881188 or email info@dvanalyticsmds.com."
+      }
+    ]
+  },
+  {
+    "id": "blog-45",
+    "title": "What Is MCP (Model Context Protocol)? Explained With a Simple Example",
+    "excerpt": "MCP (Model Context Protocol) connects AI apps to tools in one standard way. Learn how it works with a simple example.",
+    "date": "November 19, 2026",
+    "author": "DV Editorial Team",
+    "image": "/blogs/2o26_techstack.jpg",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Introduction to Model Context Protocol (MCP)",
+        "text": "MCP, the Model Context Protocol, is an open standard that lets AI applications connect to tools and data sources in one common way. Instead of writing a custom connection for every app, you build one MCP server and any MCP-compatible AI can use it."
+      },
+      {
+        "heading": "What Problem Does MCP Solve?",
+        "text": "AI models become more useful when they can reach your tools: your files, your calendar, your database, your company apps. Before a standard existed, every AI product needed its own custom code for every tool. Ten AI apps and ten tools meant up to a hundred separate connections.",
+        "para2": "MCP replaces that with a shared language. Each tool is wrapped once as an MCP server. Each AI app speaks MCP once. They can then work together."
+      },
+      {
+        "heading": "The \"USB-C for AI\" Idea",
+        "text": "A good way to remember MCP is the USB-C port. Before USB-C, every device had its own charger. With a common port, one cable works with many devices. MCP is the common port between AI apps and the things they need to use."
+      },
+      {
+        "heading": "How Does MCP Work?",
+        "text": "MCP has three roles:",
+        "table": {
+          "headers": ["Role", "What it is", "Example"],
+          "rows": [
+            ["Host", "The AI application the user talks to", "A chat app or coding assistant"],
+            ["Client", "The part inside the host that talks MCP", "Built into the app"],
+            ["Server", "A small program that exposes tools and data", "A server for your calendar or database"]
+          ]
+        },
+        "para2": "The flow is simple:",
+        "list": [
+          "1. The host connects to an MCP server and asks what it offers.",
+          "2. The server replies with a list of tools and resources, each with a description.",
+          "3. The model decides when a tool is useful and asks the host to call it.",
+          "4. The server runs the action and returns the result."
+        ]
+      },
+      {
+        "heading": "What Can an MCP Server Offer?",
+        "list": [
+          "Tools: actions the model can call, such as \"create_event\" or \"run_query\".",
+          "Resources: data the model can read, such as a file or a record.",
+          "Prompts: ready-made prompt templates the user can pick."
+        ]
+      },
+      {
+        "heading": "A Simple Example",
+        "text": "Suppose you want your AI assistant to read your notes folder.",
+        "list": [
+          "1. You run a \"notes\" MCP server that exposes two tools: list_notes and read_note.",
+          "2. You connect your AI app to that server.",
+          "3. You ask: \"Summarise my meeting notes from Monday.\"",
+          "4. The model calls list_notes, finds Monday's file, calls read_note, and writes the summary."
+        ],
+        "extra": "You did not teach the AI app anything about your folder. The server described its tools, and the model used them."
+      },
+      {
+        "heading": "MCP vs Normal Tool Calling",
+        "table": {
+          "headers": ["", "Normal tool calling", "MCP"],
+          "rows": [
+            ["Where tools are defined", "Inside each app's code", "In a separate server"],
+            ["Reuse across apps", "Rewrite for each app", "One server works with many apps"],
+            ["Discovery", "Fixed list", "App asks the server what it offers"],
+            ["Best for", "A small app with a few tools", "Sharing tools across many AI apps"]
+          ]
+        },
+        "extra": "MCP does not replace tool calling. It standardises how tools are described and connected."
+      },
+      {
+        "heading": "How Do You Build a Simple MCP Server?",
+        "text": "The official SDKs for Python and TypeScript make this short. A basic server has these steps:",
+        "list": [
+          "1. Install the SDK.",
+          "2. Create a server and give it a name.",
+          "3. Write a normal function, for example one that reads a file.",
+          "4. Mark it as a tool and add a clear description.",
+          "5. Run the server and connect your AI app to it."
+        ],
+        "extra": "The description matters most. The model reads it to decide when to use the tool, so write it as if explaining to a new colleague."
+      },
+      {
+        "heading": "What Should You Watch Out For?",
+        "text": "MCP gives AI access to real systems, so security is important.",
+        "list": [
+          "Only connect servers you trust. A server can see what you send it, and can return harmful instructions.",
+          "Give the least access needed. A notes tool should not be able to delete files unless required.",
+          "Ask for approval on risky actions. Sending messages or changing data should need a human yes.",
+          "Watch for prompt injection. Text returned by a tool can try to trick the model. Treat tool output as untrusted data."
+        ]
+      },
+      {
+        "heading": "Who Uses MCP?",
+        "text": "Anthropic introduced MCP as an open standard in late 2024, and many AI tools and developer platforms have added support since. Check the official documentation for the current list of supported apps, because it changes often."
+      },
+      {
+        "heading": "When Should You Use MCP?",
+        "text": "Use MCP when you want the same tools to work in several AI apps, or when you want to let users add their own tools. If you are building one small app with one or two tools, plain tool calling may be simpler."
+      },
+      {
+        "heading": "FAQ",
+        "list": [
+          "Is MCP only for one company's AI? No. It is an open standard, and the idea is that any app can support it.",
+          "Do I need to code to use MCP? To use existing servers, often not; many apps let you add one through settings. To build your own, you need basic Python or TypeScript.",
+          "Is MCP the same as an API? No. An API is how one program talks to a service. MCP is a standard way for AI apps to discover and use tools, and a server often calls an API behind the scenes."
+        ],
+        "extra": "Want to build your own MCP server? DV Analytics trains you to connect AI apps to real tools and data with MCP, step by step, with expert mentors. For admissions, call +91-8095881188 or email info@dvanalyticsmds.com."
+      }
+    ]
+  },
+  {
+    "id": "blog-44",
+    "title": "Prompt Engineering That Works: 10 Patterns With Examples",
+    "excerpt": "10 prompt engineering patterns with before and after examples, plus a simple prompt template you can reuse.",
+    "date": "November 12, 2026",
+    "author": "DV Editorial Team",
+    "image": "/blogs/learngen&agentic_ai.jpg",
+    "readTime": "6 min read",
+    "sections": [
+      {
+        "heading": "What Is Prompt Engineering?",
+        "text": "Good prompt engineering means giving the model clear instructions, the right context and an example of what you want. Most weak AI answers come from vague prompts, not weak models. These ten patterns fix the most common problems.",
+        "para2": "A prompt is the text you send to an LLM. Prompt engineering is the skill of writing prompts that reliably give useful output. It is less about tricks and more about being clear: what you want, for whom, in what format, with what information."
+      },
+      {
+        "heading": "10 Prompt Engineering Patterns That Work",
+        "subsections": [
+          {
+            "subheading": "1. Be specific about the task",
+            "paragraphs": [
+              "Vague: \"Write about our course.\"",
+              "Better: \"Write a 100-word announcement for a 12-week data analytics course for working professionals. Mention evening classes and live projects.\"",
+              "The model fills every gap you leave. The fewer gaps, the closer the result."
+            ]
+          },
+          {
+            "subheading": "2. Give the model a role",
+            "paragraphs": [
+              "Starting with a role sets the tone and the level of detail.",
+              "\"You are a senior data engineer explaining to a beginner. Explain what a data pipeline is.\"",
+              "A role is not magic, but it helps the model choose vocabulary and depth."
+            ]
+          },
+          {
+            "subheading": "3. Provide the context",
+            "paragraphs": [
+              "The model only knows what is in the prompt and its training. If the answer depends on your data, include it.",
+              "\"Using the policy below, answer the customer's question. Policy: [paste text]. Question: [paste question].\""
+            ]
+          },
+          {
+            "subheading": "4. Show examples (few-shot prompting)",
+            "paragraphs": [
+              "Examples teach format and style faster than a description.",
+              "\"Classify the review as Positive, Negative or Neutral. Review: 'Delivery was late.' -> Negative | Review: 'Works exactly as described.' -> Positive | Review: 'It arrived on Tuesday.' ->\"",
+              "Two or three good examples usually beat a long explanation."
+            ]
+          },
+          {
+            "subheading": "5. Ask for a specific format",
+            "paragraphs": [
+              "Tell the model the exact shape of the output.",
+              "\"Return the answer as a table with columns: Task, Owner, Due date.\"",
+              "For code or other programs, ask for JSON with named fields. This makes the output easy to use in the next step."
+            ]
+          },
+          {
+            "subheading": "6. Break big tasks into steps",
+            "paragraphs": [
+              "One long request often gives a messy result. Splitting it gives better results.",
+              "Instead of \"Research, outline and write a report\", do three prompts: first list the key points, then make an outline, then write each section."
+            ]
+          },
+          {
+            "subheading": "7. Ask the model to think step by step",
+            "paragraphs": [
+              "For maths, logic and planning, asking for reasoning improves accuracy.",
+              "\"Work through this step by step, then give the final answer on a new line starting with 'Answer:'.\"",
+              "Some newer models reason internally and do not need this, but it still helps on weaker or smaller models."
+            ]
+          },
+          {
+            "subheading": "8. Set limits and rules",
+            "paragraphs": [
+              "Say what the model must and must not do.",
+              "\"Answer only from the text provided. If the answer is not there, reply 'I don't know'. Keep it under 80 words.\"",
+              "Limits reduce made-up answers and keep outputs the right length."
+            ]
+          },
+          {
+            "subheading": "9. Ask the model to check itself",
+            "paragraphs": [
+              "A second pass often catches errors.",
+              "\"Review your answer for mistakes. List any claims that are not supported by the text, then give a corrected version.\"",
+              "This costs one more call, but it is worth it for important outputs."
+            ]
+          },
+          {
+            "subheading": "10. Iterate with small changes",
+            "paragraphs": [
+              "Treat the first prompt as a draft. Run it on a few real inputs, see where it fails, and change one thing at a time. Keep a record of versions so you know what helped."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Before and After: A Full Example",
+        "text": "Weak prompt: \"Summarise this email.\"",
+        "para2": "Strong prompt: \"You are an assistant for a busy manager. Summarise the email below in three bullet points: the main request, the deadline, and the action I need to take. If there is no deadline, write 'None'. Email: [paste email]\"",
+        "para3": "The strong prompt names the audience, the format, the fields and a rule for missing data."
+      },
+      {
+        "heading": "A Simple Prompt Template",
+        "table": {
+          "headers": ["Part", "What to write"],
+          "rows": [
+            ["Role", "Who the model should act as"],
+            ["Task", "What to do, in one clear sentence"],
+            ["Context", "The information it needs"],
+            ["Format", "The shape of the answer"],
+            ["Rules", "Limits, and what to do when unsure"],
+            ["Examples", "One to three samples (optional)"]
+          ]
+        }
+      },
+      {
+        "heading": "Common Mistakes",
+        "list": [
+          "Too vague: the model guesses what you meant.",
+          "Too long and mixed: several tasks in one prompt confuse the result.",
+          "No context: expecting the model to know your private data.",
+          "No testing: judging a prompt by one lucky answer.",
+          "Hidden instructions: important rules buried in the middle of a long text."
+        ]
+      },
+      {
+        "heading": "FAQ",
+        "list": [
+          "Is prompt engineering still needed with newer models? Yes. Newer models follow instructions better, but clear context, format and rules still decide quality.",
+          "Should I use long prompts or short ones? Use as long as needed to be clear, no longer. Remove anything that does not change the output.",
+          "Can I save my best prompts? Yes. Keep a library of tested prompts, with notes on when each works best."
+        ],
+        "extra": "Want to master prompt engineering? DV Analytics trains you to write prompts that work, and test them on real tasks, step by step, with expert mentors. For admissions, call +91-8095881188 or email info@dvanalyticsmds.com."
+      }
+    ]
+  },
+  {
+    "id": "blog-43",
+    "title": "How Do AI Agents Work? The Think, Act, Observe Loop",
+    "excerpt": "See how AI agents work: the think, act, observe loop, memory, planning, and where agents go wrong. With a worked example.",
+    "date": "November 5, 2026",
+    "author": "DV Editorial Team",
+    "image": "/blogs/agenticai_career.jpg",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "What Is the Agent Loop?",
+        "text": "An AI agent works by repeating a simple loop: the model thinks about what to do next, acts by calling a tool, and observes the result. It repeats until the goal is done or it decides it cannot continue.",
+        "para2": "Almost every agent, from a small script to a large product, runs the same loop:",
+        "list": [
+          "1. Think: the LLM reads the goal and everything that has happened so far, then decides the next step.",
+          "2. Act: the agent calls a tool, such as a search or an API.",
+          "3. Observe: the tool's result is added to the conversation.",
+          "4. Repeat or finish: the model decides if more steps are needed or if it can give the final answer."
+        ],
+        "flowSteps": [
+          {
+            "step": "1",
+            "title": "Goal",
+            "desc": "From the user"
+          },
+          {
+            "step": "2",
+            "title": "Think",
+            "desc": "LLM picks next step"
+          },
+          {
+            "step": "3",
+            "title": "Act",
+            "desc": "Calls a tool"
+          },
+          {
+            "step": "4",
+            "title": "Observe",
+            "desc": "Reads the result (loops if not done)"
+          },
+          {
+            "step": "5",
+            "title": "Final Answer",
+            "desc": "Goal is met"
+          }
+        ],
+        "caption": "The agent loop: think, act, observe, repeat until the goal is met"
+      },
+      {
+        "heading": "A Worked Example, Step by Step",
+        "text": "Goal: \"Find the cheapest flight from Bengaluru to Goa this Friday and tell me if it fits a ₹6,000 budget.\"",
+        "table": {
+          "headers": ["Round", "Think", "Act", "Observe"],
+          "rows": [
+            ["1", "I need flights for Friday", "search_flights(\"BLR\", \"GOI\", \"Friday\")", "Three results with prices"],
+            ["2", "I should compare the prices to the budget", "calculator(cheapest, 6000)", "Cheapest is under budget"],
+            ["3", "I have enough to answer", "none", "none"]
+          ]
+        },
+        "extra": "The agent then writes the final answer. The steps were chosen by the model, not by a developer."
+      },
+      {
+        "heading": "How Does the Model \"Act\"?",
+        "text": "The model cannot run code or call an API by itself. It can only write text. So the agent software gives it a list of tools, each with a name and a description. When the model wants to use one, it writes a structured request, for example:",
+        "para2": "{\"tool\": \"search_flights\", \"arguments\": {\"from\": \"BLR\", \"to\": \"GOI\"}}",
+        "para3": "The surrounding program reads that request, runs the real function, and sends the result back to the model. This pattern is called tool calling or function calling."
+      },
+      {
+        "heading": "What Does the Agent Remember?",
+        "text": "The simplest memory is the conversation itself. Each thought, tool call and result is added to the text the model sees on the next round. This is short-term memory, and it is limited by the context window.",
+        "para2": "For longer tasks, agents also use:",
+        "list": [
+          "Summaries: older steps are compressed into a short note.",
+          "Stored memory: facts such as user preferences are saved in a database and loaded when needed.",
+          "Retrieval: relevant documents are searched and added to the prompt."
+        ]
+      },
+      {
+        "heading": "How Does the Agent Know When to Stop?",
+        "text": "The loop ends when one of these happens:",
+        "list": [
+          "The model decides the goal is met and writes a final answer.",
+          "A step limit is reached, for example a maximum of 10 rounds.",
+          "A human approval is needed and not given.",
+          "An error occurs that the agent cannot recover from."
+        ],
+        "extra": "A step limit is essential. Without it, a confused agent can loop and spend money until someone stops it."
+      },
+      {
+        "heading": "What Is Planning in an Agent?",
+        "text": "For small goals, the agent decides one step at a time. For bigger goals, it can first write a plan, then follow it. Two common styles are:",
+        "list": [
+          "ReAct: reason, act, observe, in small steps, adjusting as it goes.",
+          "Plan and execute: write the whole plan first, carry out each step, and replan only if something fails."
+        ],
+        "extra": "ReAct is flexible. Plan-and-execute is easier to inspect and often cheaper."
+      },
+      {
+        "heading": "Where Do Agents Go Wrong?",
+        "table": {
+          "headers": ["Problem", "What it looks like", "A simple fix"],
+          "rows": [
+            ["Wrong tool", "Calls a tool that does not fit", "Write clear tool descriptions"],
+            ["Looping", "Repeats the same step", "Step limit, detect repeats"],
+            ["Bad input", "Sends wrong values to a tool", "Validate arguments before running"],
+            ["Drifting", "Forgets the original goal", "Restate the goal each round"],
+            ["Risky action", "Sends an email or spends money", "Human approval for those steps"]
+          ]
+        }
+      },
+      {
+        "heading": "How Do You Build One?",
+        "text": "You do not need a large framework to learn this. A minimal agent is a loop of about twenty lines:",
+        "list": [
+          "1. Send the goal, the tools list and the history to the LLM.",
+          "2. If the reply asks for a tool, run it and add the result to the history.",
+          "3. If the reply is a final answer, stop.",
+          "4. Stop after a maximum number of rounds."
+        ],
+        "extra": "Once that works, frameworks such as LangGraph add structure: named steps, branching, saved state and human approval points."
+      },
+      {
+        "heading": "How Do You Know Your Agent Is Working?",
+        "text": "Log every round: the thought, the tool, the arguments and the result. When something goes wrong, the log shows exactly which step failed. Tools such as LangSmith do this for you. Also keep a small test set of tasks with known good outcomes and run it after every change."
+      },
+      {
+        "heading": "FAQ",
+        "list": [
+          "Is the agent loop the same in every framework? The idea is the same. Frameworks differ in how they structure the steps and store state.",
+          "Does an agent need to be smart to work? A strong model helps, but good tools and clear instructions matter just as much.",
+          "How many tools should an agent have? As few as possible. Each extra tool is another thing the model can choose wrongly."
+        ],
+        "extra": "Want to build and run your own agent loop? DV Analytics trains you to build agents that think, act and observe, from scratch to deployment, step by step, with expert mentors. For admissions, call +91-8095881188 or email info@dvanalyticsmds.com."
+      }
+    ]
+  },
+  {
+    "id": "blog-42",
+    "title": "What Is a Forward Deployed Engineer (FDE)?",
+    "excerpt": "A Forward Deployed Engineer works with clients and ships real solutions. See the 5 pillars, the 7-step process and an example.",
+    "date": "October 29, 2026",
+    "author": "DV Editorial Team",
+    "image": "/blogs/fde_enterprise_ai_deployment.jpg",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "What Does \"Forward Deployed\" Mean?",
+        "text": "A Forward Deployed Engineer (FDE) is an engineer who works directly with a client, understands their real problem, and builds a working solution on the client's own data. They do not just write code. They go from the first conversation to a live product.",
+        "para2": "\"Forward deployed\" comes from the idea of sending someone to the front line. In tech, it means the engineer is placed close to the customer, in meetings, on calls or at the client's site, instead of sitting far away in an internal team.",
+        "para3": "The role became well known at data and AI companies. Their products only create value once they are fitted to a customer's messy, real situation. The FDE does that fitting."
+      },
+      {
+        "heading": "What Does an FDE Actually Do?",
+        "text": "An FDE takes a vague request and turns it into something that runs in production. A typical project follows seven steps:",
+        "list": [
+          "1. Discover: talk to the client and find the real problem.",
+          "2. Translate: turn the business need into a technical plan.",
+          "3. Design: choose the data flow, tools and approach.",
+          "4. Prototype: build a quick version and show it.",
+          "5. Deploy: put it live in the client's environment.",
+          "6. Operate: monitor it and fix issues.",
+          "7. Deliver: hand it over and show the client the result."
+        ]
+      },
+      {
+        "heading": "A Simple Example",
+        "text": "A ride-hailing company says: \"Our drivers are idle in some areas and riders wait too long in others. Fix it.\"",
+        "para2": "The request is vague, so an FDE goes further:",
+        "list": [
+          "Asks questions to learn what \"too long\" means and what the team can change.",
+          "Looks at the data: driver locations, ride requests, traffic.",
+          "Builds a live data pipeline and a model that predicts demand by area.",
+          "Shows a working dashboard to the operations team.",
+          "Deploys it so it runs reliably during rush hour, and monitors it afterwards."
+        ],
+        "extra": "The client does not get a report. They get a system that works."
+      },
+      {
+        "heading": "What Skills Does an FDE Need?",
+        "text": "An FDE combines five pillars in one person to ship a working solution:",
+        "flowSteps": [
+          {
+            "step": "1",
+            "title": "Data & Programming",
+            "desc": "Python, SQL, data"
+          },
+          {
+            "step": "2",
+            "title": "Software Eng.",
+            "desc": "APIs and apps"
+          },
+          {
+            "step": "3",
+            "title": "AI & Analytics",
+            "desc": "LLMs, RAG, agents"
+          },
+          {
+            "step": "4",
+            "title": "Deployment Eng.",
+            "desc": "Docker, CI/CD, K8s"
+          },
+          {
+            "step": "5",
+            "title": "Client Delivery",
+            "desc": "Consulting, demos"
+          }
+        ],
+        "caption": "An FDE combines five pillars in one person",
+        "table": {
+          "headers": ["Pillar", "What it means in practice"],
+          "rows": [
+            ["Data and Programming", "Write code and build pipelines that collect, clean and store data (Python, SQL, Kafka)"],
+            ["Software Engineering", "Build real, tested applications and APIs (FastAPI, React, Git)"],
+            ["AI and Analytics", "Use models and AI agents to solve the problem (LLMs, RAG, LangGraph)"],
+            ["Deployment Engineering", "Ship and run it reliably (Docker, CI/CD, Kubernetes, monitoring)"],
+            ["Client Delivery and Business Consulting", "Ask good questions, understand the business, demo, manage expectations and hand over"]
+          ]
+        },
+        "extra": "No one is perfect at all five on day one. The skill of an FDE is combining them on a single project."
+      },
+      {
+        "heading": "How Is an FDE Different From Other Tech Roles?",
+        "table": {
+          "headers": ["Role", "Main focus", "Works with the client directly?"],
+          "rows": [
+            ["Data engineer", "Data pipelines", "Rarely"],
+            ["Data scientist", "Models and analysis", "Sometimes"],
+            ["Software engineer", "Building the product", "Rarely"],
+            ["Solutions or sales engineer", "Demos and technical sales", "Yes, before the sale"],
+            ["Forward Deployed Engineer", "The full path from problem to live solution", "Yes, throughout"]
+          ]
+        },
+        "extra": "An FDE overlaps with each of these roles, but owns the whole outcome."
+      },
+      {
+        "heading": "Why Do Companies Hire FDEs?",
+        "text": "Many AI projects fail not because the technology is weak, but because it never fits the customer's real workflow or data. Someone has to bridge that gap. A person who can talk to the client and also build and ship the fix is valuable, and hard to replace with a tool."
+      },
+      {
+        "heading": "Who Can Become an FDE?",
+        "text": "You can come from software engineering, data engineering, data science or analytics. What matters is being willing to learn the missing parts: if you code but have never talked to a client, practise consulting. If you analyse data but have never deployed anything, learn Docker and CI/CD."
+      },
+      {
+        "heading": "How Do I Start?",
+        "list": [
+          "1. Learn Python, SQL and Git properly.",
+          "2. Build a small end-to-end project, from data to a deployed app.",
+          "3. Add AI: build a RAG chatbot and a simple agent.",
+          "4. Learn Docker and a CI/CD tool such as GitHub Actions.",
+          "5. Practise explaining your project to a non-technical person in five minutes."
+        ]
+      },
+      {
+        "heading": "FAQ",
+        "list": [
+          "Is an FDE a software engineer? An FDE is a software engineer plus more: data, AI, deployment and client skills.",
+          "Do FDEs travel to client sites? Sometimes. Many work remotely with the client, but the role is built around being close to them.",
+          "Can a fresher become an FDE? It is usually a step up from a first technical role, but you can start building the skills and projects now."
+        ],
+        "extra": "Want to become a Forward Deployed Engineer? DV Analytics trains you to learn the five FDE skills by building real client-style projects, step by step, with expert mentors. For admissions, call +91-8095881188 or email info@dvanalyticsmds.com."
+      }
+    ]
+  },
+  {
+    "id": "blog-41",
+    "title": "What Is RAG? A Beginner's Guide to Chatting With Your Own Data",
+    "excerpt": "RAG lets an LLM answer from your own documents. Learn how chunking, embeddings and search work, with a simple example.",
+    "date": "October 22, 2026",
+    "author": "DV Editorial Team",
+    "image": "/blogs/enterprise_rag_agentic_ai_fde.jpg",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Why Do We Need RAG?",
+        "text": "RAG stands for Retrieval-Augmented Generation. It means the system first finds the most relevant pieces of your own documents, then gives them to an LLM so it can answer using only that information.",
+        "para2": "An LLM only knows what it learned in training. It has never seen your company policies, your product manual or last week's report. If you ask about them, it may guess, and a guess can sound confident and be wrong.",
+        "para3": "RAG fixes this without retraining the model. It looks up the right text at question time and puts it in front of the model. The model then answers from that text."
+      },
+      {
+        "heading": "How Does RAG Work?",
+        "text": "RAG has two phases: preparing your data once, and answering each question.",
+        "flowSteps": [
+          {
+            "step": "1",
+            "title": "Documents",
+            "desc": "Your files"
+          },
+          {
+            "step": "2",
+            "title": "Chunks",
+            "desc": "Small pieces"
+          },
+          {
+            "step": "3",
+            "title": "Embeddings",
+            "desc": "As numbers"
+          },
+          {
+            "step": "4",
+            "title": "Search",
+            "desc": "Closest chunks"
+          },
+          {
+            "step": "5",
+            "title": "LLM Answer",
+            "desc": "From chunks"
+          }
+        ],
+        "caption": "RAG flow: documents, chunks, embeddings, search, then answer",
+        "subsections": [
+          {
+            "subheading": "Phase 1: Prepare the data (done once)",
+            "list": [
+              "1. Collect documents. PDFs, web pages, help articles, internal wikis.",
+              "2. Split into chunks. Break each document into small pieces, often a few hundred words each.",
+              "3. Create embeddings. Turn each chunk into a list of numbers that captures its meaning.",
+              "4. Store them. Save the chunks and their embeddings in a vector database."
+            ]
+          },
+          {
+            "subheading": "Phase 2: Answer a question (every time)",
+            "list": [
+              "1. Embed the question the same way.",
+              "2. Search. Find the chunks whose meaning is closest to the question.",
+              "3. Build the prompt. Put the best chunks and the question together.",
+              "4. Generate. The LLM writes an answer using those chunks."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "What Is Chunking and Why Does It Matter?",
+        "text": "If a chunk is too big, it holds a lot of unrelated text and the search becomes vague. If it is too small, it loses context and the answer may be cut in half.",
+        "para2": "A common starting point is chunks of a few hundred words with a small overlap, so a sentence at the edge appears in both neighbours. Splitting at natural breaks, such as headings and paragraphs, usually works better than cutting at a fixed length."
+      },
+      {
+        "heading": "What Is a Vector Database?",
+        "text": "A vector database stores embeddings and finds the closest ones quickly. Instead of matching exact words, it matches meaning. A question about \"refund time\" can find a paragraph titled \"How long do returns take?\" even though the words differ.",
+        "para2": "Popular options include Chroma, FAISS, Pinecone and pgvector, a PostgreSQL extension. For a first project, a local one such as Chroma is enough."
+      },
+      {
+        "heading": "A Simple Example",
+        "text": "Imagine a college has a 40-page admissions handbook. A student asks: \"What documents do I need to submit?\"",
+        "list": [
+          "1. The system searches the handbook and finds two chunks about required documents.",
+          "2. It sends those chunks and the question to the LLM with an instruction: \"Answer only from the text below. If the answer is not there, say you do not know.\"",
+          "3. The LLM replies with the list taken from the handbook, ideally with the page it came from."
+        ],
+        "extra": "The model never needed to be trained on the handbook."
+      },
+      {
+        "heading": "RAG vs Fine-Tuning: Which Should You Use?",
+        "table": {
+          "headers": ["", "RAG", "Fine-tuning"],
+          "rows": [
+            ["What it changes", "The information the model sees", "The model's own behaviour"],
+            ["Updating data", "Add or replace documents", "Train again"],
+            ["Shows sources", "Yes, easily", "Hard"],
+            ["Best for", "Answers from your documents", "Style, format, specialist tone"]
+          ]
+        },
+        "extra": "For questions about facts that change, start with RAG."
+      },
+      {
+        "heading": "Why Does RAG Still Give Wrong Answers?",
+        "text": "RAG is not magic. Most failures come from a few causes:",
+        "list": [
+          "Bad retrieval. The right chunk was never found, so the model had nothing useful.",
+          "Bad chunking. The answer was split across two chunks.",
+          "Too much text. Dumping ten loosely related chunks can confuse the model.",
+          "No guardrail. Without an instruction to stay in the text, the model fills gaps from memory."
+        ],
+        "extra": "The fix is usually in the retrieval step, not in the model. Test with a list of real questions and check what was retrieved before you check the answer."
+      },
+      {
+        "heading": "How Do You Build Your First RAG App?",
+        "list": [
+          "1. Pick a small set of documents you know well.",
+          "2. Split them into chunks with a library such as LangChain.",
+          "3. Create embeddings and store them in Chroma.",
+          "4. Write a prompt that says \"answer only from the context\".",
+          "5. Build 20 test questions with known answers and check each one."
+        ],
+        "extra": "That small project teaches you more than any amount of reading."
+      },
+      {
+        "heading": "FAQ",
+        "list": [
+          "Is RAG the same as ChatGPT with file upload? The idea is the same. File upload in a chat product is a ready-made RAG system. Building your own gives you control over chunking, search and sources.",
+          "Does RAG stop hallucinations? It reduces them a lot, but does not remove them. Asking the model to cite its sources and say \"I don't know\" helps further.",
+          "Do I need a vector database? For a few documents you can start without one. For hundreds or thousands, a vector database makes search fast."
+        ],
+        "extra": "Want to build a RAG solution? DV Analytics trains you to build a RAG chatbot that answers from your own documents, step by step, with expert mentors. For admissions, call +91-8095881188 or email info@dvanalyticsmds.com."
+      }
+    ]
+  },
+  {
     "id": "blog-40",
     "title": "How a Non Technical Graduate Can Become a Data Scientist",
     "excerpt": "A non-technical graduate can build a successful career in data science by developing programming, statistics, and practical problem-solving skills. Discover the roadmap, essential skills, salary expectations, and portfolio strategies.",

@@ -383,6 +383,7 @@ const articleSchema = (blog: BlogMeta, path: string) => ({
   '@type': 'Article',
   headline: blog.title,
   description: blog.excerpt,
+  ...(blog.keywords ? { keywords: blog.keywords } : {}),
   image: absoluteUrl(blog.image),
   datePublished: toIsoDate(blog.date),
   dateModified: toIsoDate(blog.date),
