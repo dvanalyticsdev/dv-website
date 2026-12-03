@@ -45,6 +45,108 @@ export interface BlogPost {
 
 export const blogsData: BlogPost[] = [
   {
+    "id": "blog-47",
+    "title": "Fine-Tuning vs RAG vs Prompting: Which One Should You Use?",
+    "excerpt": "Fine-tuning, RAG or prompting? A simple decision guide with examples, costs and common mistakes.",
+    "date": "December 3, 2026",
+    "author": "DV Editorial Team",
+    "image": "/blogs/ds_enhns_ai.jpg",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "What Are the Three Options?",
+        "text": "Start with prompting. If the model needs facts it does not have, add RAG. Only fine-tune when you need a consistent style, format or behaviour that prompts cannot achieve. That order is cheaper, faster and easier to change.",
+        "para2": "When a general-purpose LLM does not do exactly what you need, you have three main ways to improve it:",
+        "table": {
+          "headers": ["Option", "What you change", "Effort"],
+          "rows": [
+            ["Prompting", "The instructions and examples you send", "Low"],
+            ["RAG", "The information given to the model at question time", "Medium"],
+            ["Fine-tuning", "The model itself, by training it on examples", "High"]
+          ]
+        }
+      },
+      {
+        "heading": "What Is Prompting?",
+        "text": "Prompting means writing better instructions: a clear task, context, format and a few examples. It needs no training and no extra infrastructure. You can change it in minutes.",
+        "para2": "Use prompting to control tone, format, steps and rules. Most problems are solved here."
+      },
+      {
+        "heading": "What Is RAG?",
+        "text": "Retrieval-Augmented Generation looks up relevant text from your documents and puts it in the prompt. The model then answers from that text.",
+        "para2": "Use RAG when the answer depends on knowledge the model does not have: your policies, product details, recent news or private data. It also lets you show sources, and you can update the knowledge by editing documents."
+      },
+      {
+        "heading": "What Is Fine-Tuning?",
+        "text": "Fine-tuning continues training a model on your own examples, so its behaviour changes. You prepare many pairs of input and ideal output, and train.",
+        "para2": "Use fine-tuning when you need a very consistent style or format, when you want a smaller model to do one task well, or when prompts become too long and still do not work.",
+        "para3": "Fine-tuning is not a good way to teach a model new facts that change often. Facts learned this way are hard to update and can be recalled wrongly."
+      },
+      {
+        "heading": "A Decision Flow",
+        "list": [
+          "1. Is the problem unclear instructions or format? Improve the prompt.",
+          "2. Does the model lack the facts? Add RAG.",
+          "3. Is the model's style or behaviour still wrong after good prompts and RAG? Consider fine-tuning.",
+          "4. Do you need both facts and a special style? Combine them: RAG for facts, fine-tuning for behaviour."
+        ]
+      },
+      {
+        "heading": "Comparison by What You Need",
+        "table": {
+          "headers": ["Your need", "Best fit"],
+          "rows": [
+            ["A friendlier, shorter answer", "Prompting"],
+            ["Answers from company documents", "RAG"],
+            ["Data that changes every week", "RAG"],
+            ["Answers with sources", "RAG"],
+            ["A fixed output format every time", "Prompting, then fine-tuning if needed"],
+            ["Matching a brand voice at scale", "Fine-tuning, after trying prompts"],
+            ["Cheaper, faster model for one narrow task", "Fine-tuning"]
+          ]
+        }
+      },
+      {
+        "heading": "Examples",
+        "list": [
+          "Example 1: a college helpdesk. Students ask about fees and dates. The facts live in documents and change each year. Choose RAG, with a prompt that says \"answer only from the documents\".",
+          "Example 2: a support tone. A company wants replies in a warm, brief style. Start with a prompt and two sample replies. If it is still inconsistent across thousands of tickets, consider fine-tuning.",
+          "Example 3: tagging reviews. You must label thousands of reviews into five categories. A good prompt with examples may work. If cost is high, fine-tune a small model on labelled data."
+        ]
+      },
+      {
+        "heading": "What Does Each Option Cost?",
+        "list": [
+          "Prompting: almost nothing to start. Longer prompts use more tokens.",
+          "RAG: you pay for embeddings, storage and search, plus the longer prompts.",
+          "Fine-tuning: you pay for preparing data, training and testing, and you must repeat it when needs change. Check your provider's current pricing and limits."
+        ]
+      },
+      {
+        "heading": "What Are the Common Mistakes?",
+        "list": [
+          "Jumping to fine-tuning before trying good prompts.",
+          "Using fine-tuning to add facts that change.",
+          "Building RAG without testing whether retrieval finds the right text.",
+          "Not measuring. Without a test set, you cannot tell which option is better."
+        ]
+      },
+      {
+        "heading": "How Do You Decide With Evidence?",
+        "text": "Make a test set of 30 to 50 real questions with ideal answers. Try the plain model, then a better prompt, then RAG. Score each one. Only if scores are still too low, try fine-tuning and compare again. The numbers, not opinions, decide."
+      },
+      {
+        "heading": "FAQ",
+        "list": [
+          "Can I combine RAG and fine-tuning? Yes. A common approach is RAG for facts and a light fine-tune for style and format.",
+          "Which is cheapest to start? Prompting. Then RAG. Fine-tuning has the highest setup cost.",
+          "Does fine-tuning stop hallucinations? Not reliably. RAG with sources and a rule to say \"I don't know\" usually helps more."
+        ],
+        "extra": "Want to learn when to use RAG, fine-tuning or prompting? DV Analytics trains you to build and compare all three approaches on real data, step by step, with expert mentors. For admissions, call +91-8095881188 or email info@dvanalyticsmds.com."
+      }
+    ]
+  },
+  {
     "id": "blog-46",
     "title": "AI Agent vs Chatbot vs Workflow: What Is the Difference?",
     "excerpt": "Chatbot, workflow or AI agent? A clear comparison of who chooses the steps, cost, risk and when to use each.",
