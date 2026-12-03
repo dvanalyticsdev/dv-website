@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { googleReviewsData, GOOGLE_REVIEWS_LINK } from '../../data/googleReviewsData';
 import { CompaniesSection } from '../CompaniesSection';
 import './InboundLandingPage.css';
+import { BatchCountdownSection } from '../BatchCountdownSection';
 import { BrochureLeadModal } from '../BrochureLeadModal';
 
 export interface InboundApidaLandingPageProps {
@@ -431,42 +432,13 @@ export const InboundApidaLandingPage: React.FC<InboundApidaLandingPageProps> = (
             </div>
           </div>
 
-          {/* Full-Width 5-Step Path Card */}
-          <div className="path-card" aria-label="End-to-End Industrial Solution Lifecycle">
-            <div className="path-top">
-              <span>APIDA: The Complete Industrial Analytics Lifecycle</span>
-              <span>Enterprise Data Extraction → Predictive AI &amp; Executive BI</span>
-            </div>
-            <ol className="path">
-              <li>
-                <b>1. Data Extraction &amp; Management</b>
-                <span>SQL Server, MySQL, Python, Base &amp; Advanced SAS.</span>
-              </li>
-              <li>
-                <b>2. Business Intelligence &amp; Reporting</b>
-                <span>Excel AI, Power BI, DAX &amp; Tableau Storytelling.</span>
-              </li>
-              <li>
-                <b>3. Statistical &amp; Exploratory Analytics</b>
-                <span>Hypothesis testing, inferential stats &amp; feature engineering.</span>
-              </li>
-              <li>
-                <b>4. Machine Learning &amp; Predictive Modeling</b>
-                <span>Classification, regression, clustering, churn &amp; credit risk.</span>
-              </li>
-              <li>
-                <b>5. MLOps &amp; Gen AI Business Integration</b>
-                <span>Automated CI/CD pipelines, model monitoring &amp; enterprise AI assistants.</span>
-              </li>
-            </ol>
-            <div className="path-bracket">
-              <strong>The Industrial Data Analyst connects raw enterprise records to predictive intelligence.</strong>
-              <span>From transactional SQL and SAS datasets to executive BI dashboards to deployed operational ML models.</span>
-            </div>
-          </div>
-
         </div>
       </section>
+
+      {/* -------------------------------------------------------------------------
+          LIVE BATCH COUNTDOWN TIMER
+          ------------------------------------------------------------------------- */}
+      <BatchCountdownSection variant="landing" />
 
       {/* -------------------------------------------------------------------------
           SECTION 2: IN ONE MINUTE

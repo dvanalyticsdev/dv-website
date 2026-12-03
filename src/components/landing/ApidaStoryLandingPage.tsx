@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { googleReviewsData, GOOGLE_REVIEWS_LINK } from '../../data/googleReviewsData';
 import { CompaniesSection } from '../CompaniesSection';
 import './ApidsStoryLandingPage.css';
+import { CourseRoadmapFlowchart } from './CourseRoadmapFlowchart';
+import { BatchCountdownSection } from '../BatchCountdownSection';
 import { BrochureLeadModal } from '../BrochureLeadModal';
 import { recordLeadSubmission } from '../../services/leadTrackingService';
 import { appendAttributionToPayload, trackEvent } from '../../utils/analytics';
@@ -903,10 +905,10 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({ on
                 DV Analytics | Transforming You
               </div>
               <h1>
-                Advance Program in Industrial Data Analytics with Gen AI &amp; Agentic AI (APIDA)
+                Data Analytics &amp; AI Program (DA-AI) — APIDA
               </h1>
               <p className="lead">
-                A comprehensive industry-focused program combining Data Management, Business Intelligence, Statistical Modeling, and MLOps. Master SQL, SAS, Python, Power BI, Tableau, and Machine Learning to convert industrial enterprise data into actionable business intelligence.
+                From Data Management &amp; Business Intelligence to Predictive Analytics, AI Deployment and Business Consulting. Develop industry-ready capabilities to manage complex business data, build interactive dashboards, engineer automated pipelines, develop predictive ML models and deploy AI-driven business solutions across 9 skill modules and 7 learning phases.
               </p>
 
               {/* 6 Clean Inline Program Badges */}
@@ -946,42 +948,13 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({ on
             </div>
           </div>
 
-          {/* Full-Width 5-Step Path Card */}
-          <div className="path-card" aria-label="End-to-End Industrial Solution Lifecycle">
-            <div className="path-top">
-              <span>APIDA: The Complete Industrial Analytics Lifecycle</span>
-              <span>Enterprise Data Extraction → Predictive AI &amp; Executive BI</span>
-            </div>
-            <ol className="path">
-              <li>
-                <b>1. Data Extraction &amp; Management</b>
-                <span>SQL Server, MySQL, Python, Base &amp; Advanced SAS.</span>
-              </li>
-              <li>
-                <b>2. Business Intelligence &amp; Reporting</b>
-                <span>Excel AI, Power BI, DAX &amp; Tableau Storytelling.</span>
-              </li>
-              <li>
-                <b>3. Statistical &amp; Exploratory Analytics</b>
-                <span>Hypothesis testing, inferential stats &amp; feature engineering.</span>
-              </li>
-              <li>
-                <b>4. Machine Learning &amp; Predictive Modeling</b>
-                <span>Classification, regression, clustering, churn &amp; credit risk.</span>
-              </li>
-              <li>
-                <b>5. MLOps &amp; Gen AI Business Integration</b>
-                <span>Automated CI/CD pipelines, model monitoring &amp; enterprise AI assistants.</span>
-              </li>
-            </ol>
-            <div className="path-bracket">
-              <strong>The Industrial Data Analyst connects raw enterprise records to predictive intelligence.</strong>
-              <span>From transactional SQL and SAS datasets to executive BI dashboards to deployed operational ML models.</span>
-            </div>
-          </div>
-
         </div>
       </section>
+
+      {/* -------------------------------------------------------------------------
+          LIVE BATCH COUNTDOWN TIMER
+          ------------------------------------------------------------------------- */}
+      <BatchCountdownSection variant="landing" />
 
       {/* -------------------------------------------------------------------------
           SECTION 2: IN ONE MINUTE
@@ -1672,6 +1645,11 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({ on
       </section>
 
       {/* -------------------------------------------------------------------------
+          ANIMATED ISOMETRIC ROADMAP FLOWCHART (DA-AI: 9 MODULES, 7 PHASES)
+          ------------------------------------------------------------------------- */}
+      <CourseRoadmapFlowchart course="apida" />
+
+      {/* -------------------------------------------------------------------------
           SECTION 7: DETAILED CURRICULUM (THE 5 PILLARS)
           ------------------------------------------------------------------------- */}
       <section id="skills" style={{ padding: '60px 0', borderBottom: '1px solid var(--line)' }}>
@@ -2282,114 +2260,192 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({ on
           </div>
 
           <div className="industry-projects-grid">
-            <div className="proj-card">
-              <span className="proj-badge">Banking &amp; Finance</span>
-              <h3>Credit Risk Scorecard Development</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Develop application and behavioral risk scorecards to estimate default probability using historical lending and credit bureau data.</p>
+            {[
+              { domain: 'Banking', title: 'Credit risk analytics and loan default prediction', deliverable: 'SQL Feature Extraction → SAS / Python Risk Modeling → Power BI Portfolio Health Dashboard' },
+              { domain: 'Banking Collection', title: 'Collection and recovery strategy optimization', deliverable: 'Delinquency Segmentation → Predictive Recovery Propensity Model → Automated Strategy Dashboard' },
+              { domain: 'Insurance', title: 'Claim analytics and fraud detection', deliverable: 'Anomaly Detection Pipeline → XGBoost Fraud Classifier → FastAPI Alert Scoring Service' },
+              { domain: 'Retail', title: 'Sales analytics and demand forecasting', deliverable: 'Automated ETL Pipeline → Time-Series Forecasting → Interactive Power BI / Tableau Reorder Board' },
+              { domain: 'E-Commerce', title: 'Customer segmentation and purchase prediction', deliverable: 'RFM Clustering → Purchase Propensity ML Model → Executive Conversion Dashboard' },
+              { domain: 'Telecom', title: 'Customer churn prediction and retention strategy', deliverable: 'Usage & Ticket ETL → Churn Classifier → Retention Campaign KPI Monitor' },
+              { domain: 'Healthcare', title: 'Patient risk and healthcare cost analytics', deliverable: 'Clinical Data Cleaning → Predictive Risk Stratification → Operational Cost BI Dashboard' },
+              { domain: 'Manufacturing', title: 'Quality analytics and predictive maintenance', deliverable: 'Sensor Data Pipeline → Failure Prediction Model → Plant Quality Monitoring Dashboard' },
+              { domain: 'Marketing', title: 'Campaign performance and customer response prediction', deliverable: 'Attribution & Statistical Testing → Response Prediction Model → ROI Optimization Report' },
+              { domain: 'Finance', title: 'Revenue forecasting and profitability analytics', deliverable: 'Financial Data Modelling → Revenue Forecast ML Model → Executive Profitability Dashboard' },
+              { domain: 'Human Resources', title: 'Employee performance and attrition prediction', deliverable: 'HR Analytics Pipeline → Attrition Prediction Model → People Analytics BI Dashboard' },
+            ].map((proj) => (
+              <div className="proj-card" key={proj.domain}>
+                <span className="proj-badge">{proj.domain}</span>
+                <h3>{proj.title}</h3>
+                <div className="proj-deploy-box">
+                  <span className="proj-section-label">End-to-End Analytics &amp; AI Flow</span>
+                  <p className="proj-section-text">{proj.deliverable}</p>
+                </div>
               </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">Industrial Deliverable</span>
-                <p className="proj-section-text">SQL Feature Extraction → SAS WoE/IV Calculation → Logistic Regression Scorecard → Underwriter Scoring Table.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Regulatory Finance</span>
-              <h3>IFRS 9 Expected Credit Loss (ECL) Modeling</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Construct Probability of Default (PD), Loss Given Default (LGD), and Exposure at Default (EAD) models for regulatory provision reporting.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">Industrial Deliverable</span>
-                <p className="proj-section-text">DPD Bucketing in SAS → Macro-Economic Staging → Power BI Provisioning Dashboard.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Banking Security</span>
-              <h3>Financial Fraud Detection &amp; Anomaly Monitoring</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Identify suspicious transactional behavior and prevent money laundering using machine learning classification and anomaly detection.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">Industrial Deliverable</span>
-                <p className="proj-section-text">Imbalanced Data Handling (SMOTE) → XGBoost Anomaly Classifier → Live FastAPI Alert Microservice.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Telecom Analytics</span>
-              <h3>Customer Churn Prediction &amp; Retention Strategy</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Predict subscribers likely to discontinue services using recharge patterns, complaint tickets, and data usage trends before lapse occurs.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">Industrial Deliverable</span>
-                <p className="proj-section-text">Random Forest Classifier → Customer Lifetime Risk Scoring → Power BI Churn Intervention Dashboard.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Telecom Business Intelligence</span>
-              <h3>Executive Revenue &amp; ARPU Analytics Dashboard</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Analyze Average Revenue Per User (ARPU), regional subscriber growth, recharge plan profitability, and network service quality metrics.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">Industrial Deliverable</span>
-                <p className="proj-section-text">Power BI Star Schema → Advanced DAX Time-Intelligence → Executive C-Suite Storytelling Report.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Retail &amp; Supply Chain</span>
-              <h3>Store-Level Demand Forecasting &amp; Inventory Planning</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Forecast weekly SKU sales across retail locations to optimize warehouse stock levels and minimize costly stockout losses.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">Industrial Deliverable</span>
-                <p className="proj-section-text">Time Series Decomposition → Lag Feature Engineering → Tableau Visual Inventory Reorder Board.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">E-Commerce Intelligence</span>
-              <h3>Customer Lifetime Value (CLV) &amp; Recommendation Engine</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Estimate high-value customer segments using RFM clustering and build personalized product recommendations based on shopping history.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">Industrial Deliverable</span>
-                <p className="proj-section-text">K-Means Customer Segmentation → Collaborative Filtering Engine → Streamlit Recommendation Demo.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Healthcare Operations</span>
-              <h3>Hospital Patient Flow &amp; Bed Occupancy Analytics</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Forecast patient admission rates, emergency triage bottlenecks, and bed occupancy to optimize hospital staffing and clinical resources.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">Industrial Deliverable</span>
-                <p className="proj-section-text">Regression Modeling → Statistical Confidence Intervals → Interactive Hospital Operational Dashboard.</p>
-              </div>
-            </div>
+            ))}
           </div>
 
           <p className="pnote" style={{ marginTop: '22px' }}>
-            *These are proposed project options. The selected projects, mentoring arrangements and deployment depth should be specified for each batch.
+            *Recommended industry projects across 11 enterprise domains. Selected batch capstones and deployment depth are guided by mentors.
           </p>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------------------
+          DA-AI STRUCTURED OUTCOMES: LIFECYCLE, STACK, COMPETENCIES, COMPARISON & CAREERS
+          ------------------------------------------------------------------------- */}
+      <section className="lp-v2-section" id="da-ai-lifecycle">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>Data Analytics &amp; AI — Business Execution Lifecycle</h2>
+            <p className="lead">
+              A 9-step enterprise workflow connecting business problem framing and automated data pipelines to predictive AI, model deployment, and measurable ROI.
+            </p>
+          </div>
+          <div className="lp-v2-lifecycle-grid">
+            {[
+              { n: '01', title: 'Business Problem Identification', desc: 'Understand business objectives, challenges and client requirements.' },
+              { n: '02', title: 'Data Access & Management', desc: 'Extract, clean, integrate and manage data from multiple sources.' },
+              { n: '03', title: 'Data Engineering', desc: 'Build automated data pipelines and analytical datasets.' },
+              { n: '04', title: 'Data Analysis & Statistical Analysis', desc: 'Identify trends, patterns, relationships and business opportunities.' },
+              { n: '05', title: 'Data Visualization & Reporting', desc: 'Develop interactive dashboards and monitor business performance.' },
+              { n: '06', title: 'Predictive Analytics & AI', desc: 'Build machine learning models to predict future business outcomes.' },
+              { n: '07', title: 'Strategic Recommendations', desc: 'Translate analytical findings into actionable business strategies.' },
+              { n: '08', title: 'Automation & Model Deployment', desc: 'Automate analytical workflows and deploy predictive models.' },
+              { n: '09', title: 'Business Impact & ROI', desc: 'Monitor outcomes, improve business performance and measure ROI.' },
+            ].map((step) => (
+              <div className="lp-v2-lifecycle-card" key={step.n}>
+                <span className="lp-v2-lifecycle-num">{step.n}</span>
+                <h4>{step.title}</h4>
+                <p>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="sec-head" style={{ marginTop: '48px' }}>
+            <h2>Technology Stack Covered</h2>
+            <p className="lead">Module-by-module enterprise technologies and competencies mastered across the DA-AI roadmap.</p>
+          </div>
+          <div className="lp-v2-table-wrap">
+            <table className="lp-v2-table">
+              <thead>
+                <tr>
+                  <th>Module</th>
+                  <th>Technologies &amp; Competencies</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Excel + AI</td><td>Advanced Excel, Power Query, Pivot Tables, AI Automation</td></tr>
+                <tr><td>SQL</td><td>SQL Server, PostgreSQL, Joins, CTEs, Window Functions, UDFs, Stored Procedures</td></tr>
+                <tr><td>Power BI / Tableau</td><td>DAX, Power Query, LOD Expressions, Data Modelling, Dashboards</td></tr>
+                <tr><td>SAS</td><td>Base SAS, Advanced SAS, PROC SQL, SAS Macros</td></tr>
+                <tr><td>Python</td><td>Pandas, NumPy, SciPy, Matplotlib, Seaborn</td></tr>
+                <tr><td>Data Engineering &amp; AI</td><td>ETL/ELT, PySpark, Airflow, Data Pipelines, Cloud Data Platforms</td></tr>
+                <tr><td>Machine Learning</td><td>Scikit-learn, XGBoost, Regression, Classification, Clustering, Forecasting</td></tr>
+                <tr><td>MLOps</td><td>FastAPI, Docker, MLflow, Git, Cloud Deployment, Model Monitoring</td></tr>
+                <tr><td>Business Consulting</td><td>Business Requirements, KPI Frameworks, Data Storytelling, ROI Analysis</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="sec-head" style={{ marginTop: '48px' }}>
+            <h2>Core Professional Competencies</h2>
+            <p className="lead">11 measurable capabilities you build to operate as a full-lifecycle Data Analytics &amp; AI professional.</p>
+          </div>
+          <div className="lp-v2-table-wrap">
+            <table className="lp-v2-table">
+              <thead>
+                <tr>
+                  <th>Competency</th>
+                  <th>Professional Capability</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Data Management</td><td>Access, clean, transform and manage enterprise data</td></tr>
+                <tr><td>Descriptive Analytics</td><td>Understand what happened in the business</td></tr>
+                <tr><td>Diagnostic Analytics</td><td>Identify why a business outcome occurred</td></tr>
+                <tr><td>Statistical Analytics</td><td>Validate business hypotheses using statistical techniques</td></tr>
+                <tr><td>Data Visualization</td><td>Communicate insights through interactive dashboards</td></tr>
+                <tr><td>Data Engineering</td><td>Build automated and scalable data pipelines</td></tr>
+                <tr><td>Predictive Analytics</td><td>Predict future business outcomes using ML</td></tr>
+                <tr><td>Prescriptive Analytics</td><td>Recommend appropriate strategic business actions</td></tr>
+                <tr><td>AI Automation</td><td>Automate repetitive analytical and reporting processes</td></tr>
+                <tr><td>Deployment Engineering</td><td>Operationalize and monitor predictive models</td></tr>
+                <tr><td>Business Consulting</td><td>Convert analytical insights into measurable business value</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="sec-head" style={{ marginTop: '48px' }}>
+            <h2>Traditional Data Analytics vs. Data Analytics &amp; AI</h2>
+            <p className="lead">Why modern enterprises prefer AI-ready analytics professionals who go beyond historical reporting.</p>
+          </div>
+          <div className="lp-v2-table-wrap">
+            <table className="lp-v2-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Traditional Data Analytics</th>
+                  <th>Data Analytics &amp; AI (DA-AI)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Data Management</td><td>Yes</td><td><span className="lp-v2-core-badge">Yes</span></td></tr>
+                <tr><td>Reporting &amp; Visualization</td><td>Yes</td><td><span className="lp-v2-core-badge">Yes</span></td></tr>
+                <tr><td>Statistical Analysis</td><td>Yes</td><td><span className="lp-v2-core-badge">Yes</span></td></tr>
+                <tr><td>Data Engineering</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Predictive Analytics</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Machine Learning</td><td>Limited or role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>AI Automation</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Model Deployment</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Business Consulting</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Decision-Making</td><td>Historical insights</td><td><span className="lp-v2-core-badge">Historical and predictive insights</span></td></tr>
+                <tr><td>Business Value</td><td>Reporting and insights</td><td><span className="lp-v2-core-badge">Insights, predictions and automated solutions</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="sec-head" style={{ marginTop: '48px' }}>
+            <h2>Career Opportunities</h2>
+            <p className="lead">14 high-demand analytics, BI, data engineering, and AI consulting roles unlocked by this program.</p>
+          </div>
+          <div className="lp-v2-career-chips">
+            {[
+              'Data Analyst',
+              'AI Data Analyst',
+              'Advanced Data Analyst',
+              'Business Intelligence Analyst',
+              'Business Analyst',
+              'Business Intelligence Developer',
+              'Predictive Analytics Specialist',
+              'Statistical Analyst',
+              'Risk Analyst',
+              'Marketing Analytics Specialist',
+              'Analytics Engineer',
+              'Data Science Analyst',
+              'Data & AI Consultant',
+              'Business Analytics Consultant',
+            ].map((role) => (
+              <span className="lp-v2-career-chip" key={role}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                </svg>
+                {role}
+              </span>
+            ))}
+          </div>
+
+          <div className="lp-v2-branding-card">
+            <div className="lp-v2-branding-eyebrow">DV ANALYTICS · TRANSFORMING YOU</div>
+            <h3 className="lp-v2-branding-title">DATA ANALYTICS &amp; AI</h3>
+            <div className="lp-v2-branding-meta">9 Skill Modules • 7 Learning Phases</div>
+            <p className="lp-v2-branding-stack">
+              Excel AI | SQL | Power BI | Tableau | SAS | Python | Data Engineering | Machine Learning | MLOps | Business Consulting
+            </p>
+            <p className="lp-v2-branding-quote">Beyond Reporting &amp; Visualization.</p>
+            <p className="lp-v2-branding-quote-accent">Driving Business Decisions with AI.</p>
+            <p className="lp-v2-branding-pillars">Manage. Analyze. Visualize. Predict. Deploy. Transform.</p>
+          </div>
         </div>
       </section>
 

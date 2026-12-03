@@ -238,11 +238,12 @@
     bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
     left: 0.75rem;
     right: auto;
+    min-height: 44px;
     transform: none;
     writing-mode: horizontal-tb;
     text-orientation: initial;
     border-radius: 999px;
-    padding: 0.62rem 1rem;
+    padding: 0.65rem 1.05rem;
     font-size: 0.82rem;
     gap: 6px;
     box-shadow: 0 6px 20px rgba(239, 83, 35, 0.35);

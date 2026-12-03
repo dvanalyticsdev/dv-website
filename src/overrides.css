@@ -6414,4 +6414,19 @@ button {
   box-shadow: 0 14px 32px rgba(5, 31, 64, 0.12) !important;
 }
 
+/* Mobile responsiveness polish: 44px tap targets & floating CTA footer clearance */
+@media (max-width: 768px) {
+  .btn-enroll-header.mobile-top-enroll-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-footer,
+  footer.footer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 

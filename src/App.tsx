@@ -14,7 +14,9 @@ import { applySeoForPage, routePathByPageId } from './utils/seo';
 import { initAnalytics, trackEvent, trackPageView, ensureGoogleTagLoaded } from './utils/analytics';
 
 const ProgramsSection = lazy(() => import('./components/ProgramsSection').then((module) => ({ default: module.ProgramsSection })));
+const BatchCountdownSection = lazy(() => import('./components/BatchCountdownSection').then((module) => ({ default: module.BatchCountdownSection })));
 const BenefitsSection = lazy(() => import('./components/BenefitsSection').then((module) => ({ default: module.BenefitsSection })));
+const CourseRoadmapFlowchart = lazy(() => import('./components/landing/CourseRoadmapFlowchart').then((module) => ({ default: module.CourseRoadmapFlowchart })));
 const RoadmapSection = lazy(() => import('./components/RoadmapSection').then((module) => ({ default: module.RoadmapSection })));
 const SuccessStories = lazy(() => import('./components/SuccessStories').then((module) => ({ default: module.SuccessStories })));
 const GoogleReviewsSection = lazy(() => import('./components/GoogleReviewsSection').then((module) => ({ default: module.GoogleReviewsSection })));
@@ -475,11 +477,18 @@ function App() {
 
         <SampleVideoSection onEnroll={() => handleEnrollClick(undefined, 'sample_video')} />
 
+        <div id="batch-countdown-section" data-section="batch-countdown">
+          <BatchCountdownSection />
+        </div>
+
         <div id="programs-section" data-section="programs">
           <ProgramsSection onViewDetails={(courseId) => handleViewCourseClick(courseId, 'programs_section')} />
         </div>
         <div id="benefits-section" data-section="benefits">
           <BenefitsSection />
+        </div>
+        <div id="ds-roadmap-flowchart-section" data-section="ds-roadmap-flowchart">
+          <CourseRoadmapFlowchart course="apids" showDetailCards={false} />
         </div>
         <div id="roadmap-section" data-section="roadmap">
           <RoadmapSection />

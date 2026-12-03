@@ -1,0 +1,235 @@
+/* ============================================================================
+   HOME PAGE — LIVE BATCH COUNTDOWN SECTION
+   Matches the Upcoming Batches dual countdown timer design
+   ============================================================================ */
+
+.home-batch-countdown-section {
+  position: relative;
+  padding: 3.75rem 1.25rem;
+  background: linear-gradient(135deg, #0b1329 0%, #1e1b4b 50%, #0f172a 100%);
+  color: #ffffff;
+  overflow: hidden;
+  text-align: center;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.home-batch-countdown-section.is-landing {
+  margin: 0;
+  padding: 3.25rem 1.25rem;
+}
+
+.home-batch-countdown-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.home-batch-countdown-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.home-bc-urgency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  padding: 0.45rem 1.25rem;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.home-bc-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: home-bc-pulse 1.8s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes home-bc-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.home-bc-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.home-bc-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.5rem;
+  padding: 1.75rem 1.75rem 2rem;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-bc-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 25px 45px -10px rgba(0, 0, 0, 0.5);
+}
+
+.home-bc-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.home-bc-tags {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.home-bc-tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.4rem;
+  letter-spacing: 0.05em;
+}
+
+.home-bc-tag-apids {
+  background: rgba(59, 130, 246, 0.25);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.5);
+}
+
+.home-bc-tag-apida {
+  background: rgba(168, 85, 247, 0.25);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+}
+
+.home-bc-tag-fde {
+  background: rgba(245, 158, 11, 0.25);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+}
+
+.home-bc-date-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fed7aa;
+  background: rgba(234, 88, 12, 0.25);
+  padding: 0.3rem 0.8rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(234, 88, 12, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.home-batch-countdown-section .home-bc-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.72rem);
+  font-weight: 800;
+  color: #ffffff !important;
+  margin: 0 0 0.35rem;
+  text-align: left;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.home-batch-countdown-section .home-bc-subtitle {
+  font-size: 0.9rem;
+  color: #94a3b8 !important;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.home-bc-timer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-top: auto;
+}
+
+.home-bc-timer-box {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.85rem;
+  padding: 0.9rem 0.4rem;
+  text-align: center;
+}
+
+.home-bc-timer-number {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: #f97316;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.home-bc-timer-unit {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .home-batch-countdown-section {
+    padding: 2.75rem 1rem;
+    margin: 1rem 0 2rem;
+  }
+
+  .home-bc-card {
+    padding: 1.35rem 1.15rem 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .home-bc-timer-grid {
+    gap: 0.55rem;
+  }
+
+  .home-bc-timer-box {
+    padding: 0.75rem 0.25rem;
+  }
+
+  .home-bc-urgency-badge {
+    font-size: 0.76rem;
+    padding: 0.4rem 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-bc-pulse-dot {
+    animation: none;
+  }
+}

@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { googleReviewsData, GOOGLE_REVIEWS_LINK } from '../../data/googleReviewsData';
 import { CompaniesSection } from '../CompaniesSection';
 import './ApidsStoryLandingPage.css';
+import { CourseRoadmapFlowchart } from './CourseRoadmapFlowchart';
+import { BatchCountdownSection } from '../BatchCountdownSection';
 import { BrochureLeadModal } from '../BrochureLeadModal';
 import { recordLeadSubmission } from '../../services/leadTrackingService';
 import { appendAttributionToPayload, trackEvent } from '../../utils/analytics';
@@ -990,10 +992,10 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({ on
                 DV Analytics | Transforming You
               </div>
               <h1>
-                Data Science with AI Deployment Engineering
+                Data Science &amp; AI Deployment Program (APIDS)
               </h1>
               <p className="lead">
-                Build the skills to manage data, discover insights, develop intelligent models and deploy AI solutions that solve business problems. Move from theoretical notebook code to high-impact production engineering.
+                End-to-End Learning Roadmap — From Data Foundations to Enterprise AI Deployment &amp; Business Consulting. Transform into an industry-ready Data Science &amp; AI professional across 14 skill modules and 4 learning phases covering Analytics, ML, DL, NLP, LLMs, Agentic AI, MLOps, LLMOps, Data Engineering, and Business Consulting.
               </p>
 
               {/* 6 Clean Inline Program Badges */}
@@ -1033,42 +1035,13 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({ on
             </div>
           </div>
 
-          {/* Full-Width 5-Step Path Card */}
-          <div className="path-card" aria-label="End-to-End Solution Lifecycle">
-            <div className="path-top">
-              <span>APIDS: End-to-End Project Lifecycle</span>
-              <span>Business Problem → Deployed &amp; Monitored AI Solution</span>
-            </div>
-            <ol className="path">
-              <li>
-                <b>1. Data Management</b>
-                <span>SQL, Python &amp; SAS Base and Advance Programming.</span>
-              </li>
-              <li>
-                <b>2. Analysis &amp; Viz</b>
-                <span>Excel AI, Power BI &amp; Tableau.</span>
-              </li>
-              <li>
-                <b>3. Data Mining &amp; AI</b>
-                <span>Machine Learning, Deep Learning, Gen AI &amp; Agentic AI.</span>
-              </li>
-              <li>
-                <b>4. Data Engineering</b>
-                <span>ETL pipelines, PySpark &amp; Databricks.</span>
-              </li>
-              <li>
-                <b>5. Cloud Deployment</b>
-                <span>FastAPI, Docker, MLOps, LLMOps and Monitoring.</span>
-              </li>
-            </ol>
-            <div className="path-bracket">
-              <strong>The Data Scientist with AI Deployment Engineering covers the complete lifecycle.</strong>
-              <span>From raw business data to verified model to deployed operational service.</span>
-            </div>
-          </div>
-
         </div>
       </section>
+
+      {/* -------------------------------------------------------------------------
+          LIVE BATCH COUNTDOWN TIMER
+          ------------------------------------------------------------------------- */}
+      <BatchCountdownSection variant="landing" />
 
       {/* -------------------------------------------------------------------------
           SECTION 2: IN ONE MINUTE
@@ -1787,6 +1760,11 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({ on
       {/* -------------------------------------------------------------------------
           SECTION 7: DETAILED CURRICULUM (THE 9 PILLARS)
           ------------------------------------------------------------------------- */}
+      {/* -------------------------------------------------------------------------
+          ANIMATED ISOMETRIC ROADMAP FLOWCHART (APIDS: 14 MODULES, 4 PHASES)
+          ------------------------------------------------------------------------- */}
+      <CourseRoadmapFlowchart course="apids" />
+
       <section id="skills" style={{ padding: '60px 0', borderBottom: '1px solid var(--line)' }}>
         <div className="wrap">
           <div className="sec-head">
@@ -2446,6 +2424,80 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({ on
 
           <p className="pnote" style={{ marginTop: '22px' }}>
             *These are proposed project options. The selected projects, mentoring arrangements and deployment depth should be specified for each batch.
+          </p>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------------------
+          APIDS STRUCTURED OUTCOMES, CAREER OPPORTUNITIES & PROGRAM OBJECTIVE
+          ------------------------------------------------------------------------- */}
+      <section className="lp-v2-section" id="apids-outcomes">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>Program Learning Outcomes</h2>
+            <p className="lead">11 core competencies transforming you from raw data management to enterprise AI deployment and strategic consulting.</p>
+          </div>
+          <div className="lp-v2-table-wrap">
+            <table className="lp-v2-table">
+              <thead>
+                <tr>
+                  <th>Core Competency</th>
+                  <th>Professional Capability</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Data Management</td><td>Access, clean, transform and manage enterprise data</td></tr>
+                <tr><td>Data Analytics</td><td>Generate actionable business insights</td></tr>
+                <tr><td>Data Visualization</td><td>Build interactive reports and dashboards</td></tr>
+                <tr><td>Statistical Analysis</td><td>Apply statistical techniques to business problems</td></tr>
+                <tr><td>Machine Learning</td><td>Develop predictive and prescriptive solutions</td></tr>
+                <tr><td>Deep Learning</td><td>Solve complex AI problems</td></tr>
+                <tr><td>Generative AI</td><td>Build intelligent LLM-powered applications</td></tr>
+                <tr><td>Agentic AI</td><td>Automate complex business workflows</td></tr>
+                <tr><td>Deployment Engineering</td><td>Deploy and monitor production-ready AI solutions</td></tr>
+                <tr><td>Data Engineering</td><td>Build scalable enterprise data infrastructure</td></tr>
+                <tr><td>Business Consulting</td><td>Translate technology into measurable business value</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="sec-head" style={{ marginTop: '48px' }}>
+            <h2>Career Opportunities</h2>
+            <p className="lead">12 high-impact Data Science, Generative AI, Agentic AI, MLOps, LLMOps, and Consulting roles.</p>
+          </div>
+          <div className="lp-v2-career-chips">
+            {[
+              'Data Analyst',
+              'Business Intelligence Analyst',
+              'Data Scientist',
+              'Machine Learning Engineer',
+              'Deep Learning Engineer',
+              'Generative AI Engineer',
+              'Agentic AI Engineer',
+              'MLOps Engineer',
+              'LLMOps Engineer',
+              'Data Engineer',
+              'AI Deployment Engineer',
+              'Data Science & AI Consultant',
+            ].map((role) => (
+              <span className="lp-v2-career-chip" key={role}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                </svg>
+                {role}
+              </span>
+            ))}
+          </div>
+
+          <div className="sec-head" style={{ marginTop: '48px' }}>
+            <h2>Program Objective</h2>
+          </div>
+          <div className="lp-v2-objective-box">
+            To transform graduates and working professionals into industry-ready Data Science &amp; AI professionals with end-to-end capabilities in data management, advanced analytics, artificial intelligence, data engineering, production deployment and strategic business consulting.
+          </div>
+          <p className="lp-v2-tagline">
+            From Raw Data to Business Intelligence. From Predictive Models to Autonomous AI. From Learning to Enterprise Deployment.
           </p>
         </div>
       </section>

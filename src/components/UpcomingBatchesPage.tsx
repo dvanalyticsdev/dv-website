@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import './UpcomingBatchesPage.css';
 import { trackEvent } from '../utils/analytics';
+import {
+  DATA_PROGRAMS_BATCH_TARGET,
+  FDE_BATCH_TARGET,
+  calculateCountdownTime,
+} from '../data/batchSchedule';
 
 interface UpcomingBatchesPageProps {
   onNavigate: (pageId: string) => void;
@@ -16,44 +21,20 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
   const [apidaSeats] = useState(() => Math.floor(Math.random() * 6) + 5);
   const [fdeSeats] = useState(() => Math.floor(Math.random() * 6) + 5);
 
-  // Countdown for APIDS & APIDA - December 5, 2026
-  const [dataProgramsTimeLeft, setDataProgramsTimeLeft] = useState({
-    days: 7,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  // Countdown for APIDS & APIDA
+  const [dataProgramsTimeLeft, setDataProgramsTimeLeft] = useState(() =>
+    calculateCountdownTime(DATA_PROGRAMS_BATCH_TARGET)
+  );
 
-  // Countdown for FDE - December 5, 2026
-  const [fdeTimeLeft, setFdeTimeLeft] = useState({
-    days: 7,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  // Countdown for FDE
+  const [fdeTimeLeft, setFdeTimeLeft] = useState(() =>
+    calculateCountdownTime(FDE_BATCH_TARGET)
+  );
 
   useEffect(() => {
-    const dataProgramsTarget = new Date('2026-12-05T10:00:00+05:30').getTime();
-    const fdeTarget = new Date('2026-12-05T10:00:00+05:30').getTime();
-
-    const calculateTime = (targetTime: number) => {
-      const now = new Date().getTime();
-      const difference = targetTime - now;
-
-      if (difference > 0) {
-        return {
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((difference % (1000 * 60)) / 1000),
-        };
-      }
-      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-    };
-
     const updateTimers = () => {
-      setDataProgramsTimeLeft(calculateTime(dataProgramsTarget));
-      setFdeTimeLeft(calculateTime(fdeTarget));
+      setDataProgramsTimeLeft(calculateCountdownTime(DATA_PROGRAMS_BATCH_TARGET));
+      setFdeTimeLeft(calculateCountdownTime(FDE_BATCH_TARGET));
     };
 
     updateTimers();

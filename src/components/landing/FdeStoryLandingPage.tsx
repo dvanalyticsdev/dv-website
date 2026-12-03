@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { googleReviewsData, GOOGLE_REVIEWS_LINK } from '../../data/googleReviewsData';
 import { CompaniesSection } from '../CompaniesSection';
 import './ApidsStoryLandingPage.css';
+import { CourseRoadmapFlowchart } from './CourseRoadmapFlowchart';
+import { BatchCountdownSection } from '../BatchCountdownSection';
 import { BrochureLeadModal } from '../BrochureLeadModal';
 import { recordLeadSubmission } from '../../services/leadTrackingService';
 import { appendAttributionToPayload, trackEvent } from '../../utils/analytics';
@@ -911,10 +913,10 @@ export const FdeStoryLandingPage: React.FC<FdeStoryLandingPageProps> = ({ onRegi
                 DV Analytics | Transforming You
               </div>
               <h1>
-                AI Forward Deployment Engineer (FDE)
+                AI Forward Deployment Engineering (AI-FDE)
               </h1>
               <p className="lead">
-                Bridge the gap between cutting-edge AI and real-world enterprise operations. Work directly with clients to translate messy business pain points into production-grade AI solutions using modern LLM orchestration, full-stack APIs, and cloud-native deployment.
+                From Data &amp; Software Engineering to Enterprise AI Deployment and Business Consulting. Develop full-stack AI Forward Deployment Engineers who work directly with clients to architect solutions, build intelligent AI applications, integrate with enterprise systems, deploy into production and deliver measurable business outcomes across 25 skill modules and 7 learning phases.
               </p>
 
               {/* 6 Clean Inline Program Badges */}
@@ -954,42 +956,13 @@ export const FdeStoryLandingPage: React.FC<FdeStoryLandingPageProps> = ({ onRegi
             </div>
           </div>
 
-          {/* Full-Width 5-Step Path Card */}
-          <div className="path-card" aria-label="End-to-End FDE Solution Lifecycle">
-            <div className="path-top">
-              <span>FDE: The End-to-End Enterprise Deployment Lifecycle</span>
-              <span>Messy Client Problem → Deployed &amp; Monitored AI Solution</span>
-            </div>
-            <ol className="path">
-              <li>
-                <b>1. Discovery &amp; Translation</b>
-                <span>Stakeholder interviews, bottleneck mapping &amp; technical specs.</span>
-              </li>
-              <li>
-                <b>2. Rapid Prototyping</b>
-                <span>Cursor, Claude Code, v0 &amp; 2-hour working client POCs.</span>
-              </li>
-              <li>
-                <b>3. Full-Stack AI Engineering</b>
-                <span>FastAPI backends, streaming React frontends &amp; Pydantic validation.</span>
-              </li>
-              <li>
-                <b>4. Enterprise LLMOps &amp; MCP</b>
-                <span>Advanced RAG, Vector DBs, LangGraph multi-agents &amp; Model Context Protocol.</span>
-              </li>
-              <li>
-                <b>5. Cloud Deployment &amp; Handover</b>
-                <span>Docker, Kubernetes, AWS, CI/CD, FinOps, runbooks &amp; client enablement.</span>
-              </li>
-            </ol>
-            <div className="path-bracket">
-              <strong>The AI Forward Deployment Engineer sits directly in the client environment.</strong>
-              <span>Not building isolated models in a lab — shipping real, working software into real business operations.</span>
-            </div>
-          </div>
-
         </div>
       </section>
+
+      {/* -------------------------------------------------------------------------
+          LIVE BATCH COUNTDOWN TIMER
+          ------------------------------------------------------------------------- */}
+      <BatchCountdownSection variant="landing" />
 
       {/* -------------------------------------------------------------------------
           SECTION 2: IN ONE MINUTE
@@ -1686,6 +1659,11 @@ export const FdeStoryLandingPage: React.FC<FdeStoryLandingPageProps> = ({ onRegi
       {/* -------------------------------------------------------------------------
           SECTION 7: DETAILED CURRICULUM (THE 5 PILLARS)
           ------------------------------------------------------------------------- */}
+      {/* -------------------------------------------------------------------------
+          ANIMATED ISOMETRIC ROADMAP FLOWCHART (AI-FDE: 25 MODULES, 7 PHASES)
+          ------------------------------------------------------------------------- */}
+      <CourseRoadmapFlowchart course="fde" />
+
       <section id="skills" style={{ padding: '60px 0', borderBottom: '1px solid var(--line)' }}>
         <div className="wrap">
           <div className="sec-head">
@@ -2273,114 +2251,180 @@ export const FdeStoryLandingPage: React.FC<FdeStoryLandingPageProps> = ({ onRegi
           </div>
 
           <div className="industry-projects-grid">
-            <div className="proj-card">
-              <span className="proj-badge">Healthcare &amp; BFSI</span>
-              <h3>Enterprise Knowledge Assistant</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Solve support desk overload by building an enterprise assistant that answers accurately from private client documents with exact citations, verified safe fallbacks, and automated PII redaction.</p>
+            {[
+              { domain: 'Banking', title: 'AI-powered loan origination and credit risk decision engine', playbook: 'Data Ingestion → Credit Risk ML + Explainability → FastAPI Decision API → React Underwriter UI → Cloud Deploy & Monitoring' },
+              { domain: 'Insurance', title: 'Intelligent claim processing and fraud detection system', playbook: 'Document Parsing & RAG → Fraud Detection ML → Automated Claims Workflow Agent → Enterprise ERP Integration → LLMOps' },
+              { domain: 'Healthcare', title: 'AI-powered clinical document and knowledge assistant', playbook: 'Clinical PDF Ingestion → Vector DB & RAG → Privacy Guardrails & PII Redaction → React Copilot UI → RAGAS Evaluation' },
+              { domain: 'Retail', title: 'Demand forecasting and inventory optimization platform', playbook: 'Spark / Airflow Pipeline → Time-Series Forecasting ML → FastAPI Microservice → Executive Operations Dashboard' },
+              { domain: 'E-Commerce', title: 'Intelligent product recommendation and customer support agents', playbook: 'Vector Search Recommendations → LangGraph Support Agent → MCP Tool Integration → Streaming Web UI → Cloud CI/CD' },
+              { domain: 'Telecom', title: 'Customer churn prediction and retention automation', playbook: 'Real-Time Event Ingestion → Churn ML Model → Automated Retention Agent → CRM Webhook Integration → Drift Monitoring' },
+              { domain: 'Manufacturing', title: 'Predictive maintenance and quality monitoring system', playbook: 'Kafka / Spark Sensor Stream → Predictive Failure ML → Real-Time Alert API → Prometheus / Grafana Observability' },
+              { domain: 'Education', title: 'AI-powered admission, learning and placement assistant', playbook: 'Knowledge Base RAG → Multi-Agent Advisor Workflow → Full-Stack Web Portal → Latency & Cost Optimization' },
+              { domain: 'Human Resources', title: 'Intelligent recruitment and candidate screening platform', playbook: 'Resume Parsing & Semantic Matching → Fair-AI Guardrails → FastAPI + React Screening App → Enterprise ATS Integration' },
+              { domain: 'Enterprise Operations', title: 'Multi-agent business workflow automation platform', playbook: 'LangGraph / CrewAI Multi-Agent Orchestration → CRM/ERP MCP Connectors → Human-in-the-Loop Controls → Production AgentOps' },
+            ].map((proj) => (
+              <div className="proj-card" key={proj.domain}>
+                <span className="proj-badge">{proj.domain}</span>
+                <h3>{proj.title}</h3>
+                <div className="proj-deploy-box">
+                  <span className="proj-section-label">End-to-End AI Deployment Flow</span>
+                  <p className="proj-section-text">{proj.playbook}</p>
+                </div>
               </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">FDE Delivery Playbook</span>
-                <p className="proj-section-text">RAG Pipeline Ingestion → ChromaDB Vector Store → Guardrails → React Chat UI → RAGAS Accuracy Evaluation → AWS ECS Deploy.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Insurance &amp; Operations</span>
-              <h3>Document Processing &amp; Automation Agent</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Automate manual invoice, claim, and contract data entry with an autonomous extraction agent that validates against strict Pydantic schemas and pushes records directly to client databases.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">FDE Delivery Playbook</span>
-                <p className="proj-section-text">Workflow Mapping → JSON Extraction Agent → Tool Calling &amp; PostgreSQL Integration → Human-in-the-Loop Safeguards → Cloud Observability.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">SaaS &amp; Technology</span>
-              <h3>Customer Support Copilot</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Relieve overwhelmed support teams by developing a real-time copilot that ingests product documentation, Jira tickets, and past macros to draft context-aware ticket responses with human review.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">FDE Delivery Playbook</span>
-                <p className="proj-section-text">Support Shadowing → Searchable Knowledge Layer → React Copilot UI Dashboard → FastAPI Streaming Backend → Cloud CI/CD Live Pilot.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Retail &amp; BI</span>
-              <h3>NL-to-SQL Enterprise Analytics Assistant</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Enable non-technical commercial directors to query million-row databases in natural English, generating instant SQL queries, data sanity checks, and live interactive charts.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">FDE Delivery Playbook</span>
-                <p className="proj-section-text">Schema Pre-Processing → SQL Agent with Guardrails → Read-Only DB Connection → Data Visualization Dashboard → Stakeholder UAT.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Manufacturing &amp; Logistics</span>
-              <h3>Multi-Agent Logistics Platform</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Coordinate multi-agent LangGraph workflows to track warehouse purchase orders, reconcile shipping discrepancies, and notify suppliers automatically without human bottlenecks.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">FDE Delivery Playbook</span>
-                <p className="proj-section-text">LangGraph State Graph → Specialized Dispatch &amp; Reconcile Agents → Event-Driven Triggers → Docker Compose Multi-Container Orchestration.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Fintech &amp; Legal</span>
-              <h3>Legal Contract &amp; Policy Analyzer</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Audit 500-page master vendor agreements, identify non-standard liability clauses, score regulatory compliance under EU AI Act rules, and export executive legal memos.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">FDE Delivery Playbook</span>
-                <p className="proj-section-text">Long-Context LLM Ingestion → Clause Extraction Prompts → Risk Scoring Matrix → Automated PDF Memo Generator → Client Handover.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">Investment Banking</span>
-              <h3>Autonomous Financial Research Agent</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Synthesize quarterly earnings reports, SEC 10-K filings, and live news into structured investment summaries with automated valuation charts and citation graphs.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">FDE Delivery Playbook</span>
-                <p className="proj-section-text">Web Search Tool Calling → Document Parsing → LangGraph Synthesis Loop → FastAPI Endpoint → FinOps Budget Caps.</p>
-              </div>
-            </div>
-
-            <div className="proj-card">
-              <span className="proj-badge">BFSI Security</span>
-              <h3>Real-Time Fraud Detection &amp; Triage Microservice</h3>
-              <div className="proj-section">
-                <span className="proj-section-label">Business Application</span>
-                <p className="proj-section-text">Evaluate high-volume credit card transactions against trained machine learning fraud models, generating natural language explanations for flagged high-risk accounts.</p>
-              </div>
-              <div className="proj-deploy-box">
-                <span className="proj-section-label">FDE Delivery Playbook</span>
-                <p className="proj-section-text">Scikit-Learn / XGBoost Model → FastAPI Low-Latency Serving → Sub-100ms Inference Cache in Redis → Kubernetes Autoscaling.</p>
-              </div>
-            </div>
+            ))}
           </div>
 
           <p className="pnote" style={{ marginTop: '22px' }}>
-            *These are proposed enterprise builds. The selected projects, mentoring arrangements and deployment depth should be specified for each batch.
+            *Recommended end-to-end AI deployment projects across 10 enterprise industries. Batch capstone scope and deployment depth are guided by mentors.
           </p>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------------------
+          AI-FDE STRUCTURED OUTCOMES: LIFECYCLE, TECH STACK, COMPARISON, CAREERS & BRANDING
+          ------------------------------------------------------------------------- */}
+      <section className="lp-v2-section" id="fde-lifecycle">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>AI Forward Deployment Engineer — Business Execution Lifecycle</h2>
+            <p className="lead">
+              A 10-step end-to-end client delivery methodology taking enterprise AI from discovery and architecture to production deployment and measurable ROI.
+            </p>
+          </div>
+          <div className="lp-v2-lifecycle-grid">
+            {[
+              { n: '01', title: 'Client Discovery', desc: 'Understand the client’s business, challenges and operational requirements.' },
+              { n: '02', title: 'Business Problem Identification', desc: 'Identify high-value AI use cases and define measurable success criteria.' },
+              { n: '03', title: 'Solution Architecture', desc: 'Design the end-to-end data, AI and software architecture.' },
+              { n: '04', title: 'Data Engineering', desc: 'Access, integrate, transform and prepare enterprise data.' },
+              { n: '05', title: 'AI Model & Agent Development', desc: 'Develop ML, DL, Generative AI and Agentic AI solutions.' },
+              { n: '06', title: 'Application Development', desc: 'Build frontend interfaces, backend services and APIs.' },
+              { n: '07', title: 'Enterprise Integration', desc: 'Connect AI solutions with existing business applications.' },
+              { n: '08', title: 'Production Deployment', desc: 'Deploy scalable, secure and reliable AI applications.' },
+              { n: '09', title: 'Monitoring & Optimization', desc: 'Monitor performance, accuracy, reliability and operational costs.' },
+              { n: '10', title: 'Business Value & ROI', desc: 'Measure adoption, productivity, cost savings and revenue impact.' },
+            ].map((step) => (
+              <div className="lp-v2-lifecycle-card" key={step.n}>
+                <span className="lp-v2-lifecycle-num">{step.n}</span>
+                <h4>{step.title}</h4>
+                <p>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="sec-head" style={{ marginTop: '48px' }}>
+            <h2>Technology Stack Covered</h2>
+            <p className="lead">21 enterprise skill areas spanning databases, data engineering, ML/DL, LLMs, RAG, multi-agent systems, full-stack web, DevOps, MLOps, LLMOps &amp; consulting.</p>
+          </div>
+          <div className="lp-v2-table-wrap">
+            <table className="lp-v2-table">
+              <thead>
+                <tr>
+                  <th>Skill Area</th>
+                  <th>Technologies &amp; Frameworks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Database Programming</td><td>SQL Server, PostgreSQL, MongoDB</td></tr>
+                <tr><td>Python Programming</td><td>Python, Pandas, NumPy, SciPy</td></tr>
+                <tr><td>Software Engineering</td><td>Git, GitHub, Linux, Pytest</td></tr>
+                <tr><td>Data Engineering</td><td>PySpark, Airflow, Kafka, dbt</td></tr>
+                <tr><td>Machine Learning</td><td>Scikit-learn, XGBoost</td></tr>
+                <tr><td>Deep Learning</td><td>PyTorch, TensorFlow, Keras</td></tr>
+                <tr><td>NLP</td><td>NLTK, spaCy, Hugging Face</td></tr>
+                <tr><td>Large Language Models</td><td>GPT, Claude, Gemini, Llama</td></tr>
+                <tr><td>Generative AI &amp; RAG</td><td>LangChain, LlamaIndex</td></tr>
+                <tr><td>Vector Databases</td><td>FAISS, Pinecone, Chroma, pgvector</td></tr>
+                <tr><td>Agentic AI</td><td>LangGraph, CrewAI, AutoGen</td></tr>
+                <tr><td>Agent Integration</td><td>MCP, REST APIs, tool calling</td></tr>
+                <tr><td>System Designing</td><td>Microservices, distributed systems, UML</td></tr>
+                <tr><td>Backend Development</td><td>FastAPI, Flask, Django</td></tr>
+                <tr><td>Frontend Development</td><td>HTML, CSS, JavaScript, React, Streamlit</td></tr>
+                <tr><td>Cloud Computing</td><td>AWS, Azure, GCP</td></tr>
+                <tr><td>DevOps</td><td>Docker, Kubernetes, Terraform, GitHub Actions</td></tr>
+                <tr><td>MLOps</td><td>MLflow, Kubeflow, DVC</td></tr>
+                <tr><td>LLMOps &amp; AgentOps</td><td>LangSmith, Langfuse, RAGAS</td></tr>
+                <tr><td>Monitoring</td><td>Prometheus, Grafana, OpenTelemetry</td></tr>
+                <tr><td>Business Consulting</td><td>Agile, Scrum, Jira, ROI analysis</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="sec-head" style={{ marginTop: '48px' }}>
+            <h2>Traditional Data Scientist vs. AI Forward Deployment Engineer</h2>
+            <p className="lead">How AI-FDE expands beyond offline models to full-stack enterprise architecture, integration, production deployment, and client consulting.</p>
+          </div>
+          <div className="lp-v2-table-wrap">
+            <table className="lp-v2-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Traditional Data Scientist</th>
+                  <th>AI Forward Deployment Engineer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Primary focus</td><td>Data and predictive models</td><td><span className="lp-v2-core-badge">End-to-end enterprise AI solutions</span></td></tr>
+                <tr><td>Data management</td><td>Yes</td><td><span className="lp-v2-core-badge">Yes</span></td></tr>
+                <tr><td>Statistical analysis</td><td>Yes</td><td><span className="lp-v2-core-badge">Yes</span></td></tr>
+                <tr><td>ML &amp; DL</td><td>Yes</td><td><span className="lp-v2-core-badge">Yes</span></td></tr>
+                <tr><td>Generative &amp; Agentic AI</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Data engineering</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>System designing</td><td>Limited or role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Frontend &amp; backend</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Enterprise integration</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Production deployment</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Client interaction</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Extensive</span></td></tr>
+                <tr><td>Business consulting</td><td>Role dependent</td><td><span className="lp-v2-core-badge">Core competency</span></td></tr>
+                <tr><td>Success measurement</td><td>Model performance and insights</td><td><span className="lp-v2-core-badge">Business impact, adoption, reliability and ROI</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="sec-head" style={{ marginTop: '48px' }}>
+            <h2>Career Opportunities</h2>
+            <p className="lead">16 high-growth AI engineering, architecture, deployment, and enterprise consulting roles.</p>
+          </div>
+          <div className="lp-v2-career-chips">
+            {[
+              'AI Forward Deployment Engineer',
+              'Forward Deployed Engineer (FDE)',
+              'Full-Stack AI Engineer',
+              'Applied AI Engineer',
+              'AI Solutions Architect',
+              'AI Solutions Engineer',
+              'Generative AI Engineer',
+              'Agentic AI Engineer',
+              'Machine Learning Engineer',
+              'Data Scientist',
+              'Data Engineer',
+              'MLOps Engineer',
+              'LLMOps Engineer',
+              'AI Integration Engineer',
+              'AI Implementation Consultant',
+              'Enterprise AI Consultant',
+            ].map((role) => (
+              <span className="lp-v2-career-chip" key={role}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                </svg>
+                {role}
+              </span>
+            ))}
+          </div>
+
+          <div className="lp-v2-branding-card">
+            <div className="lp-v2-branding-eyebrow">DV ANALYTICS · TRANSFORMING YOU</div>
+            <h3 className="lp-v2-branding-title">AI FORWARD DEPLOYMENT ENGINEERING</h3>
+            <div className="lp-v2-branding-meta">25 Skill Modules • 7 Learning Phases</div>
+            <p className="lp-v2-branding-stack">
+              Data Engineering | Machine Learning | Generative AI | Agentic AI | Full-Stack Engineering | MLOps | LLMOps | Business Consulting
+            </p>
+            <p className="lp-v2-branding-quote">Beyond Building AI Models.</p>
+            <p className="lp-v2-branding-quote-accent">Delivering Enterprise AI Solutions.</p>
+            <p className="lp-v2-branding-pillars">Learn. Engineer. Build. Deploy. Transform.</p>
+          </div>
         </div>
       </section>
 

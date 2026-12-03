@@ -366,12 +366,15 @@ section[id] {
   }
   .lp-hamburger-btn {
     display: inline-flex;
+    width: 44px;
+    height: 44px;
   }
 }
 
 @media (max-width: 520px) {
   .top-cta-btn {
     padding: 10px 14px;
+    min-height: 44px;
     font-size: 0.82rem;
   }
   .logo {

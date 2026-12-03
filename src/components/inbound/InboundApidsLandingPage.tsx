@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { googleReviewsData, GOOGLE_REVIEWS_LINK } from '../../data/googleReviewsData';
 import { CompaniesSection } from '../CompaniesSection';
 import './InboundLandingPage.css';
+import { BatchCountdownSection } from '../BatchCountdownSection';
 import { BrochureLeadModal } from '../BrochureLeadModal';
 
 export interface InboundApidsLandingPageProps {
@@ -528,42 +529,13 @@ export const InboundApidsLandingPage: React.FC<InboundApidsLandingPageProps> = (
             </div>
           </div>
 
-          {/* Full-Width 5-Step Path Card */}
-          <div className="path-card" aria-label="End-to-End Solution Lifecycle">
-            <div className="path-top">
-              <span>APIDS: End-to-End Project Lifecycle</span>
-              <span>Business Problem → Deployed &amp; Monitored AI Solution</span>
-            </div>
-            <ol className="path">
-              <li>
-                <b>1. Data Management</b>
-                <span>SQL, Python &amp; SAS Base and Advance Programming.</span>
-              </li>
-              <li>
-                <b>2. Analysis &amp; Viz</b>
-                <span>Excel AI, Power BI &amp; Tableau.</span>
-              </li>
-              <li>
-                <b>3. Data Mining &amp; AI</b>
-                <span>Machine Learning, Deep Learning, Gen AI &amp; Agentic AI.</span>
-              </li>
-              <li>
-                <b>4. Data Engineering</b>
-                <span>ETL pipelines, PySpark &amp; Databricks.</span>
-              </li>
-              <li>
-                <b>5. Cloud Deployment</b>
-                <span>FastAPI, Docker, MLOps, LLMOps and Monitoring.</span>
-              </li>
-            </ol>
-            <div className="path-bracket">
-              <strong>The Data Scientist with AI Deployment Engineering covers the complete lifecycle.</strong>
-              <span>From raw business data to verified model to deployed operational service.</span>
-            </div>
-          </div>
-
         </div>
       </section>
+
+      {/* -------------------------------------------------------------------------
+          LIVE BATCH COUNTDOWN TIMER
+          ------------------------------------------------------------------------- */}
+      <BatchCountdownSection variant="landing" />
 
       {/* -------------------------------------------------------------------------
           SECTION 2: IN ONE MINUTE

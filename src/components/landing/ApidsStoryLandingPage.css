@@ -359,12 +359,15 @@ section[id] {
   }
   .lp-hamburger-btn {
     display: inline-flex;
+    width: 44px;
+    height: 44px;
   }
 }
 
 @media (max-width: 520px) {
   .top-cta-btn {
     padding: 10px 14px;
+    min-height: 44px;
     font-size: 0.82rem;
   }
   .logo {
@@ -3795,6 +3798,9 @@ footer.lp-footer .wrap {
     bottom: 0;
     left: 0;
     right: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     transform: none;
     flex-direction: row;
     align-items: stretch;
@@ -3810,6 +3816,8 @@ footer.lp-footer .wrap {
 
   .lp-side-actions-dock .get-call-btn-trigger {
     flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
     justify-content: center;
     writing-mode: horizontal-tb !important;
     text-orientation: initial !important;
@@ -3853,6 +3861,13 @@ footer.lp-footer .wrap {
 }
 
 @media (max-width: 480px) {
+  .lp-page-wrapper .lp-form-input[readonly] {
+    font-size: 0.84rem;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
   .lp-page-wrapper .hero-stat-pill {
     flex: 1 1 100%;
   }
@@ -3881,6 +3896,242 @@ footer.lp-footer .wrap {
     justify-content: center;
   }
 }
+
+/* ============================================================================
+   ADDITIVE SCOPED STYLES FOR ROADMAP OUTCOMES, LIFECYCLE, CAREER CHIPS & BRANDING
+   ============================================================================ */
+
+.lp-v2-section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line, #e3e8f3);
+}
+
+.lp-v2-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid #e3e8f3;
+  border-radius: 14px;
+  background: #ffffff;
+  margin-top: 20px;
+}
+
+.lp-v2-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.lp-v2-table th,
+.lp-v2-table td {
+  padding: 12px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e3e8f3;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.lp-v2-table tr:last-child td {
+  border-bottom: none;
+}
+
+.lp-v2-table th {
+  background: #eef2ff;
+  color: #1639c8;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.lp-v2-table td:first-child {
+  font-weight: 700;
+  color: #101828;
+  width: 30%;
+}
+
+.lp-v2-table td:last-child {
+  color: #334155;
+}
+
+.lp-v2-table .lp-v2-core-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #1639c8;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.lp-v2-lifecycle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.lp-v2-lifecycle-card {
+  border: 1.5px solid #e3e8f3;
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: #fbfcff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lp-v2-lifecycle-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1639c8;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.lp-v2-lifecycle-card h4 {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #101828;
+}
+
+.lp-v2-lifecycle-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #5b6475;
+  line-height: 1.5;
+}
+
+.lp-v2-career-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.lp-v2-career-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid #e3e8f3;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  background: #fbfcff;
+  color: #101828;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.lp-v2-career-chip:hover {
+  border-color: #1639c8;
+  transform: translateY(-1px);
+}
+
+.lp-v2-career-chip svg {
+  color: #1639c8;
+  flex-shrink: 0;
+}
+
+.lp-v2-objective-box {
+  border: 1.5px solid #e3e8f3;
+  border-left: 5px solid #1639c8;
+  border-radius: 12px;
+  padding: 20px 24px;
+  font-size: 1.03rem;
+  line-height: 1.6;
+  color: #1e293b;
+  background: #fbfcff;
+  margin-top: 18px;
+}
+
+.lp-v2-tagline {
+  text-align: center;
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin: 26px 0 4px;
+  color: #0b1e4a;
+  line-height: 1.45;
+}
+
+.lp-v2-branding-card {
+  margin-top: 28px;
+  border-radius: 18px;
+  padding: 28px 24px;
+  background: linear-gradient(135deg, #0b1e4a 0%, #142c6b 100%);
+  color: #ffffff;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lp-v2-branding-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+
+.lp-v2-branding-title {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.lp-v2-branding-meta {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin-bottom: 12px;
+}
+
+.lp-v2-branding-stack {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  max-width: 820px;
+  margin: 0 auto 16px;
+  line-height: 1.55;
+}
+
+.lp-v2-branding-quote {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.lp-v2-branding-quote-accent {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #fbbf24;
+  margin: 0 0 10px;
+}
+
+.lp-v2-branding-pillars {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .lp-v2-lifecycle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .lp-v2-lifecycle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 
 
