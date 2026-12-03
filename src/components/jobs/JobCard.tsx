@@ -11,22 +11,11 @@ interface JobCardProps {
 export const JobCard: React.FC<JobCardProps> = ({
   job,
   onApply,
-  onViewProfile,
   isApplied = false,
 }) => {
   const handleApplyClick = () => {
     if (!job.isOpen || isApplied) return;
     onApply(job);
-  };
-
-  const handleViewProfileClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (!job.jobProfileUrl) return;
-    if (onViewProfile) {
-      onViewProfile(job);
-    } else {
-      window.open(job.jobProfileUrl, '_blank', 'noopener,noreferrer');
-    }
   };
 
   return (
@@ -108,26 +97,6 @@ export const JobCard: React.FC<JobCardProps> = ({
 
       {/* Action Buttons */}
       <div className="job-card-actions">
-        {job.jobProfileUrl ? (
-          <button
-            type="button"
-            onClick={handleViewProfileClick}
-            className="btn-view-profile"
-            title="View complete job profile"
-          >
-            <span>View Job Profile</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
-            </svg>
-          </button>
-        ) : (
-          <span className="btn-view-profile" style={{ opacity: 0.6, cursor: 'default' }}>
-            Profile Link N/A
-          </span>
-        )}
-
         {job.isOpen ? (
           isApplied ? (
             <button type="button" className="btn-apply-job applied" disabled>
