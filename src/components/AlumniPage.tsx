@@ -249,7 +249,7 @@ export const AlumniPage: React.FC<AlumniPageProps> = ({ onEnroll }) => {
           <h2>Ready to Build Your Own Success Story?</h2>
           <p>
             Join our job-oriented programs and get skilled by industry leaders. Take the first step 
-            towards your career transition in Data Analytics, Data Science, or Cybersecurity.
+            towards your career transition in Data Analytics, Data Science, or AI Engineering.
           </p>
           <button 
             type="button" 

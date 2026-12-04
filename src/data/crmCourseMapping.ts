@@ -18,18 +18,6 @@ const CRM_COURSE_MAPPINGS: Record<string, CrmCourseMapping> = {
     crmCourseLabel: 'APIDA',
     crmCourseName: 'Advance Program in Industrial Data Analytics with Gen AI & Agentic AI',
   },
-  specialist: {
-    websiteCourseId: 'specialist',
-    crmCourseId: 'data-analytics-specialist',
-    crmCourseLabel: 'DAS',
-    crmCourseName: 'Data Analytics Specialist',
-  },
-  apcs: {
-    websiteCourseId: 'apcs',
-    crmCourseId: 'apcs',
-    crmCourseLabel: 'APCF',
-    crmCourseName: 'AI Integrated Advanced Program in Cybersecurity & Forensics',
-  },
   fde: {
     websiteCourseId: 'fde',
     crmCourseId: 'forward-deployed-engineer',

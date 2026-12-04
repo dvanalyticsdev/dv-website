@@ -145,35 +145,35 @@
       "src": "^/data-analytics-course-india/?$",
       "status": 302,
       "headers": {
-        "Location": "/courses/data-analytics-specialist/"
+        "Location": "/courses/apida/"
       }
     },
     {
       "src": "^/data-analytics-course-online/?$",
       "status": 302,
       "headers": {
-        "Location": "/courses/data-analytics-specialist/"
+        "Location": "/courses/apida/"
       }
     },
     {
       "src": "^/data-analytics-course-karnataka/?$",
       "status": 302,
       "headers": {
-        "Location": "/courses/data-analytics-specialist/"
+        "Location": "/courses/apida/"
       }
     },
     {
       "src": "^/data-analytics-course-odisha/?$",
       "status": 302,
       "headers": {
-        "Location": "/courses/data-analytics-specialist/"
+        "Location": "/courses/apida/"
       }
     },
     {
       "src": "^/data-analytics-course-fees/?$",
       "status": 302,
       "headers": {
-        "Location": "/courses/data-analytics-specialist/"
+        "Location": "/courses/apida/"
       }
     },
     {
@@ -251,34 +251,6 @@
       "status": 302,
       "headers": {
         "Location": "/courses/ai-forward-deployment-engineer/"
-      }
-    },
-    {
-      "src": "^/cybersecurity-course/?$",
-      "status": 302,
-      "headers": {
-        "Location": "/courses/cybersecurity-forensics/"
-      }
-    },
-    {
-      "src": "^/cybersecurity-course-india/?$",
-      "status": 302,
-      "headers": {
-        "Location": "/courses/cybersecurity-forensics/"
-      }
-    },
-    {
-      "src": "^/cybersecurity-course-bangalore/?$",
-      "status": 302,
-      "headers": {
-        "Location": "/courses/cybersecurity-forensics/"
-      }
-    },
-    {
-      "src": "^/cybersecurity-course-bhubaneswar/?$",
-      "status": 302,
-      "headers": {
-        "Location": "/courses/cybersecurity-forensics/"
       }
     },
     {

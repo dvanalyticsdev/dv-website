@@ -3,8 +3,6 @@ import { seoLandingPages } from '../data/seoLandingPages.ts';
 export const courseSlugById: Record<string, string> = {
   apids: 'apids',
   apida: 'apida',
-  specialist: 'data-analytics-specialist',
-  apcs: 'cybersecurity-forensics',
   fde: 'ai-forward-deployment-engineer',
   flp: 'flexi-learning-program',
 };
@@ -56,14 +54,12 @@ export const seoLandingPageRedirects: Record<string, string> = {
   'ai-course-for-freshers': '/courses/apids/',
   'ai-course-for-working-professionals': '/courses/apids/',
 
-  // Data Analytics -> DAS (/courses/data-analytics-specialist/)
-  'data-analytics-course-india': '/courses/data-analytics-specialist/',
-  'data-analytics-course-online': '/courses/data-analytics-specialist/',
-  'data-analytics-course-karnataka': '/courses/data-analytics-specialist/',
-  'data-analytics-course-odisha': '/courses/data-analytics-specialist/',
-  'data-analytics-course-fees': '/courses/data-analytics-specialist/',
-
   // Data Analytics + Gen AI -> APIDA (/courses/apida/)
+  'data-analytics-course-india': '/courses/apida/',
+  'data-analytics-course-online': '/courses/apida/',
+  'data-analytics-course-karnataka': '/courses/apida/',
+  'data-analytics-course-odisha': '/courses/apida/',
+  'data-analytics-course-fees': '/courses/apida/',
   'generative-ai-data-analytics-course-bhubaneswar': '/courses/apida/',
 
   // Forward Deployment Engineer (FDE) & GenAI / Agentic AI -> FDE (/courses/ai-forward-deployment-engineer/)
@@ -77,12 +73,6 @@ export const seoLandingPageRedirects: Record<string, string> = {
   'agentic-ai-course': '/courses/ai-forward-deployment-engineer/',
   'agentic-ai-course-india': '/courses/ai-forward-deployment-engineer/',
   'agentic-ai-course-bangalore': '/courses/ai-forward-deployment-engineer/',
-
-  // Cybersecurity -> APCF (/courses/cybersecurity-forensics/)
-  'cybersecurity-course': '/courses/cybersecurity-forensics/',
-  'cybersecurity-course-india': '/courses/cybersecurity-forensics/',
-  'cybersecurity-course-bangalore': '/courses/cybersecurity-forensics/',
-  'cybersecurity-course-bhubaneswar': '/courses/cybersecurity-forensics/',
 };
 
 const legacyPageAliases: Record<string, string> = {

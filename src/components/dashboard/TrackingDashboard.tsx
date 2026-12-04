@@ -312,23 +312,19 @@ export const TrackingDashboard: React.FC<TrackingDashboardProps> = ({ onNavigate
     return { trendPoints: points, linePath: l, areaPath: a };
   }, [trendData]);
 
-  // 1. Course-wise Breakdown - Permanently list all 5 core courses
+  // 1. Course-wise Breakdown - Permanently list all 3 core courses
   const courseBreakdown = useMemo(() => {
-    // The 5 primary courses of DV Analytics
+    // The 3 primary courses of DV Analytics
     const CORE_COURSES = [
       { id: 'APIDS', name: 'APIDS (Data Science with AI Deployment)' },
       { id: 'APIDA', name: 'APIDA (Data Science with Gen AI)' },
       { id: 'FDE', name: 'FDE (AI Forward Deployment Engineer)' },
-      { id: 'DAS', name: 'DAS (Data Analytics Specialist)' },
-      { id: 'APCF', name: 'APCF (AI Integrated Cybersecurity & Forensics)' },
     ];
 
     const counts: Record<string, number> = {
       'APIDS (Data Science with AI Deployment)': 0,
       'APIDA (Data Science with Gen AI)': 0,
       'FDE (AI Forward Deployment Engineer)': 0,
-      'DAS (Data Analytics Specialist)': 0,
-      'APCF (AI Integrated Cybersecurity & Forensics)': 0,
     };
 
     // Count submissions into core courses or extra courses
@@ -340,10 +336,6 @@ export const TrackingDashboard: React.FC<TrackingDashboardProps> = ({ onNavigate
         counts['APIDA (Data Science with Gen AI)']++;
       } else if (c.includes('FDE') || c.includes('DEPLOYMENT')) {
         counts['FDE (AI Forward Deployment Engineer)']++;
-      } else if (c.includes('SPECIALIST') || c.includes('DAS')) {
-        counts['DAS (Data Analytics Specialist)']++;
-      } else if (c.includes('CYBER') || c.includes('APCF') || c.includes('APCS')) {
-        counts['APCF (AI Integrated Cybersecurity & Forensics)']++;
       } else if (c.includes('FLEXI') || c.includes('FLP')) {
         const name = 'FLP (Flexi Learning Program)';
         counts[name] = (counts[name] || 0) + 1;
@@ -393,8 +385,6 @@ export const TrackingDashboard: React.FC<TrackingDashboardProps> = ({ onNavigate
       { path: '/courses/apids/', label: 'APIDS Course Page' },
       { path: '/courses/apida/', label: 'APIDA Course Page' },
       { path: '/courses/fde/', label: 'FDE Course Page' },
-      { path: '/courses/specialist/', label: 'DAS Specialist Course Page' },
-      { path: '/courses/apcs/', label: 'APCF Cybersecurity Course Page' },
       { path: '/courses/flp/', label: 'FLP Self-Paced Course Page' },
       { path: '/enroll', label: 'Official Course Enrollment' },
     ];

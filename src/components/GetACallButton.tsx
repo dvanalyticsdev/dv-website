@@ -14,8 +14,6 @@ import {
 const COURSE_OPTIONS = [
   'Advanced Program in Industrial Data Science with AI Deployment (APIDS)',
   'Advance Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA)',
-  'Data Analytics Specialist (DAS)',
-  'AI Integrated Advanced Program in Cybersecurity & Forensics (APCF)',
   'AI Forward Deployment Engineer (FDE)',
   'Other / General Inquiry',
 ];

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './UpcomingBatchesPage.css';
 import { trackEvent } from '../utils/analytics';
 import {
-  DATA_PROGRAMS_BATCH_TARGET,
+  DATA_PROGRAM_OPTIONS,
   FDE_BATCH_TARGET,
   calculateCountdownTime,
 } from '../data/batchSchedule';
@@ -21,9 +21,13 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
   const [apidaSeats] = useState(() => Math.floor(Math.random() * 6) + 5);
   const [fdeSeats] = useState(() => Math.floor(Math.random() * 6) + 5);
 
-  // Countdown for APIDS & APIDA
+  const [selectedDataProgram, setSelectedDataProgram] = useState<'apids' | 'apida'>('apids');
+  const activeDataProgram = DATA_PROGRAM_OPTIONS[selectedDataProgram];
+  const activeDataTarget = new Date(activeDataProgram.startDateIso).getTime();
+
+  // Countdown for APIDS / APIDA
   const [dataProgramsTimeLeft, setDataProgramsTimeLeft] = useState(() =>
-    calculateCountdownTime(DATA_PROGRAMS_BATCH_TARGET)
+    calculateCountdownTime(activeDataTarget)
   );
 
   // Countdown for FDE
@@ -33,7 +37,7 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
 
   useEffect(() => {
     const updateTimers = () => {
-      setDataProgramsTimeLeft(calculateCountdownTime(DATA_PROGRAMS_BATCH_TARGET));
+      setDataProgramsTimeLeft(calculateCountdownTime(activeDataTarget));
       setFdeTimeLeft(calculateCountdownTime(FDE_BATCH_TARGET));
     };
 
@@ -41,7 +45,7 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
     const interval = setInterval(updateTimers, 1000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [activeDataTarget]);
 
   const handleCallModalTrigger = (sourceProgram?: string) => {
     trackEvent('click_get_a_call', {
@@ -77,12 +81,26 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
 
           {/* Dual Countdown Timers */}
           <div className="ub-dual-timers-container">
-            {/* Timer 1: APIDS & APIDA */}
+            {/* Timer 1: APIDS / APIDA */}
             <div className="ub-timer-wrapper">
               <div className="ub-timer-header">
-                <div className="ub-timer-program-tags">
-                  <span className="ub-timer-tag ub-timer-tag-apids">APIDS</span>
-                  <span className="ub-timer-tag ub-timer-tag-apida">APIDA</span>
+                <div className="ub-timer-program-tags" role="tablist" aria-label="Select Data Program">
+                  {(['apids', 'apida'] as const).map((programKey) => {
+                    const option = DATA_PROGRAM_OPTIONS[programKey];
+                    const isActive = selectedDataProgram === programKey;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setSelectedDataProgram(programKey)}
+                        className={`ub-timer-tag ub-timer-tag-btn ub-timer-tag-${option.tone} ${isActive ? 'is-active' : 'is-inactive'}`}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
                 </div>
                 <div className="ub-timer-date-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -91,11 +109,11 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  <span>Starts Dec 5th</span>
+                  <span>{activeDataProgram.startDateLabel}</span>
                 </div>
               </div>
-              <h2 className="ub-timer-title">Data Science (APIDS) &amp; Data Analytics (APIDA)</h2>
-              <div className="ub-timer-subtitle">Next Flagship Cohort Launch • Limited Seats Remaining</div>
+              <h2 className="ub-timer-title">{activeDataProgram.title}</h2>
+              <div className="ub-timer-subtitle">{activeDataProgram.subtitle}</div>
 
               <div className="ub-timer-grid">
                 <div className="ub-timer-box">

@@ -16,6 +16,37 @@ export interface BatchCohortConfig {
 
 export const COHORT_URGENCY_LABEL = 'DECEMBER 2026 FLAGSHIP COHORTS NOW OPEN';
 
+export interface DataProgramOption {
+  id: 'apids' | 'apida';
+  label: string;
+  tone: 'apids' | 'apida';
+  title: string;
+  subtitle: string;
+  startDateLabel: string;
+  startDateIso: string;
+}
+
+export const DATA_PROGRAM_OPTIONS: Record<'apids' | 'apida', DataProgramOption> = {
+  apids: {
+    id: 'apids',
+    label: 'APIDS',
+    tone: 'apids',
+    title: 'Advanced Program in Industrial Data Science with AI Deployment (APIDS)',
+    subtitle: 'Next Flagship Cohort Launch • Limited Seats Remaining',
+    startDateLabel: 'Starts Dec 5th',
+    startDateIso: '2026-12-05T10:00:00+05:30',
+  },
+  apida: {
+    id: 'apida',
+    label: 'APIDA',
+    tone: 'apida',
+    title: 'Advance Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA)',
+    subtitle: 'Next Flagship Cohort Launch • Limited Seats Remaining',
+    startDateLabel: 'Starts Dec 5th',
+    startDateIso: '2026-12-05T10:00:00+05:30',
+  },
+};
+
 export const BATCH_COHORTS: readonly BatchCohortConfig[] = [
   {
     id: 'data-programs',
@@ -25,7 +56,7 @@ export const BATCH_COHORTS: readonly BatchCohortConfig[] = [
     ],
     startDateLabel: 'Starts Dec 5th',
     startDateIso: '2026-12-05T10:00:00+05:30',
-    title: 'Data Science (APIDS) & Data Analytics (APIDA)',
+    title: 'Advanced Program in Industrial Data Science with AI Deployment (APIDS)',
     subtitle: 'Next Flagship Cohort Launch • Limited Seats Remaining',
   },
   {

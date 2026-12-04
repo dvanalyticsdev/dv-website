@@ -346,6 +346,20 @@ export const Header: React.FC<HeaderProps> = ({
 
       <li className="nav-item">
         <a
+          href={getPathFromPage('upcoming-batches')}
+          className={`btn-enroll-header nav-upcoming-btn ${activePage === 'upcoming-batches' ? 'active' : ''}`}
+          onClick={(e) => {
+            e.preventDefault();
+            setMobileMenuOpen(false);
+            if (onNavClick) onNavClick('upcoming-batches');
+          }}
+        >
+          Upcoming Batches
+        </a>
+      </li>
+
+      <li className="nav-item">
+        <a
           href={getPathFromPage('blogs')}
           className={activePage === 'blogs' ? 'active' : ''}
           onClick={(e) => {
@@ -589,6 +603,20 @@ export const Header: React.FC<HeaderProps> = ({
                     }}
                   >
                     Apply Job
+                  </a>
+                </li>
+
+                <li className="nav-item">
+                  <a
+                    href={getPathFromPage('upcoming-batches')}
+                    className={`btn-enroll-header nav-upcoming-btn ${activePage === 'upcoming-batches' ? 'active' : ''}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setMobileMenuOpen(false);
+                      if (onNavClick) onNavClick('upcoming-batches');
+                    }}
+                  >
+                    Upcoming Batches
                   </a>
                 </li>
 

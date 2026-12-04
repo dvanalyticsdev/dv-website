@@ -141,3 +141,93 @@
     max-width: 85px;
   }
 }
+
+/* ============================================================================
+   WHY CHOOSE DV ANALYTICS — STRUCTURED INTRO POINTS
+   ============================================================================ */
+
+.hero-section {
+  padding-bottom: 2.25rem;
+}
+
+.badges-intro-lead {
+  max-width: 760px;
+  margin: 1rem auto 1.5rem;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: #334155;
+  text-align: center;
+  font-weight: 500;
+}
+
+.badges-intro-points {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  text-align: left;
+}
+
+.badges-intro-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.badges-intro-point:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  transform: translateY(-1px);
+}
+
+.badges-intro-point > .badges-point-check {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f15a24 0%, #e11d48 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.badges-intro-point strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+  line-height: 1.3;
+}
+
+.badges-intro-point div span {
+  display: block;
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .badges-intro-points {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .badges-intro-point {
+    padding: 0.85rem 1rem;
+  }
+}

@@ -144,6 +144,38 @@
   letter-spacing: 0.05em;
 }
 
+.ub-timer-tag-btn {
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.ub-timer-tag-btn:hover {
+  transform: translateY(-1px);
+  opacity: 1;
+}
+
+.ub-timer-tag-btn.is-inactive {
+  opacity: 0.55;
+}
+
+.ub-timer-tag-btn.is-active {
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.ub-timer-tag-apids.is-active {
+  background: rgba(59, 130, 246, 0.45);
+  color: #ffffff;
+  border-color: #60a5fa;
+}
+
+.ub-timer-tag-apida.is-active {
+  background: rgba(168, 85, 247, 0.45);
+  color: #ffffff;
+  border-color: #c084fc;
+}
+
 .ub-timer-tag-apids {
   background: rgba(59, 130, 246, 0.25);
   color: #93c5fd;

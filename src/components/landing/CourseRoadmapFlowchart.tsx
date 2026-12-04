@@ -851,3 +851,167 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
     </section>
   );
 };
+
+interface PhaseGroup {
+  phaseNumber: string;
+  phaseTag: string;
+  phaseTitle: string;
+  accent: string;
+  skills: Array<{
+    title: string;
+    description: string;
+  }>;
+}
+
+export interface CoursePhaseRoadmapProps {
+  course: CourseRoadmapKey;
+  variant?: 'home' | 'course';
+  heading?: string;
+  subheading?: string;
+}
+
+export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
+  course,
+  variant = 'course',
+  heading,
+  subheading,
+}) => {
+  const [expandedPhase, setExpandedPhase] = useState<number | null>(null);
+  const config = ROADMAP_CONFIGS[course];
+  const moduleNodes = config.nodes.filter((n) => Boolean(n.badge));
+  const isCollapsible = variant === 'home';
+
+  // Group skill nodes by phaseLabel so numbering is phase-wise (01, 02, 03...)
+  const phaseGroups: PhaseGroup[] = [];
+  const phaseIndexMap = new Map<string, number>();
+
+  moduleNodes.forEach((node) => {
+    const rawLabel = node.phaseLabel || 'Core Phase';
+    const existingIdx = phaseIndexMap.get(rawLabel);
+
+    if (existingIdx !== undefined) {
+      phaseGroups[existingIdx].skills.push({
+        title: node.fullTitle || node.titleLines.join(' '),
+        description: node.description || node.subtitle,
+      });
+      return;
+    }
+
+    const phaseIdx = phaseGroups.length;
+    phaseIndexMap.set(rawLabel, phaseIdx);
+    const pal = PALETTES[node.palette];
+    const parts = rawLabel.split('·').map((part) => part.trim());
+    const phaseTag = parts[0] || `Phase ${phaseIdx + 1}`;
+    const phaseTitle = parts[1] || rawLabel;
+
+    phaseGroups.push({
+      phaseNumber: String(phaseIdx + 1).padStart(2, '0'),
+      phaseTag,
+      phaseTitle,
+      accent: pal.accent,
+      skills: [
+        {
+          title: node.fullTitle || node.titleLines.join(' '),
+          description: node.description || node.subtitle,
+        },
+      ],
+    });
+  });
+
+  const resolvedHeading =
+    heading ||
+    (variant === 'home'
+      ? 'Roadmap to Becoming a Data Scientist'
+      : `${config.heading} — Phase-Wise Roadmap`);
+
+  const resolvedSubheading = subheading || config.subheading;
+
+  const togglePhase = (idx: number) => {
+    setExpandedPhase((current) => (current === idx ? null : idx));
+  };
+
+  return (
+    <section
+      className={`dv-roadmap-section dv-phase-roadmap-section ${variant === 'home' ? 'is-home' : 'is-course'}`}
+      id={variant === 'home' ? 'roadmap' : 'course-phase-roadmap'}
+      aria-label={resolvedHeading}
+    >
+      <div className="wrap dv-roadmap-wrap">
+        {variant === 'home' ? (
+          <>
+            <div className="programs-section-header dv-phase-home-header">
+              <div className="section-title-wrapper">
+                <h2 className="section-title-divider">{resolvedHeading}</h2>
+              </div>
+            </div>
+            <p className="dv-phase-home-subheading">{resolvedSubheading}</p>
+          </>
+        ) : (
+          <div className="dv-roadmap-header dv-phase-course-header">
+            <div className="dv-roadmap-eyebrow">{config.eyebrow}</div>
+            <h2>{resolvedHeading}</h2>
+            <p>{resolvedSubheading}</p>
+          </div>
+        )}
+
+        <div className={isCollapsible ? 'dv-phase-accordion-list' : 'dv-phase-roadmap-grid'}>
+          {phaseGroups.map((phase, idx) => {
+            const isOpen = !isCollapsible || expandedPhase === idx;
+            return (
+              <article
+                key={phase.phaseNumber}
+                className={`dv-roadmap-detail-card dv-phase-roadmap-card ${isCollapsible ? 'is-collapsible' : ''} ${isOpen ? 'is-open' : ''}`}
+                style={{ ['--c' as string]: phase.accent }}
+              >
+                {isCollapsible ? (
+                  <button
+                    type="button"
+                    className="dv-phase-card-head dv-phase-accordion-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => togglePhase(idx)}
+                  >
+                    <span className="dv-roadmap-detail-badge dv-phase-badge">{phase.phaseNumber}</span>
+                    <div className="dv-phase-card-titles">
+                      <span className="dv-roadmap-detail-phase">
+                        {phase.phaseTag} · {phase.skills.length}{' '}
+                        {phase.skills.length === 1 ? 'Module' : 'Modules'}
+                      </span>
+                      <h3 className="dv-phase-card-heading">{phase.phaseTitle}</h3>
+                    </div>
+                    <span className={`dv-phase-chevron ${isOpen ? 'is-open' : ''}`} aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </span>
+                  </button>
+                ) : (
+                  <div className="dv-phase-card-head">
+                    <span className="dv-roadmap-detail-badge dv-phase-badge">{phase.phaseNumber}</span>
+                    <div className="dv-phase-card-titles">
+                      <span className="dv-roadmap-detail-phase">
+                        {phase.phaseTag} · {phase.skills.length}{' '}
+                        {phase.skills.length === 1 ? 'Module' : 'Modules'}
+                      </span>
+                      <h3 className="dv-phase-card-heading">{phase.phaseTitle}</h3>
+                    </div>
+                  </div>
+                )}
+
+                {isOpen && (
+                  <ul className="dv-phase-skills-list">
+                    {phase.skills.map((skill) => (
+                      <li key={skill.title} className="dv-phase-skill-item">
+                        <h4>{skill.title}</h4>
+                        <p>{skill.description}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};

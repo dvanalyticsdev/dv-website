@@ -1,4 +1,4 @@
-export interface SubSection {
+﻿export interface SubSection {
   title: string;
   topics: string[];
   applications?: string[];
@@ -47,7 +47,7 @@ export const coursesData: Record<string, DetailedCourse> = {
   APIDS: {
     id: 'apids',
     title: 'Advanced Program in Industrial Data Science with AI Deployment (APIDS)',
-    tagline: 'A comprehensive industry-oriented program covering the complete lifecycle of data-driven business solutions—from data collection to AI deployment in the cloud.',
+    tagline: 'A comprehensive industry-oriented program covering the complete lifecycle of data-driven business solutionsâ€”from data collection to AI deployment in the cloud.',
     overview: 'The Advanced Program in Industrial Data Science and AI (APIDS) is designed for students, graduates and working professionals who want to build a career in Data Science, Artificial Intelligence and Analytics.\n\nThis program covers essential skills such as Python, SQL, Machine Learning, Deep Learning, Generative AI and AI deployment. Students will learn through practical projects and industry-focused training to understand how data and AI are used to solve real-world business problems.\n\nThe course also introduces learners to Large Language Models (LLMs), cloud technologies and MLOps, helping them develop the skills needed to work on modern AI and Data Science projects.',
     duration: '6-8 Months',
     practicalExposure: [
@@ -1009,728 +1009,16 @@ export const coursesData: Record<string, DetailedCourse> = {
     ],
     careerAdvantage: 'The APIDA program bridges the gap between traditional reporting and modern AI-driven analytics by combining Data Management, Business Intelligence, Statistical Analytics, Machine Learning, and MLOps, helping learners become highly employable analytics professionals capable of driving business decisions through data.',
   },
-
-  SPECIALIST: {
-    id: 'specialist',
-    title: 'Data Analytics Specialist (DAS)',
-    tagline: 'Build expertise in Data Analytics, Business Intelligence, Reporting, and Data Visualization with industry-standard tools.',
-    overview: 'The Data Analytics Specialist (DAS) program is designed for graduates, working professionals, and career transition candidates who want to build expertise in Data Analytics, Business Intelligence, Reporting, and Data Visualization.\n\nThe program focuses on developing strong analytical and business problem-solving skills through industry-standard tools and technologies. Participants learn how to collect, manage, analyze, visualize, and communicate data-driven insights that support strategic business decisions.\n\nThe DAS program prepares learners for analytics careers across Banking, Finance, Retail, Telecom, Healthcare, Manufacturing, E-Commerce, and Consulting industries.',
-    duration: '3-4 Months',
-    practicalExposure: [
-      'Instructor-Led Training',
-      'Hands-on Assignments',
-      'Real-Time Case Studies',
-      'Dashboard Development',
-      'Business Analytics Projects',
-      'Industry-Oriented Applications',
-    ],
-    theme: 'orange',
-    modules: [
-      {
-        title: 'Module 1: Data Management',
-        description: 'Data management is the foundation of analytics. This module focuses on collecting, storing, retrieving, and preparing data for business analysis.',
-        sections: [
-          {
-            title: 'SQL (Structured Query Language)',
-            topics: [
-              'Database Fundamentals',
-              'Relational Database Concepts',
-              'Data Types',
-              'DDL, DML, and DCL Commands',
-              'Filtering & Sorting',
-              'Aggregations',
-              'Joins',
-              'Subqueries',
-              'Views',
-              'Functions',
-              'Stored Procedures',
-              'Window Functions',
-            ],
-            applications: [
-              'Customer Analytics',
-              'Sales Analytics',
-              'Banking Analytics',
-              'Financial Reporting',
-              'Business Intelligence Reporting',
-            ],
-          },
-          {
-            title: 'Python Programming',
-            topics: [
-              'Python Fundamentals',
-              'Variables & Data Types',
-              'Conditional Statements',
-              'Loops',
-              'Functions',
-              'File Handling',
-              'Data Processing',
-              'Python Libraries',
-              'Data Automation',
-            ],
-            applications: [
-              'Data Cleaning',
-              'Data Transformation',
-              'Business Analytics',
-              'Process Automation',
-              'Reporting Automation',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 2: Data Analysis & Visualization',
-        description: 'This module focuses on transforming raw business data into meaningful insights and interactive dashboards.',
-        sections: [
-          {
-            title: 'Excel + AI',
-            topics: [
-              'Advanced Excel',
-              'Lookup Functions',
-              'Pivot Tables',
-              'Power Query',
-              'Power Pivot',
-              'Dashboard Design',
-              'AI-Assisted Analysis',
-              'Forecasting Techniques',
-            ],
-            applications: [
-              'MIS Reporting',
-              'Sales Performance Analysis',
-              'Financial Analysis',
-              'HR Analytics',
-              'Business Planning',
-            ],
-          },
-          {
-            title: 'Power BI',
-            topics: [
-              'Data Import & Transformation',
-              'Data Modeling',
-              'DAX Functions',
-              'Power Query',
-              'Dashboard Development',
-              'KPI Design',
-              'Drill Through Analytics',
-              'Publishing Reports',
-            ],
-            applications: [
-              'Executive Dashboards',
-              'Financial Dashboards',
-              'Customer Analytics',
-              'Business Intelligence Reporting',
-            ],
-          },
-          {
-            title: 'Tableau',
-            topics: [
-              'Tableau Desktop',
-              'Data Connections',
-              'Data Blending',
-              'Calculated Fields',
-              'Dashboard Development',
-              'Storytelling with Data',
-              'Advanced Visualizations',
-            ],
-            applications: [
-              'Interactive Reporting',
-              'Marketing Analytics',
-              'Operations Analytics',
-              'Customer Insights',
-            ],
-          },
-        ],
-      },
-    ],
-    industryProjects: [
-      {
-        domain: 'Banking & Finance',
-        projects: [
-          {
-            title: 'Credit Risk Portfolio Dashboard',
-            description: 'Analyze loan portfolio performance, NPAs, delinquency (DPD), approval rates, and customer risk segments using SQL and Power BI dashboards.',
-          },
-          {
-            title: 'Loan Application Analysis',
-            description: 'Analyze loan applications, approval/rejection trends, customer demographics, and branch-wise performance to support lending decisions.',
-          },
-          {
-            title: 'Collection & Recovery Analytics',
-            description: 'Monitor overdue accounts, recovery efficiency, collection performance, and delinquency trends using interactive dashboards.',
-          },
-          {
-            title: 'Customer Banking Analytics',
-            description: 'Analyze customer transactions, deposits, loans, product usage, and customer profitability to improve business growth.',
-          },
-          {
-            title: 'Branch Performance Dashboard',
-            description: 'Build executive dashboards showing branch-wise revenue, CASA growth, loans, customer acquisition, and operational KPIs.',
-          },
-        ],
-      },
-      {
-        domain: 'Telecom',
-        projects: [
-          {
-            title: 'Customer Churn Analysis Dashboard',
-            description: 'Analyze customer churn trends, recharge behavior, complaints, and service usage to identify retention opportunities.',
-          },
-          {
-            title: 'Revenue & ARPU Analytics',
-            description: 'Analyze Average Revenue Per User (ARPU), subscriber growth, recharge trends, and revenue performance.',
-          },
-          {
-            title: 'Network Performance Dashboard',
-            description: 'Monitor network uptime, call drops, data usage, and service quality across telecom regions.',
-          },
-          {
-            title: 'Customer Usage Analytics',
-            description: 'Analyze voice, SMS, internet usage, roaming, and recharge behavior for customer insights.',
-          },
-          {
-            title: 'Sales & Dealer Performance Dashboard',
-            description: 'Track SIM activations, dealer sales, recharge revenue, and regional performance using Power BI dashboards.',
-          },
-        ],
-      },
-      {
-        domain: 'E-Commerce',
-        projects: [
-          {
-            title: 'Sales Performance Dashboard',
-            description: 'Analyze sales, revenue, profit, orders, and customer growth across products, regions, and time periods.',
-          },
-          {
-            title: 'Customer Purchase Analytics',
-            description: 'Analyze customer buying behavior, repeat purchases, customer lifetime value, and retention metrics.',
-          },
-          {
-            title: 'Product Performance Dashboard',
-            description: 'Monitor best-selling products, inventory movement, pricing, returns, and profitability.',
-          },
-          {
-            title: 'Marketing Campaign Analytics',
-            description: 'Analyze campaign ROI, conversions, customer acquisition cost, and digital marketing performance.',
-          },
-          {
-            title: 'Inventory & Supply Chain Dashboard',
-            description: 'Track stock availability, warehouse inventory, supplier performance, and product demand trends.',
-          },
-        ],
-      },
-      {
-        domain: 'Healthcare',
-        projects: [
-          {
-            title: 'Hospital Performance Dashboard',
-            description: 'Monitor admissions, discharges, occupancy, revenue, and operational KPIs across departments.',
-          },
-          {
-            title: 'Patient Analytics Dashboard',
-            description: 'Analyze patient demographics, disease trends, treatment outcomes, and hospital utilization.',
-          },
-          {
-            title: 'Healthcare Claims Analysis',
-            description: 'Analyze insurance claims, approval rates, claim amounts, fraud indicators, and reimbursement performance.',
-          },
-          {
-            title: 'Appointment & OPD Analytics',
-            description: 'Track appointments, no-shows, waiting times, doctor utilization, and patient satisfaction.',
-          },
-          {
-            title: 'Pharmacy Inventory Dashboard',
-            description: 'Monitor medicine inventory, expiry tracking, stock movement, and supplier performance.',
-          },
-        ],
-      },
-      {
-        domain: 'Manufacturing & Automobile',
-        projects: [
-          {
-            title: 'Production Performance Dashboard',
-            description: 'Analyze production output, machine utilization, downtime, quality, and Overall Equipment Effectiveness (OEE).',
-          },
-          {
-            title: 'Inventory Management Analytics',
-            description: 'Track raw materials, work-in-progress, finished goods inventory, and warehouse performance.',
-          },
-          {
-            title: 'Quality Control Dashboard',
-            description: 'Monitor defect rates, rejection percentages, inspection results, and product quality KPIs.',
-          },
-          {
-            title: 'Supply Chain Analytics',
-            description: 'Analyze procurement, supplier delivery, logistics efficiency, and inventory turnover.',
-          },
-          {
-            title: 'Vehicle Sales Dashboard',
-            description: 'Monitor vehicle sales, dealer performance, revenue, market share, and customer demand across regions.',
-          },
-        ],
-      },
-      {
-        domain: 'Pharmaceutical Industry',
-        projects: [
-          {
-            title: 'Pharmaceutical Sales Dashboard',
-            description: 'Analyze medicine sales, revenue, territory performance, product growth, and prescription trends.',
-          },
-          {
-            title: 'Inventory & Distribution Analytics',
-            description: 'Monitor medicine inventory, warehouse stock, distributor performance, and supply chain efficiency.',
-          },
-          {
-            title: 'Clinical Trial Dashboard',
-            description: 'Analyze patient enrollment, trial progress, adverse events, and clinical study performance.',
-          },
-          {
-            title: 'Medical Representative Performance Dashboard',
-            description: 'Track doctor visits, prescription generation, territory coverage, and sales KPIs.',
-          },
-          {
-            title: 'Drug Safety & Pharmacovigilance Dashboard',
-            description: 'Monitor adverse drug reactions, safety reports, compliance metrics, and regulatory reporting performance.',
-          },
-        ],
-      },
-    ],
-    programOutcome: [
-      'Extract and manage business data using SQL and Python',
-      'Perform data cleaning and transformation activities',
-      'Analyze business performance using analytical techniques',
-      'Build interactive dashboards using Excel AI, Power BI, and Tableau',
-      'Create executive reports and KPI scorecards',
-      'Generate business insights for strategic decision-making',
-      'Develop end-to-end analytics solutions',
-      'Build an industry-ready analytics portfolio',
-      'Become job-ready for Data Analytics and Business Intelligence roles',
-    ],
-    careers: [
-      {
-        level: 'Entry-Level Roles',
-        roles: [
-          'Data Analyst',
-          'MIS Analyst',
-          'Reporting Analyst',
-          'Business Analyst',
-          'Power BI Developer',
-          'Tableau Developer',
-          'Analytics Associate',
-        ],
-      },
-      {
-        level: 'Mid-Level Roles',
-        roles: [
-          'Senior Data Analyst',
-          'Business Intelligence Analyst',
-          'Analytics Consultant',
-          'Reporting Lead',
-          'Dashboard Developer',
-        ],
-      },
-      {
-        level: 'Senior-Level Roles',
-        roles: [
-          'Analytics Manager',
-          'Business Intelligence Manager',
-          'Data Analytics Consultant',
-          'Analytics Lead',
-        ],
-      },
-    ],
-    whoShouldJoin: [
-      'B.Sc, B.Com, BBA Graduates',
-      'BCA, BE, B.Tech Graduates',
-      'MBA Students & Professionals',
-      'M.Sc & MCA Students',
-      'Working Professionals',
-      'Banking & Finance Professionals',
-      'Sales & Marketing Professionals',
-      'Operations Professionals',
-      'Entrepreneurs',
-      'Career Transition Candidates',
-    ],
-    careerAdvantage: 'The Data Analytics Specialist (DAS) program provides a strong foundation in Data Management, Data Analysis, Reporting, and Business Intelligence, enabling learners to convert business data into actionable insights. The program is ideal for those seeking fast-track careers in Data Analytics, Reporting, MIS, Business Intelligence, and Dashboard Development across multiple industries.',
-  },
-
-  APCS: {
-    id: 'apcs',
-    title: 'AI Integrated Advanced Program in Cybersecurity & Forensics (APCF)',
-    tagline: 'Comprehensive training in Cybersecurity, Ethical Hacking, Digital Forensics, Threat Intelligence, and Security Operations.',
-    overview: 'The Advanced Program in Cybersecurity & Forensics (APCF) is a comprehensive industry-oriented training program designed to prepare students, graduates, IT professionals, and cybersecurity enthusiasts for successful careers in Cybersecurity, Ethical Hacking, Digital Forensics, Threat Intelligence, and Security Operations.\n\nThe program provides hands-on exposure to real-world cyber threats, attack simulations, vulnerability assessments, incident response, and digital forensic investigations. Learners gain practical experience in securing enterprise systems, identifying cyber threats, investigating security incidents, and protecting digital assets.\n\nThe program combines theoretical concepts with practical labs, cyber range exercises, case studies, and industry projects to build job-ready cybersecurity professionals.',
-    duration: '4 Months',
-    practicalExposure: [
-      'Instructor-Led Training',
-      'Practical Labs & Cyber Range Exercises',
-      'Real-World Case Studies',
-      'Attack Simulations',
-      'Vulnerability Assessments',
-      'Incident Response Exercises',
-      'Digital Forensic Investigations',
-      'Industry Projects',
-    ],
-    theme: 'teal',
-    modules: [
-      {
-        title: 'Module 1: Networking & Security Fundamentals',
-        description: 'A strong understanding of networking is essential for cybersecurity professionals.',
-        sections: [
-          {
-            title: 'Networking & Security Fundamentals',
-            topics: [
-              'Computer Network Fundamentals',
-              'OSI & TCP/IP Models',
-              'IP Addressing & Subnetting',
-              'Routing & Switching Concepts',
-              'DNS, DHCP, FTP, HTTP, HTTPS',
-              'Network Devices & Security',
-              'Firewalls & Proxy Servers',
-              'VPN Technologies',
-              'Wireless Network Security',
-            ],
-            applications: [
-              'Network Security Monitoring',
-              'Infrastructure Protection',
-              'Secure Communication Design',
-              'Enterprise Network Security',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 2: Linux & Windows Security',
-        sections: [
-          {
-            title: 'Linux Security',
-            topics: [
-              'Linux Administration',
-              'User Management',
-              'File Permissions',
-              'Shell Scripting',
-              'Service Hardening',
-              'Security Configuration',
-            ],
-          },
-          {
-            title: 'Windows Security',
-            topics: [
-              'Windows Administration',
-              'Active Directory',
-              'Group Policy Management',
-              'Security Configuration',
-              'Event Monitoring',
-              'Access Management',
-            ],
-            applications: [
-              'Server Hardening',
-              'Access Control',
-              'Security Monitoring',
-              'Enterprise Administration',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 3: Cybersecurity Fundamentals',
-        sections: [
-          {
-            title: 'Cybersecurity Fundamentals',
-            topics: [
-              'Information Security Concepts',
-              'CIA Triad',
-              'Risk Management',
-              'Security Policies',
-              'Security Governance',
-              'Identity & Access Management',
-              'Authentication & Authorization',
-              'Cybersecurity Frameworks',
-            ],
-            applications: [
-              'Security Program Development',
-              'Compliance Management',
-              'Organizational Security Controls',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 4: Ethical Hacking & Penetration Testing',
-        sections: [
-          {
-            title: 'Ethical Hacking & Penetration Testing',
-            topics: [
-              'Ethical Hacking Methodology',
-              'Footprinting & Reconnaissance',
-              'Scanning & Enumeration',
-              'Vulnerability Assessment',
-              'Exploitation Techniques',
-              'Password Attacks',
-              'Wireless Security Testing',
-              'Web Application Testing',
-              'Social Engineering Awareness',
-            ],
-            applications: [
-              'Security Assessments',
-              'Penetration Testing',
-              'Vulnerability Identification',
-              'Security Improvement Planning',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 5: Web Application Security',
-        sections: [
-          {
-            title: 'Web Application Security',
-            topics: [
-              'OWASP Top 10',
-              'SQL Injection',
-              'Cross-Site Scripting (XSS)',
-              'CSRF',
-              'Authentication Vulnerabilities',
-              'API Security',
-              'Secure Coding Practices',
-              'Security Testing Tools',
-            ],
-            applications: [
-              'Secure Application Development',
-              'Vulnerability Testing',
-              'Web Security Audits',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 6: Security Operations Center (SOC)',
-        sections: [
-          {
-            title: 'Security Operations Center (SOC)',
-            topics: [
-              'Security Monitoring',
-              'Log Analysis',
-              'Threat Detection',
-              'Security Information & Event Management (SIEM)',
-              'Incident Handling',
-              'Threat Hunting',
-              'Alert Management',
-              'Security Reporting',
-            ],
-            applications: [
-              'SOC Operations',
-              'Security Monitoring',
-              'Incident Detection',
-              'Threat Intelligence',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 7: Cloud Security',
-        sections: [
-          {
-            title: 'AWS Security',
-            topics: [
-              'IAM',
-              'Security Groups',
-              'Cloud Monitoring',
-              'Security Best Practices',
-            ],
-          },
-          {
-            title: 'Azure Security',
-            topics: [
-              'Identity Management',
-              'Security Center',
-              'Cloud Governance',
-            ],
-          },
-          {
-            title: 'GCP Security',
-            topics: [
-              'Cloud Security Controls',
-              'Access Management',
-              'Monitoring',
-            ],
-            applications: [
-              'Cloud Security Architecture',
-              'Secure Cloud Deployments',
-              'Compliance Management',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 8: Digital Forensics',
-        sections: [
-          {
-            title: 'Digital Forensics',
-            topics: [
-              'Digital Forensics Fundamentals',
-              'Evidence Collection',
-              'Chain of Custody',
-              'Disk Forensics',
-              'Memory Forensics',
-              'Mobile Device Forensics',
-              'Email Forensics',
-              'Network Forensics',
-              'Malware Analysis Basics',
-            ],
-            applications: [
-              'Cybercrime Investigation',
-              'Incident Investigation',
-              'Legal Evidence Collection',
-              'Fraud Investigation',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 9: Incident Response & Threat Intelligence',
-        sections: [
-          {
-            title: 'Incident Response & Threat Intelligence',
-            topics: [
-              'Incident Response Lifecycle',
-              'Threat Intelligence',
-              'Threat Hunting',
-              'Malware Investigation',
-              'Security Breach Analysis',
-              'Risk Mitigation',
-              'Recovery Planning',
-            ],
-            applications: [
-              'Security Incident Management',
-              'Threat Investigation',
-              'Business Continuity Planning',
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Module 10: Cybersecurity Governance, Risk & Compliance (GRC)',
-        sections: [
-          {
-            title: 'Governance, Risk & Compliance (GRC)',
-            topics: [
-              'ISO 27001',
-              'NIST Framework',
-              'GDPR Overview',
-              'Security Auditing',
-              'Risk Assessment',
-              'Compliance Management',
-            ],
-            applications: [
-              'Compliance Programs',
-              'Security Audits',
-              'Risk Management',
-            ],
-          },
-        ],
-      },
-    ],
-    industryProjects: [
-      {
-        domain: 'Cybersecurity Projects',
-        projects: [
-          'Vulnerability Assessment & Penetration Testing',
-          'Security Monitoring Dashboard',
-          'SOC Incident Analysis',
-          'Web Security Assessment',
-          'Cloud Security Assessment',
-        ],
-      },
-      {
-        domain: 'Digital Forensics Projects',
-        projects: [
-          'Disk Forensics Investigation',
-          'Memory Analysis',
-          'Malware Investigation',
-          'Email Forensics',
-          'Cybercrime Investigation Case Study',
-        ],
-      },
-      {
-        domain: 'Threat Intelligence Projects',
-        projects: [
-          'Threat Hunting Exercise',
-          'Security Incident Investigation',
-          'Threat Intelligence Reporting',
-        ],
-      },
-    ],
-    programOutcome: [
-      'Understand enterprise cybersecurity architecture',
-      'Secure networks, servers, and cloud environments',
-      'Perform vulnerability assessments and penetration testing',
-      'Monitor and investigate security incidents',
-      'Conduct digital forensic investigations',
-      'Analyze cyber threats and malware activities',
-      'Implement security controls and compliance frameworks',
-      'Work with SOC and threat intelligence teams',
-      'Investigate cybercrime and security breaches',
-      'Build a professional cybersecurity project portfolio',
-    ],
-    careers: [
-      {
-        level: 'Entry-Level Roles',
-        roles: [
-          'Cybersecurity Analyst',
-          'SOC Analyst',
-          'Security Operations Analyst',
-          'Information Security Analyst',
-          'Vulnerability Assessment Analyst',
-          'Digital Forensics Associate',
-        ],
-      },
-      {
-        level: 'Mid-Level Roles',
-        roles: [
-          'Cybersecurity Engineer',
-          'Ethical Hacker',
-          'Penetration Tester',
-          'Incident Response Analyst',
-          'Threat Intelligence Analyst',
-          'Digital Forensics Investigator',
-          'Security Consultant',
-        ],
-      },
-      {
-        level: 'Senior-Level Roles',
-        roles: [
-          'Security Architect',
-          'Cybersecurity Manager',
-          'Lead Penetration Tester',
-          'Security Consultant',
-          'Incident Response Manager',
-          'Head of Cybersecurity',
-          'Chief Information Security Officer (CISO)',
-        ],
-      },
-    ],
-    whoShouldJoin: [
-      'B.Sc, BCA, B.Tech, BE Graduates',
-      'MCA & M.Sc Students',
-      'IT Support Professionals',
-      'Network Administrators',
-      'System Administrators',
-      'Software Engineers',
-      'Cybersecurity Enthusiasts',
-      'Working Professionals',
-      'Government Security Professionals',
-      'Career Transition Candidates',
-    ],
-    careerAdvantage: 'The Advanced Program in Cybersecurity & Forensics (APCF) equips learners with practical expertise in Ethical Hacking, Penetration Testing, SOC Operations, Digital Forensics, Threat Intelligence, Cloud Security, and Incident Response. The program develops industry-ready professionals capable of protecting organizations from cyber threats, investigating cybercrimes, and building secure digital environments across industries worldwide.',
-  },
   FDE: {
     id: 'fde',
     title: 'AI Forward Deployment Engineer (FDE)',
-    tagline: 'A complete zero-to-FDE program built around the 20% AI Expert · 30% Engineer · 50% Problem-Solver, Communicator & Shipper reality — understanding the client, translating the problem, building fast, and shipping live solutions.',
-    overview: 'The AI Forward Deployment Engineer (FDE) program prepares learners to become hybrid engineer-consultants who work directly with clients to build and ship practical AI solutions inside real business environments — not a generic product in a lab.\n\nAn FDE sits at the intersection of three worlds: Engineering (writing real code, integrating systems, deploying to production, and debugging live), Consulting (talking to stakeholders, translating messy business problems into technical requirements, and managing expectations), and AI (applying modern AI, LLMs, RAG, and agents to solve problems fast).\n\nThe curriculum is structured across 5 core pillars: Data & Programming, Software Engineering, AI & Analytics, Deployment Engineering, and Client Delivery & Business Consulting — balanced around the FDE reality: 20% AI Expert, 30% Engineer, and 50% Problem-Solver + Communicator + Shipper.',
+    tagline: 'A complete zero-to-FDE program built around the 20% AI Expert Â· 30% Engineer Â· 50% Problem-Solver, Communicator & Shipper reality â€” understanding the client, translating the problem, building fast, and shipping live solutions.',
+    overview: 'The AI Forward Deployment Engineer (FDE) program prepares learners to become hybrid engineer-consultants who work directly with clients to build and ship practical AI solutions inside real business environments â€” not a generic product in a lab.\n\nAn FDE sits at the intersection of three worlds: Engineering (writing real code, integrating systems, deploying to production, and debugging live), Consulting (talking to stakeholders, translating messy business problems into technical requirements, and managing expectations), and AI (applying modern AI, LLMs, RAG, and agents to solve problems fast).\n\nThe curriculum is structured across 5 core pillars: Data & Programming, Software Engineering, AI & Analytics, Deployment Engineering, and Client Delivery & Business Consulting â€” balanced around the FDE reality: 20% AI Expert, 30% Engineer, and 50% Problem-Solver + Communicator + Shipper.',
     duration: '6 Months',
     practicalExposure: [
       'Live instructor-led training & client discovery workshops',
       'Hands-on labs and MCQs across all 5 technical and consulting pillars',
-      'Rapid AI prototyping exercises (0 → working demo in 2 hours using AI tools)',
+      'Rapid AI prototyping exercises (0 â†’ working demo in 2 hours using AI tools)',
       'Full-stack AI application development (React frontends + FastAPI/Flask backends)',
       'Enterprise RAG, vector databases, and multi-agent systems (LangChain, LangGraph)',
       'Model Context Protocol (MCP) servers and AI workflow automation',
@@ -1812,7 +1100,7 @@ export const coursesData: Record<string, DetailedCourse> = {
               '3.1 DE Fundamentals: Data wrangling as the essential fuel for AI systems',
               '3.2 ETL vs ELT: Modern warehouse-first transformation patterns',
               '3.3 Data Lake vs Lakehouse: Delta Lake on object storage architectures',
-              '3.4 Medallion Architecture: Bronze (raw) → Silver (cleaned) → Gold (business-ready)',
+              '3.4 Medallion Architecture: Bronze (raw) â†’ Silver (cleaned) â†’ Gold (business-ready)',
               '3.5 Batch vs Streaming: Historical processing vs real-time AI ingestion',
               '3.6 Data Pipelines: Ingestion, transformation, loading, and validation flows',
               '3.7 Data Quality: Null checks, schema validation, freshness monitoring',
@@ -1876,12 +1164,12 @@ export const coursesData: Record<string, DetailedCourse> = {
       },
       {
         title: 'Module 6: AI-Assisted Software Engineering (Pillar 2: Software Engineering)',
-        description: 'Adopt an AI-first SDLC to accelerate development speed by 5x–10x using Cursor, Claude Code, and Copilot.',
+        description: 'Adopt an AI-first SDLC to accelerate development speed by 5xâ€“10x using Cursor, Claude Code, and Copilot.',
         sections: [
           {
             title: 'AI-First SDLC & Acceleration Tools',
             topics: [
-              '6.1 AI-First SDLC: Prompt → Generate → Review → Refine → Ship workflow',
+              '6.1 AI-First SDLC: Prompt â†’ Generate â†’ Review â†’ Refine â†’ Ship workflow',
               '6.2 Claude Code: Agentic CLI tool for reading/writing files, terminal execution, and bug fixes',
               '6.3 Cursor: AI-native IDE with multi-file generation and codebase-aware editing',
               '6.4 GitHub Copilot: Autocomplete, inline chat, and real-time coding acceleration',
@@ -1928,7 +1216,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             topics: [
               '8.1 Neural Networks Explained: Neurons, layers, weights, biases, activation functions',
               '8.2 How Networks Learn: Forward pass, loss functions, backpropagation, and gradient descent intuition',
-              '8.3 Key Architectures: CNNs for vision, RNNs for sequence data — what and when to use',
+              '8.3 Key Architectures: CNNs for vision, RNNs for sequence data â€” what and when to use',
               '8.4 Transformer Architecture: Self-attention mechanism, encoders, decoders, and multi-head attention',
               '8.5 From Deep Learning to GenAI: Why transformers enabled modern Large Language Models',
             ],
@@ -1945,7 +1233,7 @@ export const coursesData: Record<string, DetailedCourse> = {
               '9.1 GenAI Evolution: From predictive AI to content-generating foundation models',
               '9.2 Tokens & Tokenization: How LLMs process text, token limits, and direct impact on operating costs',
               '9.3 Customizing AI: Pre-training vs Fine-tuning vs RAG; Open-source vs Closed-source proprietary models',
-              '9.4 AI Application Lifecycle: Idea → Rapid Prototype → Evaluation → Production Deployment → Live Monitoring',
+              '9.4 AI Application Lifecycle: Idea â†’ Rapid Prototype â†’ Evaluation â†’ Production Deployment â†’ Live Monitoring',
             ],
           },
         ],
@@ -1988,7 +1276,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             title: 'RAG Pipeline & Retrieval Optimization',
             topics: [
               '12.1 RAG Foundations: Vector embeddings, vector databases, and semantic similarity search principles',
-              '12.2 Building a RAG Pipeline: Document chunking strategies, ingest → embed → store → retrieve → generate workflow',
+              '12.2 Building a RAG Pipeline: Document chunking strategies, ingest â†’ embed â†’ store â†’ retrieve â†’ generate workflow',
               '12.3 Retrieval Strategies: Top-K, Maximal Marginal Relevance (MMR), cross-encoder re-ranking, and metadata pre-filtering',
               '12.4 Advanced RAG Patterns: Self-querying, Hypothetical Document Embeddings (HyDE), Corrective RAG, and RAPTOR hierarchical indexing',
               '12.5 RAG Evaluation: Measuring faithfulness, answer relevance, context recall, and automated benchmarking with RAGAS',
@@ -2004,7 +1292,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             title: 'Agent Architectures & Multi-Agent Frameworks',
             topics: [
               '13.1 What is an Agent?: LLM core + Tool execution + Memory state + Autonomous decision loop (JSON schema tool calling)',
-              '13.2 Agentic Patterns: ReAct (Reason → Act → Observe → Repeat), goal decomposition, reflection, and short/long-term memory',
+              '13.2 Agentic Patterns: ReAct (Reason â†’ Act â†’ Observe â†’ Repeat), goal decomposition, reflection, and short/long-term memory',
               '13.3 Multi-Agent Systems: Supervisor-worker patterns, peer collaboration, LangChain, and LangGraph stateful graphs',
               '13.4 Agent Observability: Tracing execution steps, recording tool calls, tracking latency, and measuring token usage',
             ],
@@ -2019,7 +1307,7 @@ export const coursesData: Record<string, DetailedCourse> = {
       },
       {
         title: 'Module 14: MCP & AI Workflow Automation (Pillar 3: AI & Analytics)',
-        description: 'Implement Anthropic’s Model Context Protocol (MCP) to safely connect LLMs to enterprise databases, tools, and workflows.',
+        description: 'Implement Anthropicâ€™s Model Context Protocol (MCP) to safely connect LLMs to enterprise databases, tools, and workflows.',
         sections: [
           {
             title: 'Model Context Protocol & Automation',
@@ -2039,7 +1327,7 @@ export const coursesData: Record<string, DetailedCourse> = {
           {
             title: 'Docker, Kubernetes & CI/CD',
             topics: [
-              '15.1 DevOps for FDEs: The build → ship → run loop and why operational reliability matters for client trust',
+              '15.1 DevOps for FDEs: The build â†’ ship â†’ run loop and why operational reliability matters for client trust',
               '15.2 Git in Depth: Advanced branching models, merge vs rebase, merge conflict resolution, CI integration',
               '15.3 Docker Fundamentals: Images, containers, multi-stage Dockerfiles, volumes, container networking',
               '15.4 Docker Compose: Orchestrating multi-container AI stacks (API backend + database + vector store + cache)',
@@ -2065,7 +1353,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             topics: [
               '16.1 Cloud-Native Principles: Designing for failure, horizontal scalability, automated infrastructure',
               '16.2 AWS Well-Architected Framework: 5 pillars every FDE must apply before touching enterprise cloud environments',
-              '16.3 AI Platform Deployment: Choosing where AI runs — EC2, Lambda, ECS, Amazon Bedrock, and SageMaker',
+              '16.3 AI Platform Deployment: Choosing where AI runs â€” EC2, Lambda, ECS, Amazon Bedrock, and SageMaker',
               '16.4 Microservices & APIs: Decoupling AI solutions into independently scalable and deployable services',
               '16.5 Docker & Kubernetes for AI at Scale: Portable containerization and cluster orchestration for high-volume inference',
               '16.6 Serverless for AI: AWS Lambda for event-driven, cost-effective inference tasks',
@@ -2079,7 +1367,7 @@ export const coursesData: Record<string, DetailedCourse> = {
           {
             title: 'Lab: End-to-End Cloud AI Deployment',
             topics: [
-              '16.12 Lab: Deploy an AI inference service end-to-end: containerize → provision cloud infra → deploy CI/CD → setup live monitoring',
+              '16.12 Lab: Deploy an AI inference service end-to-end: containerize â†’ provision cloud infra â†’ deploy CI/CD â†’ setup live monitoring',
             ],
           },
         ],
@@ -2143,10 +1431,10 @@ export const coursesData: Record<string, DetailedCourse> = {
             topics: [
               '19.1 What is an FDE?: Operating at the high-leverage intersection of software engineering, consulting, and AI',
               '19.2 FDE vs SWE: Building custom client solutions tuned to real constraints vs building generic products in isolation',
-              '19.3 The FDE Mindset: Speed > Perfection · Empathy > Assumptions · Shipping working solutions live',
+              '19.3 The FDE Mindset: Speed > Perfection Â· Empathy > Assumptions Â· Shipping working solutions live',
               '19.4 The 20/30/50 Balance: 20% AI Expert, 30% Engineer, 50% Problem-Solver, Communicator & Shipper',
               '19.5 Core Skillset: Deep synthesis across AI, Data, Cloud, Software Engineering, and Business Consulting',
-              '19.6 The 7-Stage FDE Playbook: Discover → Translate → Design → Prototype → Deploy → Operate → Deliver',
+              '19.6 The 7-Stage FDE Playbook: Discover â†’ Translate â†’ Design â†’ Prototype â†’ Deploy â†’ Operate â†’ Deliver',
             ],
           },
         ],
@@ -2184,7 +1472,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             topics: [
               '21.1 Conducting Client Workshops: Facilitating alignment sessions, unlocking stakeholder buy-in, extracting requirements',
               '21.2 Bilingual Communication: Articulating the same technical architecture in business impact and engineering terms',
-              '21.3 Technical Storytelling: Structuring problem → journey → outcome narratives that compel leadership action',
+              '21.3 Technical Storytelling: Structuring problem â†’ journey â†’ outcome narratives that compel leadership action',
               '21.4 Solution Presentation & Demos: Running live, high-impact product demonstrations that prove immediate business value',
               '21.5 Managing Expectations: Gracefully handling scope creep, negotiating realistic timelines, and saying no diplomatically',
               '21.6 Managing Difficult Stakeholders: Handling skeptics, conflicting executive priorities, and organizational friction',
@@ -2233,35 +1521,35 @@ export const coursesData: Record<string, DetailedCourse> = {
         projects: [
           {
             title: 'Project 1: Enterprise Knowledge Assistant (Healthcare / Banking)',
-            description: 'Solve support desk overload in hospitals and banks by building an enterprise assistant that answers accurately from private client documents with exact citations, "I don\'t know" safe fallbacks, and PII filtering. (FDE Playbook: Discovery & Tech Spec → RAG Pipeline Ingestion & Vector Store → Grounding & Guardrails → Containerization & Chat UI → RAGAS Accuracy Evaluation & Handover).',
+            description: 'Solve support desk overload in hospitals and banks by building an enterprise assistant that answers accurately from private client documents with exact citations, "I don\'t know" safe fallbacks, and PII filtering. (FDE Playbook: Discovery & Tech Spec â†’ RAG Pipeline Ingestion & Vector Store â†’ Grounding & Guardrails â†’ Containerization & Chat UI â†’ RAGAS Accuracy Evaluation & Handover).',
           },
           {
             title: 'Project 2: Document Processing & Automation Agent (Insurance / Operations)',
-            description: 'Automate manual invoice, claim, and contract data entry with an autonomous document extraction agent that extracts structured JSON, validates against strict schemas, and pushes records to client databases via tool calling with human-in-the-loop approvals. (FDE Playbook: Workflow Mapping → JSON Extraction Agent → Tool Calling & DB Integration → Human-in-the-Loop Safeguards → Cloud Deployment & Observability).',
+            description: 'Automate manual invoice, claim, and contract data entry with an autonomous document extraction agent that extracts structured JSON, validates against strict schemas, and pushes records to client databases via tool calling with human-in-the-loop approvals. (FDE Playbook: Workflow Mapping â†’ JSON Extraction Agent â†’ Tool Calling & DB Integration â†’ Human-in-the-Loop Safeguards â†’ Cloud Deployment & Observability).',
           },
           {
             title: 'Project 3: Customer Support Copilot (SaaS / Technology)',
-            description: 'Relieve overwhelmed support agents by developing a real-time copilot that ingests product documentation, past tickets, and macros to draft context-aware ticket responses with agent review before sending. (FDE Playbook: Support Shadowing & Scoping → Searchable Knowledge Layer → React Copilot UI Dashboard → FastAPI Streaming Backend → Cloud CI/CD Live Pilot).',
+            description: 'Relieve overwhelmed support agents by developing a real-time copilot that ingests product documentation, past tickets, and macros to draft context-aware ticket responses with agent review before sending. (FDE Playbook: Support Shadowing & Scoping â†’ Searchable Knowledge Layer â†’ React Copilot UI Dashboard â†’ FastAPI Streaming Backend â†’ Cloud CI/CD Live Pilot).',
           },
           {
             title: 'Project 4: Sales & Operations Analytics Dashboard (General Business / Sales)',
-            description: 'Empower executive leadership to query live business data in plain English through an automated data pipeline and natural-language-to-SQL analytics dashboard with drill-down charting. (FDE Playbook: Decision Mapping → Warehouse ETL/ELT Pipeline → NL-to-SQL API Layer → React Conversational Chart UI → Monitored Cloud Deployment & Handover).',
+            description: 'Empower executive leadership to query live business data in plain English through an automated data pipeline and natural-language-to-SQL analytics dashboard with drill-down charting. (FDE Playbook: Decision Mapping â†’ Warehouse ETL/ELT Pipeline â†’ NL-to-SQL API Layer â†’ React Conversational Chart UI â†’ Monitored Cloud Deployment & Handover).',
           },
           {
             title: 'Project 5: Multi-Agent Workflow Automation Platform (Logistics / Insurance)',
-            description: 'Replace fragmented multi-tool business workflows with a collaborative multi-agent system orchestrating intake, validation, intelligent routing, and approvals with fallback resilience. (FDE Playbook: Process Decomposition → Supervisor-Worker Architecture → API & DB Integrations → Production Guardrails & Fallback Logic → Monitored Enterprise Rollout).',
+            description: 'Replace fragmented multi-tool business workflows with a collaborative multi-agent system orchestrating intake, validation, intelligent routing, and approvals with fallback resilience. (FDE Playbook: Process Decomposition â†’ Supervisor-Worker Architecture â†’ API & DB Integrations â†’ Production Guardrails & Fallback Logic â†’ Monitored Enterprise Rollout).',
           },
           {
             title: 'Project 6: AI Legal Contract Analyzer & Negotiation Assistant (Legal)',
-            description: 'Accelerate contract reviews for legal teams by building an AI system that flags high-risk clauses against firm playbooks, suggests redlines, and enforces human-in-the-loop sign-off with source clause citations. (FDE Playbook: Risk Definition with Lawyers → Legal Retrieval Playbook → Multi-Step Reasoning Pipeline → Redline Review Guardrails → Secure Internal Handover).',
+            description: 'Accelerate contract reviews for legal teams by building an AI system that flags high-risk clauses against firm playbooks, suggests redlines, and enforces human-in-the-loop sign-off with source clause citations. (FDE Playbook: Risk Definition with Lawyers â†’ Legal Retrieval Playbook â†’ Multi-Step Reasoning Pipeline â†’ Redline Review Guardrails â†’ Secure Internal Handover).',
           },
           {
             title: 'Project 7: Autonomous Financial Research & Investment Analyst Agent (Finance / Investment)',
-            description: 'Automate intensive investment research through a multi-agent system synthesizing financial statements, news feeds, competitor metrics, and fact-checking into structured investment memos without hallucinated numbers. (FDE Playbook: Analyst Methodology Scoping → Multi-Agent Research System → Financial Data APIs & Web Tools → Cross-Checking & Hallucination Prevention → On-Demand Tool Delivery).',
+            description: 'Automate intensive investment research through a multi-agent system synthesizing financial statements, news feeds, competitor metrics, and fact-checking into structured investment memos without hallucinated numbers. (FDE Playbook: Analyst Methodology Scoping â†’ Multi-Agent Research System â†’ Financial Data APIs & Web Tools â†’ Cross-Checking & Hallucination Prevention â†’ On-Demand Tool Delivery).',
           },
           {
             title: 'Project 8: Multimodal Medical Diagnostic Assistant (Healthcare)',
-            description: 'Support clinicians with a safe second-opinion assistant combining vision models and clinical text LLMs to evaluate radiology images alongside patient history under HIPAA-aligned audit controls. (FDE Playbook: Clinician Scope Definition → Multimodal Image-Text Pipeline → Vision + LLM Synthesis → Clinician Sign-Off & HIPAA Logging → Clinical Evaluation & Validation).',
+            description: 'Support clinicians with a safe second-opinion assistant combining vision models and clinical text LLMs to evaluate radiology images alongside patient history under HIPAA-aligned audit controls. (FDE Playbook: Clinician Scope Definition â†’ Multimodal Image-Text Pipeline â†’ Vision + LLM Synthesis â†’ Clinician Sign-Off & HIPAA Logging â†’ Clinical Evaluation & Validation).',
           },
         ],
       },
@@ -2270,11 +1558,11 @@ export const coursesData: Record<string, DetailedCourse> = {
         projects: [
           {
             title: 'Project 9: Real-Time Fraud Detection System (Banking / Fintech)',
-            description: 'Protect financial institutions from payment fraud with a high-throughput, millisecond-latency streaming pipeline and gradient-boosted classification model equipped with compliance explainability. (FDE Playbook: Rule Blind-Spot Analysis → Real-Time Streaming Feature Pipeline → Imbalanced XGBoost Model Training → Millisecond API & Explainability → Drift Monitoring & Audit Trail).',
+            description: 'Protect financial institutions from payment fraud with a high-throughput, millisecond-latency streaming pipeline and gradient-boosted classification model equipped with compliance explainability. (FDE Playbook: Rule Blind-Spot Analysis â†’ Real-Time Streaming Feature Pipeline â†’ Imbalanced XGBoost Model Training â†’ Millisecond API & Explainability â†’ Drift Monitoring & Audit Trail).',
           },
           {
             title: 'Project 10: Predictive Maintenance for Industrial Equipment (Manufacturing)',
-            description: 'Prevent costly manufacturing factory downtime by ingesting streaming IoT sensor telemetry (vibration, temperature, pressure) and training time-series models forecasting remaining useful life (RUL). (FDE Playbook: Failure Definition Modeling → Sensor Telemetry Ingestion Pipeline → Time-Series RUL Forecasting Model → React Machine Health Dashboard → Factory Floor Rollout & Drift Tracking).',
+            description: 'Prevent costly manufacturing factory downtime by ingesting streaming IoT sensor telemetry (vibration, temperature, pressure) and training time-series models forecasting remaining useful life (RUL). (FDE Playbook: Failure Definition Modeling â†’ Sensor Telemetry Ingestion Pipeline â†’ Time-Series RUL Forecasting Model â†’ React Machine Health Dashboard â†’ Factory Floor Rollout & Drift Tracking).',
           },
         ],
       },

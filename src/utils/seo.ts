@@ -69,8 +69,6 @@ const toIsoDate = (value: string) => {
 const coursePosterById: Record<string, string> = {
   apids: '/courses-poster/APIDS.png',
   apida: '/courses-poster/APIDA.png',
-  specialist: '/courses-poster/DAS.png',
-  apcs: '/courses-poster/APCF.png',
   fde: '/courses-poster/ai-forward-deployment-engineer.png',
   flp: '/courses-poster/FLP.png',
 };
@@ -78,8 +76,6 @@ const coursePosterById: Record<string, string> = {
 const courseSearchFocusById: Record<string, string[]> = {
   apids: ['Industrial Data Science', 'AI Deployment', 'Machine Learning', 'Generative AI', 'MLOps'],
   apida: ['Industrial Data Science', 'Generative AI', 'Data Analytics', 'Business Intelligence', 'SQL', 'Python'],
-  specialist: ['Data Analytics', 'Excel AI', 'SQL', 'Python', 'Power BI', 'Tableau'],
-  apcs: ['Cybersecurity', 'Ethical Hacking', 'SOC', 'SIEM', 'Digital Forensics', 'AI Integrated Security'],
   fde: ['Forward Deployment Engineering', 'AI Solutions', 'GenAI Applications', 'RAG', 'APIs', 'Cloud Deployment'],
   flp: ['Data Science', 'Artificial Intelligence', 'Self-Paced Learning', 'Python', 'Machine Learning'],
 };
@@ -87,8 +83,6 @@ const courseSearchFocusById: Record<string, string[]> = {
 const courseTitleById: Record<string, string> = {
   apids: 'Industrial Data Science with AI Deployment Course (APIDS)',
   apida: 'Advance Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA)',
-  specialist: 'Data Analytics Specialist Course (DAS)',
-  apcs: 'AI Integrated Cybersecurity & Forensics Course (APCF)',
   fde: 'AI Forward Deployment Engineer Course (FDE)',
   flp: 'Flexi Data Science & AI Program (FLP)',
 };
@@ -98,16 +92,6 @@ const courseSeoOverrides: Record<string, { title?: string; description?: string 
     title: 'AI Forward Deployment Engineer (FDE) Course | DV Analytics',
     description:
       'Join the AI Forward Deployment Engineer (FDE) course at DV Analytics. Learn Python, Generative AI, LLMs, RAG, AI Agents and cloud deployment through practical projects.',
-  },
-  apcs: {
-    title: 'Cybersecurity & Ethical Hacking Course | DV Analytics',
-    description:
-      "Join DV Analytics' Cybersecurity and Forensics Course. Learn ethical hacking, digital forensics, network security and AI security tools with practical training.",
-  },
-  specialist: {
-    title: 'Data Analytics Specialist Program with Placement | DV Analytics',
-    description:
-      'Join the Data Analytics Specialist program at DV Analytics. Learn SQL, Python, Excel, Power BI and Tableau through practical training with placement assistance.',
   },
   apids: {
     title: 'Advanced Industrial Data Science & AI Course | DV Analytics',
@@ -142,9 +126,9 @@ const basePages: Record<string, { title: string; description: string; image?: st
     image: '/hero-mobile-bg.png',
   },
   courses: {
-    title: 'Data Science, AI, FDE & Cybersecurity Courses | DV Analytics',
+    title: 'Data Science, AI, Data Analytics & FDE Courses | DV Analytics',
     description:
-      'Compare live programs in Data Science, Data Analytics, AI, GenAI, Agentic AI, FDE and Cybersecurity with fees, syllabus and batches.',
+      'Compare live programs in Data Science, Data Analytics, AI, GenAI, Agentic AI and FDE with fees, syllabus and batches.',
     image: '/courses-poster/APIDS.png',
   },
   services: {
@@ -162,13 +146,13 @@ const basePages: Record<string, { title: string; description: string; image?: st
   alumni: {
     title: 'Alumni Placement Success Stories & Reviews | DV Analytics',
     description:
-      'Meet DV Analytics alumni who got placed across top tech companies in data analytics, data science, AI, cybersecurity, and technology roles.',
+      'Meet DV Analytics alumni who got placed across top tech companies in data analytics, data science, AI, and technology roles.',
     image: '/companies-banner.jpg',
   },
   blogs: {
     title: 'Data Science, AI & Career Journal | DV Analytics',
     description:
-      'Read DV Analytics articles on data science careers, AI skills, GenAI, Agentic AI, cybersecurity, analytics jobs, portfolios, and learning roadmaps.',
+      'Read DV Analytics articles on data science careers, AI skills, GenAI, Agentic AI, analytics jobs, portfolios, and learning roadmaps.',
     image: '/journal-main-bg.png',
   },
   faqs: {
@@ -180,7 +164,7 @@ const basePages: Record<string, { title: string; description: string; image?: st
   enroll: {
     title: 'Enroll in DV Analytics Programs | Reserve Your Seat',
     description:
-      'Start your admission inquiry for DV Analytics Data Science, AI, GenAI, Cybersecurity, and analytics career programs.',
+      'Start your admission inquiry for DV Analytics Data Science, AI, GenAI, FDE, and analytics career programs.',
     noindex: true,
   },
   payment: {
@@ -328,7 +312,7 @@ const organizationSchema = {
     'https://www.instagram.com/dvanalytics/',
   ],
   areaServed: ['India', 'United Arab Emirates', 'Global'],
-  knowsAbout: ['Data Science', 'Data Analytics', 'Generative AI', 'Agentic AI', 'Cybersecurity', 'AI Engineering'],
+  knowsAbout: ['Data Science', 'Data Analytics', 'Generative AI', 'Agentic AI', 'AI Engineering'],
   address: [
     { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressRegion: 'Karnataka', addressCountry: 'IN' },
     { '@type': 'PostalAddress', addressLocality: 'Bhubaneswar', addressRegion: 'Odisha', addressCountry: 'IN' },
@@ -569,7 +553,7 @@ export const getSeoForPage = (pageId: string) => {
       : (basePages['enroll']?.title ?? 'Enroll in DV Analytics Programs | Reserve Your Seat');
     const enrollDesc = course
       ? `Enroll in ${course.name} at DV Analytics. Reserve your seat for upcoming batches with 1-on-1 mentorship and full placement support.`
-      : (basePages['enroll']?.description ?? 'Start your admission inquiry for DV Analytics Data Science, AI, GenAI, Cybersecurity, and analytics career programs.');
+      : (basePages['enroll']?.description ?? 'Start your admission inquiry for DV Analytics Data Science, AI, GenAI, FDE, and analytics career programs.');
 
     const schema: unknown[] = [
       webPageSchema(enrollTitle, enrollDesc, path, 'ContactPage'),

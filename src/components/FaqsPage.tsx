@@ -28,7 +28,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ onEnroll, isHomePage = false
         {
           id: 1,
           question: 'Who can join these programs?',
-          answer: 'Anyone with a graduation background can join, including B.Sc, B.Com, BBA, BCA, B.Tech, MCA, MBA, M.Sc, working professionals, career-gap candidates, and professionals looking to transition into Data Science, AI, Cybersecurity, or Digital Technology careers.'
+          answer: 'Anyone with a graduation background can join, including B.Sc, B.Com, BBA, BCA, B.Tech, MCA, MBA, M.Sc, working professionals, career-gap candidates, and professionals looking to transition into Data Science, Data Analytics, AI, or Digital Technology careers.'
         },
         {
           id: 2,
@@ -105,57 +105,6 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ onEnroll, isHomePage = false
           id: 12,
           question: 'Will I receive certifications?',
           answer: 'Yes. You will receive training completion and project certifications after successful completion of the program.'
-        }
-      ]
-    },
-    {
-      title: 'Cybersecurity & Forensics',
-      items: [
-        {
-          id: 13,
-          question: 'What will I learn in Cybersecurity?',
-          answer: (
-            <div>
-              <p>The program covers both offensive and defensive cybersecurity areas:</p>
-              <ul style={{ paddingLeft: '1.25rem', marginTop: '0.5rem' }}>
-                <li>Networking Fundamentals</li>
-                <li>Linux Operations</li>
-                <li>Security Governance Fundamentals</li>
-                <li>Ethical Hacking & Reconnaissance</li>
-                <li>Penetration Testing (Web, Network)</li>
-                <li>SOC Operations & Log Analysis</li>
-                <li>SIEM Tools (Security Monitoring)</li>
-                <li>Cloud Security Hardening</li>
-                <li>Incident Response Lifecycle</li>
-                <li>Digital Forensics Investigations</li>
-              </ul>
-            </div>
-          )
-        },
-        {
-          id: 14,
-          question: 'Do I need networking knowledge?',
-          answer: 'No. Networking fundamentals are covered as part of the curriculum.'
-        },
-        {
-          id: 15,
-          question: 'What is Digital Forensics?',
-          answer: 'Digital Forensics involves collecting, preserving, analyzing, and investigating digital evidence from computers, mobile devices, servers, and networks.'
-        },
-        {
-          id: 16,
-          question: 'Will I learn Ethical Hacking?',
-          answer: 'Yes. Ethical Hacking modules cover vulnerability assessment, penetration testing, reconnaissance, and security assessment methodologies.'
-        },
-        {
-          id: 17,
-          question: 'What job roles can I apply for?',
-          answer: 'Cybersecurity Analyst, SOC Analyst, Security Engineer, Ethical Hacker, Penetration Tester, Incident Response Analyst, and Digital Forensics Investigator.'
-        },
-        {
-          id: 18,
-          question: 'Are labs included?',
-          answer: 'Yes. Hands-on labs and cybersecurity simulations are included throughout the program.'
         }
       ]
     },
@@ -306,7 +255,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ onEnroll, isHomePage = false
           <h1 className="faq-title">Frequently Asked Questions</h1>
           <div className="faq-header-line"></div>
           <p className="faq-hero-desc">
-            Find answers to common questions about our Data Science, AI, Cybersecurity, Forensics training, LMS features, and career programs.
+            Find answers to common questions about our Data Science, Data Analytics, AI training, LMS features, and career programs.
           </p>
         </section>
       ) : (
@@ -464,7 +413,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ onEnroll, isHomePage = false
             <div className="advisor-kpi-card">
               <span className="kpi-icon">🧑‍💻</span>
               <h4>Start Journey</h4>
-              <p>Enroll today in Data Science, AI, and Cybersecurity.</p>
+              <p>Enroll today in Data Science, Data Analytics, and AI.</p>
             </div>
           </div>
 

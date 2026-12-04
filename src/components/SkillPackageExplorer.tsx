@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { coursesData } from '../data/coursesData';
 
-type CourseId = 'apids' | 'apida' | 'specialist' | 'apcs' | 'fde';
+type CourseId = 'apids' | 'apida' | 'fde';
 type CourseDataId = Uppercase<CourseId>;
 
 interface SkillOption {
@@ -30,17 +30,17 @@ interface SkillPackageExplorerProps {
 }
 
 const skillOptions: SkillOption[] = [
-  { id: 'sql', label: 'SQL', weights: { specialist: 3, apida: 3, apids: 2 } },
+  { id: 'sql', label: 'SQL', weights: { apida: 3, apids: 2 } },
   { id: 'python', label: 'Python Programming', weights: { apida: 2, apids: 3, fde: 2 } },
   { id: 'sas', label: 'SAS Programming', weights: { apida: 2, apids: 2 } },
   { id: 'pyspark-scala', label: 'PySpark / Scala', weights: { apids: 3, fde: 2 } },
   { id: 'databricks', label: 'Databricks', weights: { apids: 3, apida: 2, fde: 3 } },
-  { id: 'excel-ai', label: 'Excel + AI', weights: { specialist: 4, apida: 4, apids: 2 } },
-  { id: 'power-bi', label: 'Power BI', weights: { specialist: 4, apida: 4, apids: 2 } },
-  { id: 'tableau', label: 'Tableau', weights: { specialist: 4, apida: 4, apids: 2 } },
+  { id: 'excel-ai', label: 'Excel + AI', weights: { apida: 4, apids: 2 } },
+  { id: 'power-bi', label: 'Power BI', weights: { apida: 4, apids: 2 } },
+  { id: 'tableau', label: 'Tableau', weights: { apida: 4, apids: 2 } },
   { id: 'statistics', label: 'Python Statistics', weights: { apida: 3, apids: 3 } },
-  { id: 'data-analysis', label: 'Data Analysis', weights: { specialist: 4, apida: 4, apids: 2 } },
-  { id: 'data-visualization', label: 'Data Visualization', weights: { specialist: 4, apida: 4, apids: 2 } },
+  { id: 'data-analysis', label: 'Data Analysis', weights: { apida: 4, apids: 2 } },
+  { id: 'data-visualization', label: 'Data Visualization', weights: { apida: 4, apids: 2 } },
   { id: 'machine-learning', label: 'Machine Learning', weights: { apida: 2, apids: 4, fde: 2 } },
   { id: 'deep-learning', label: 'Deep Learning', weights: { apids: 4, fde: 3 } },
   { id: 'nlp', label: 'Natural Language Processing (NLP)', weights: { apids: 4, fde: 3 } },
@@ -53,26 +53,18 @@ const skillOptions: SkillOption[] = [
   { id: 'mlops', label: 'MLOps', weights: { apida: 2, apids: 4, fde: 4 } },
   { id: 'llmops', label: 'LLMOps', weights: { apids: 3, fde: 5 } },
   { id: 'aiops', label: 'AIOps', weights: { apids: 3, fde: 3 } },
-  { id: 'cloud-platforms', label: 'Cloud Platforms', weights: { apids: 4, fde: 5, apcs: 2 } },
+  { id: 'cloud-platforms', label: 'Cloud Platforms', weights: { apids: 4, fde: 5 } },
   { id: 'data-engineering', label: 'Data Engineering', weights: { apids: 4, apida: 2, fde: 4 } },
   { id: 'system-design', label: 'AI System Design', weights: { fde: 5, apids: 2 } },
-  { id: 'system-design-general', label: 'System Design', weights: { fde: 4, apids: 3, apcs: 1 } },
+  { id: 'system-design-general', label: 'System Design', weights: { fde: 4, apids: 3 } },
   { id: 'forward-deployment', label: 'Forward Deployment Engineering', weights: { fde: 5, apids: 2 } },
   { id: 'ai-workflow-automation', label: 'AI Workflow Automation / MCP', weights: { fde: 5, apids: 2 } },
   { id: 'api-development', label: 'API Development', weights: { fde: 4, apids: 3, apida: 1 } },
   { id: 'client-delivery', label: 'Client-Facing AI Delivery', weights: { fde: 5 } },
-  { id: 'banking-analytics', label: 'Banking / Credit Risk Analytics', weights: { apida: 3, apids: 3, specialist: 2 } },
-  { id: 'fraud-analytics', label: 'Fraud / AML Analytics', weights: { apids: 3, apida: 3, specialist: 2, apcs: 1 } },
-  { id: 'forecasting', label: 'Forecasting / Churn / CLV', weights: { apids: 3, apida: 3, specialist: 2 } },
-  { id: 'dashboarding', label: 'Dashboarding & Reporting', weights: { specialist: 4, apida: 4, apids: 2 } },
-  { id: 'networking-security', label: 'Networking & Security Fundamentals', weights: { apcs: 5 } },
-  { id: 'cybersecurity', label: 'Cybersecurity / SOC', weights: { apcs: 5 } },
-  { id: 'linux-windows-security', label: 'Linux / Windows Security', weights: { apcs: 5 } },
-  { id: 'web-security', label: 'Web Application Security', weights: { apcs: 5 } },
-  { id: 'ethical-hacking', label: 'Ethical Hacking / Forensics', weights: { apcs: 5 } },
-  { id: 'cloud-security', label: 'AWS / Azure / GCP Security', weights: { apcs: 5, fde: 1 } },
-  { id: 'incident-response', label: 'Incident Response / Threat Intelligence', weights: { apcs: 5 } },
-  { id: 'grc', label: 'Governance, Risk & Compliance (GRC)', weights: { apcs: 5 } },
+  { id: 'banking-analytics', label: 'Banking / Credit Risk Analytics', weights: { apida: 3, apids: 3 } },
+  { id: 'fraud-analytics', label: 'Fraud / AML Analytics', weights: { apids: 3, apida: 3 } },
+  { id: 'forecasting', label: 'Forecasting / Churn / CLV', weights: { apids: 3, apida: 3 } },
+  { id: 'dashboarding', label: 'Dashboarding & Reporting', weights: { apida: 4, apids: 2 } },
 ];
 
 const skillCategories: SkillCategory[] = [
@@ -122,20 +114,7 @@ const skillCategories: SkillCategory[] = [
       'ai-workflow-automation',
       'api-development',
       'client-delivery',
-    ],
-  },
-  {
-    title: 'Cybersecurity & Infrastructure',
-    skillIds: [
       'data-engineering',
-      'networking-security',
-      'cybersecurity',
-      'linux-windows-security',
-      'web-security',
-      'ethical-hacking',
-      'cloud-security',
-      'incident-response',
-      'grc',
     ],
   },
 ];
@@ -156,20 +135,6 @@ const courseRecommendations: Record<CourseId, CourseRecommendation> = {
     expectedPackage: ['Fresher: 6-10 LPA', '1-5 YOE: 8-20 LPA', '5-10 YOE: 15-30 LPA', '10+ YOE: 20-50 LPA'],
     keySkills: ['SQL & Querying', 'Python Analytics', 'SAS', 'Excel + AI', 'Power BI & Tableau', 'Machine Learning', 'Gen AI Analytics', 'Banking/Fraud Analytics'],
     keyModules: ['Data Analytics & SQL', 'BI Dashboards', 'Statistical ML', 'Gen AI for Data Analytics', 'Enterprise Case Studies'],
-  },
-  specialist: {
-    id: 'specialist',
-    title: 'Data Analytics Specialist (DAS)',
-    expectedPackage: ['Fresher: 5-8 LPA', '1-5 YOE: 6-15 LPA', '5-10 YOE: 10-20 LPA', '10+ YOE: 20-40 LPA'],
-    keySkills: ['Excel + AI', 'SQL', 'Power BI', 'Tableau', 'Data Analysis', 'Data Visualization', 'Dashboarding & Reporting'],
-    keyModules: ['Advanced Excel Analytics', 'SQL Queries & Joins', 'Power BI & Tableau', 'Business Reporting Projects'],
-  },
-  apcs: {
-    id: 'apcs',
-    title: 'AI Integrated Advanced Program in Cybersecurity & Forensics (APCF)',
-    expectedPackage: ['Fresher: 3-5 LPA', '1-5 YOE: 4-15 LPA', '5-10 YOE: 15-30 LPA', '10+ YOE: 25-40 LPA+'],
-    keySkills: ['Networking & SOC', 'Linux & Windows Security', 'Ethical Hacking', 'Digital Forensics', 'Threat Intelligence', 'Cloud Security', 'GRC'],
-    keyModules: ['Cyber Security Foundations', 'Ethical Hacking & VAPT', 'Digital Forensics Investigation', 'AI Threat Detection & Response'],
   },
   fde: {
     id: 'fde',
@@ -215,7 +180,7 @@ export const SkillPackageExplorer: React.FC<SkillPackageExplorerProps> = ({ onVi
 
   const recommendations = useMemo(() => {
     if (selectedSkills.length === 0) {
-      return (['apids', 'apida', 'fde', 'apcs'] as CourseId[]).map((courseId) => ({
+      return (['apids', 'apida', 'fde'] as CourseId[]).map((courseId) => ({
         ...courseRecommendations[courseId],
         score: 0,
       }));

@@ -30,18 +30,6 @@ export const AauModal: React.FC<AauModalProps> = ({ isOpen, onClose, onSelectCou
       poster: '/courses-poster/APIDA.png'
     },
     {
-      id: 'specialist',
-      title: 'Data Analytics Specialist (DAS)',
-      tagline: 'Build expertise in Data Analytics, Business Intelligence, Reporting, and Data Visualization with industry-standard tools.',
-      poster: '/courses-poster/DAS.png'
-    },
-    {
-      id: 'apcs',
-      title: 'AI Integrated Advanced Program in Cybersecurity & Forensics (APCF)',
-      tagline: 'Comprehensive training in Cybersecurity, Ethical Hacking, Digital Forensics, Threat Intelligence, and Security Operations.',
-      poster: '/courses-poster/APCF.png'
-    },
-    {
       id: 'fde',
       title: 'AI Forward Deployment Engineer (FDE)',
       tagline: 'Build and deploy client-ready AI solutions across LLMs, RAG, agents, data, cloud, and production operations.',

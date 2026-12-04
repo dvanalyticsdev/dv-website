@@ -18,9 +18,7 @@ import {
 const courses = [
   { id: 'apids', category: 'data-science', label: 'Advanced Program in Industrial Data Science with AI Deployment (APIDS)' },
   { id: 'apida', category: 'data-science', label: 'Advance Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA)' },
-  { id: 'specialist', category: 'data-science', label: 'Data Analytics Specialist (DAS)' },
   { id: 'fde', category: 'data-science', label: 'AI Forward Deployment Engineer (FDE)' },
-  { id: 'apcs', category: 'cybersecurity', label: 'AI Integrated Advanced Program in Cybersecurity & Forensics (APCF)' },
 ];
 
 const locations = [
@@ -66,9 +64,7 @@ const locations = [
 const courseIndustryLabels: Record<string, string> = {
   apids: 'Data Science and AI',
   apida: 'Industrial Data Analytics with Gen AI & Agentic AI',
-  specialist: 'Data Analytics',
   fde: 'AI solution deployment',
-  apcs: 'Cybersecurity and Forensics',
 };
 
 const CRM_ELEMENTOR_WEBHOOK_URL = 'https://crm.dvanalyticsmds.in/api/webhook/elementor-lead';
@@ -618,8 +614,7 @@ export const EnrollmentPage: React.FC<EnrollmentPageProps> = ({ onBackHome, defa
                     aria-invalid={Boolean(formErrors.courseCategory)}
                     aria-describedby={formErrors.courseCategory ? 'course-category-error' : undefined}
                   >
-                    <option value="data-science">Data Science</option>
-                    <option value="cybersecurity">Cybersecurity</option>
+                    <option value="data-science">Data Science &amp; AI</option>
                   </select>
                   {formErrors.courseCategory && <span id="course-category-error" className="error-text" role="alert">{formErrors.courseCategory}</span>}
                 </div>

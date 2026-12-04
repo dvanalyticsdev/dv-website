@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { useGlowCard } from '../hooks/useGlowCard';
 import { getPathFromPage } from '../utils/routes';
 import { LiveCoursePoster } from './LiveCoursePoster';
@@ -28,11 +28,8 @@ interface ProgramsSectionProps {
   onViewDetails?: (courseId: string) => void;
 }
 
-type CourseTerm = 'long' | 'mid' | 'short';
-
 export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ onViewDetails }) => {
   const sliderRef = useRef<HTMLDivElement>(null);
-  const [activeTerm, setActiveTerm] = useState<CourseTerm>('long');
 
   const programs: Program[] = [
     {
@@ -112,74 +109,6 @@ export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ onViewDetails 
       careers: ['Data Analyst', 'Business Analyst', 'Reporting Analyst', 'BI Analyst', 'Associate Data Scientist']
     },
     {
-      id: 'specialist',
-      title: 'Data Analytics Specialist (DAS)',
-      shortTitle: 'Data Analytics Specialist',
-      tagline: 'Practical, hands-on path to master the core tools of modern Business Intelligence.',
-      theme: 'orange',
-      bulletPoints: [
-        'SQL Server Database Management & Modeling',
-        'Python Data Processing & NumPy/Pandas',
-        'Advanced Excel, Pivot Tables & Power Query',
-        'Excel Copilot & AI-Assisted Insights',
-        'Power BI Interactive KPI Dashboards'
-      ],
-      duration: '4 Months',
-      delivery: 'Live Online + Self-Paced Projects',
-      overview: 'The Data Analytics Specialist Program is a practical, industry-oriented training program designed to equip graduates and working professionals with the most in-demand skills required for modern Data Analytics and Business Intelligence careers.',
-      modules: [
-        {
-          title: 'Module 1: Data Management',
-          topics: ['SQL Server Database Fundamentals', 'SQL Server Programming', 'Python Programming']
-        },
-        {
-          title: 'Module 2: Data Analysis & Visualization',
-          topics: ['Excel + AI & Copilot', 'Power BI Dashboards & DAX']
-        }
-      ],
-      projects: ['Banking Analytics', 'Retail Analytics', 'E-Commerce Analytics', 'Telecom Retention'],
-      tools: ['SQL Server', 'Python', 'Excel AI', 'Power BI', 'NumPy', 'Pandas'],
-      careers: ['Data Analyst', 'MIS Analyst', 'Reporting Analyst', 'Business Analyst', 'BI Analyst']
-    },
-    {
-      id: 'apcs',
-      title: 'AI Integrated Advanced Program in Cybersecurity & Forensics (APCF)',
-      shortTitle: 'Cybersecurity & Forensics',
-      tagline: 'Defend enterprise systems and cloud platforms with advanced threat detection, incident response, and auditing.',
-      theme: 'teal',
-      bulletPoints: [
-        'Network Security, Cryptography & Threat Mitigation',
-        'Ethical Hacking, Penetration Testing & Nessus Scans',
-        'Security Operations Center (SOC) & SIEM Splunk Tools',
-        'Cloud Security, AWS IAM & Compliance (GDPR/ISO)',
-        'Real-world Defensive Labs & Incident Response'
-      ],
-      duration: '6 Months',
-      delivery: 'Live Instructor-Led Online',
-      overview: 'The AI Integrated Advanced Program in Cybersecurity & Forensics (APCF) is an industry-driven program designed to build hands-on expertise in offensive and defensive security, incident response, and forensic investigations.',
-      modules: [
-        {
-          title: 'Module 1: Network Security & Cryptography',
-          topics: ['Network Security Fundamentals', 'Cryptography & Encryption', 'Packet Analysis & Wireshark']
-        },
-        {
-          title: 'Module 2: Ethical Hacking & Penetration Testing',
-          topics: ['Reconnaissance & Footprinting', 'Vulnerability Assessment (Nessus)', 'Metasploit Exploit Execution', 'Web Security OWASP Top 10']
-        },
-        {
-          title: 'Module 3: SOC & SIEM',
-          topics: ['Splunk SIEM', 'Log Analysis & Correlation', 'Incident Response Playbooks']
-        },
-        {
-          title: 'Module 4: Cloud Security & Governance',
-          topics: ['AWS Cloud Security', 'Governance, Risk & Compliance (ISO/GDPR)', 'Incident Reporting']
-        }
-      ],
-      projects: ['Network Audit', 'Vulnerability Assessment', 'SIEM Splunk Deployment', 'AWS IAM Setup'],
-      tools: ['Wireshark', 'Nmap', 'Metasploit', 'Splunk', 'Nessus', 'Burp Suite', 'AWS IAM', 'Linux Security'],
-      careers: ['Cybersecurity Analyst', 'Ethical Hacker', 'SOC Analyst', 'Penetration Tester', 'Cloud Security Engineer']
-    },
-    {
       id: 'fde',
       title: 'AI Forward Deployment Engineer (FDE)',
       shortTitle: 'Forward Deployment Engineer',
@@ -219,26 +148,6 @@ export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ onViewDetails 
     }
   ];
 
-  const termTabs: Array<{ id: CourseTerm; label: string }> = [
-    { id: 'long', label: 'Long Term Course' },
-    { id: 'mid', label: 'Mid Term Course' },
-    { id: 'short', label: 'Short Term Course' },
-  ];
-
-  const programTerms: Record<string, CourseTerm> = {
-    apids: 'long',
-    apida: 'long',
-    fde: 'long',
-    specialist: 'short',
-    apcs: 'mid',
-  };
-
-  const filteredPrograms = programs.filter((program) => programTerms[program.id] === activeTerm);
-
-  useEffect(() => {
-    sliderRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
-  }, [activeTerm]);
-
   const slide = (direction: 'left' | 'right') => {
     if (sliderRef.current) {
       const container = sliderRef.current;
@@ -256,25 +165,15 @@ export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ onViewDetails 
         </div>
       </div>
 
-      <div className="benefits-tab-switcher course-term-tabs reveal-on-scroll delay-1" role="tablist" aria-label="Course duration filters">
-        {termTabs.map((tab) => (
-          <div
-            key={tab.id}
-            role="tab"
-            tabIndex={0}
-            aria-selected={activeTerm === tab.id}
-            className={`tab-btn ${activeTerm === tab.id ? 'active' : ''}`}
-            onClick={() => setActiveTerm(tab.id)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setActiveTerm(tab.id);
-              }
-            }}
-          >
-            <span className="tab-btn-text">{tab.label}</span>
-          </div>
-        ))}
+      <div className="benefits-tab-switcher course-term-tabs reveal-on-scroll delay-1" role="tablist" aria-label="Courses">
+        <div
+          role="tab"
+          tabIndex={0}
+          aria-selected={true}
+          className="tab-btn active"
+        >
+          <span className="tab-btn-text">Courses</span>
+        </div>
       </div>
 
       <div className="slider-outer-wrapper">
@@ -286,7 +185,7 @@ export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ onViewDetails 
 
         <div className="slider-container">
           <div className="slider-track" ref={sliderRef}>
-            {filteredPrograms.map((program, idx) => (
+            {programs.map((program, idx) => (
               <ProgramCard 
                 key={program.id} 
                 program={program} 

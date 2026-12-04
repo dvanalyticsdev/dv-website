@@ -7,7 +7,7 @@ import { AauModal } from './components/AauModal';
 import { BrochureLeadModal } from './components/BrochureLeadModal';
 import { GetACallButton } from './components/GetACallButton';
 import { SkillPackageExplorer } from './components/SkillPackageExplorer';
-import { HeroBenefitBadges } from './components/HeroBenefitBadges';
+import './components/HeroBenefitBadges.css';
 import { HeroMobileContent } from './components/HeroMobileContent';
 import { getPageFromPath, seoLandingPageRedirects } from './utils/routes';
 import { applySeoForPage, routePathByPageId } from './utils/seo';
@@ -405,8 +405,8 @@ function App() {
             <div className="hero-left">
               <div className="hero-desktop-heading-group">
                 <h1 className="hero-heading-accent hero-front-page-heading hero-desktop-heading">
-                  <span>Data Science Course with AI,</span>
-                  <span>Cybersecurity Training</span>
+                  <span>Data Science, AI &amp;</span>
+                  <span>Data Analytics Training</span>
                 </h1>
                 <h2 className="hero-desktop-subtitle">
                   Any graduate can be an IT professional
@@ -415,14 +415,13 @@ function App() {
 
               <div className="hero-desc hero-copy-block">
                 <p className="hero-heading-accent hero-front-page-heading hero-mobile-heading">
-                  Data Science Course with AI, Cybersecurity Training
+                  Data Science, AI &amp; Data Analytics Training
                 </p>
                 <h2 className="hero-copy-title">Explore Our Specialised Training Programmes</h2>
                 <ul className="hero-expertise-list">
                   <li>Data Science + AI Deployment</li>
                   <li>Data Analytics + Gen AI</li>
                   <li>Data Engineering + AI</li>
-                  <li>AI Integrated Cybersecurity + Forensic Specialist</li>
                   <li>AI + Forward Deployment Engineer</li>
                 </ul>
               </div>
@@ -456,23 +455,41 @@ function App() {
           />
 
           <div className="badges-header">
-            <h2 className="badges-title">Why Choose DV Analytics for Data Science, AI &amp; Cybersecurity Training?</h2>
-            <p
-              className="badges-intro-text"
-              style={{
-                maxWidth: '960px',
-                margin: '1.25rem auto 2.5rem',
-                fontSize: '1.05rem',
-                lineHeight: 1.7,
-                color: '#475569',
-                textAlign: 'center',
-              }}
-            >
-              DV Analytics is a leading Data Science and AI training institute in India, we offer industry-oriented training programmes in Data Science, Artificial Intelligence, Generative AI, Data Analytics and Cybersecurity. Learners can choose flexible online courses or attend classroom training at our institutes in Bangalore and Bhubaneswar. Our programmes combine expert-led instruction, hands-on industry projects and practical learning to help students, freshers and working professionals develop in-demand technical skills. With 24/7 LMS access, resume-building guidance, interview preparation and dedicated placement assistance, we support learners in preparing for rewarding career opportunities in the IT industry.
+            <h2 className="badges-title">Why Choose DV Analytics for Data Science and AI Training?</h2>
+            <p className="badges-intro-lead">
+              A leading Data Science and AI training institute in India helping students, freshers, and working professionals build rewarding IT careers.
             </p>
+            <ul className="badges-intro-points">
+              <li className="badges-intro-point">
+                <span className="badges-point-check" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Industry-Oriented Programmes</strong>
+                  <span>Data Science, Artificial Intelligence, Generative AI, and Data Analytics built around real enterprise skills.</span>
+                </div>
+              </li>
+              <li className="badges-intro-point">
+                <span className="badges-point-check" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Flexible Online &amp; Classroom Modes</strong>
+                  <span>Join live online cohorts from anywhere or attend classroom sessions in Bangalore and Bhubaneswar.</span>
+                </div>
+              </li>
+              <li className="badges-intro-point">
+                <span className="badges-point-check" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Expert-Led Practical Learning</strong>
+                  <span>Hands-on industry projects and mentor guidance tailored for students, freshers, and working professionals.</span>
+                </div>
+              </li>
+              <li className="badges-intro-point">
+                <span className="badges-point-check" aria-hidden="true">✓</span>
+                <div>
+                  <strong>End-to-End Career &amp; Placement Support</strong>
+                  <span>24/7 LMS access, resume-building guidance, interview preparation, and dedicated placement assistance.</span>
+                </div>
+              </li>
+            </ul>
           </div>
-
-          <HeroBenefitBadges />
         </section>
 
         <SampleVideoSection onEnroll={() => handleEnrollClick(undefined, 'sample_video')} />

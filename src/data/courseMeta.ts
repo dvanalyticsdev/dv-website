@@ -19,18 +19,6 @@ export const courseCatalog: CourseMeta[] = [
     category: 'live',
   },
   {
-    id: 'specialist',
-    label: 'Data Analytics Specialist (DAS)',
-    brochurePath: '/data-analytics-specialist-brochure.pdf',
-    category: 'live',
-  },
-  {
-    id: 'apcs',
-    label: 'AI Integrated Advanced Program in Cybersecurity & Forensics (APCF)',
-    brochurePath: '/apcf-brochure.pdf',
-    category: 'live',
-  },
-  {
     id: 'fde',
     label: 'AI Forward Deployment Engineer (FDE)',
     brochurePath: '/ai-forward-deployment-engineer-brochure.pdf',

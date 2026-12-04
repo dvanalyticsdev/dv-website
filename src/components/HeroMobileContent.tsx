@@ -13,7 +13,7 @@ export const HeroMobileContent: React.FC = () => {
       <div className="mobile-hero-tracks">
         <span className="mobile-track-badge track-ds">Data Scientist</span>
         <span className="mobile-track-and">AND</span>
-        <span className="mobile-track-badge track-cyber">Cybersecurity</span>
+        <span className="mobile-track-badge track-cyber">AI Engineer</span>
       </div>
 
       <div className="mobile-hero-pro-title">Professional</div>

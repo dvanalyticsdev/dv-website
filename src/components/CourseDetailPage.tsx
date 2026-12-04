@@ -4,6 +4,7 @@ import { getCourseMeta } from '../data/courseMeta';
 import { useMagneticEffect } from '../hooks/useMagneticEffect';
 import { AnimatedHeroGraphic } from './AnimatedHeroGraphic';
 import { LiveCourseFullHero } from './LiveCoursePoster';
+import { CoursePhaseRoadmap, type CourseRoadmapKey } from './landing/CourseRoadmapFlowchart';
 import {
   courseCustomHeadings,
   courseWhyChooseData,
@@ -25,26 +26,15 @@ const courseSuccessImages: Record<string, string[]> = {
     '/Success Stories/WhatsApp Image 2026-06-29 at 11.28.20 AM (2).jpeg',
     '/Success Stories/WhatsApp Image 2026-06-29 at 11.28.20 AM.jpeg',
   ],
-  specialist: [
-    '/Success Stories/WhatsApp Image 2026-06-29 at 11.28.44 AM (1).jpeg',
-    '/Success Stories/WhatsApp Image 2026-06-29 at 11.28.44 AM (2).jpeg',
-    '/Success Stories/WhatsApp Image 2026-06-29 at 11.28.44 AM.jpeg',
-    '/Success Stories/WhatsApp Image 2026-06-29 at 11.28.45 AM (1).jpeg',
-    '/Success Stories/WhatsApp Image 2026-06-29 at 11.28.45 AM.jpeg',
-  ],
 };
 
 const allSuccessImages = [
   ...courseSuccessImages.apids,
   ...courseSuccessImages.apida,
-  ...courseSuccessImages.specialist,
 ];
 
 const getCourseImages = (id: string): string[] => {
   const normalizedId = id.toLowerCase();
-  if (normalizedId === 'apcs') {
-    return allSuccessImages;
-  }
   if (normalizedId === 'fde') {
     return ['/courses-poster/ai-forward-deployment-engineer.png', ...allSuccessImages];
   }
@@ -253,11 +243,9 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
   const courseFaqs = courseFaqsData[normalizedCourseId];
 
   const hasPlacementSupport = ['apids', 'apida'].includes(normalizedCourseId);
-  const hasSixCourseStats = ['apids', 'apida', 'specialist', 'apcs', 'fde'].includes(normalizedCourseId);
+  const hasSixCourseStats = ['apids', 'apida', 'fde'].includes(normalizedCourseId);
   const isFlexiLearningProgram = normalizedCourseId === 'flp';
-  const courseStatDuration = ['specialist', 'apcs'].includes(normalizedCourseId)
-    ? '2-3 Months'
-    : course?.duration ?? '';
+  const courseStatDuration = course?.duration ?? '';
   const courseStats: CourseStat[] = isFlexiLearningProgram
     ? [
         { label: 'Duration', value: course?.duration ?? '', icon: 'duration' },
@@ -353,6 +341,11 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
     );
   };
 
+  const roadmapCourseKey: CourseRoadmapKey | null =
+    normalizedCourseId === 'apids' || normalizedCourseId === 'apida' || normalizedCourseId === 'fde'
+      ? normalizedCourseId
+      : null;
+
   return (
     <div className="course-detail-container theme-blue">
       {/* 1. Full-Size End-to-End Live Poster Hero Section */}
@@ -401,7 +394,12 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
         </div>
       </section>
 
-      {/* 3. Course Overview & Practical Exposure */}
+      {/* 3. Phase-Wise Course Roadmap (Just Above Program Overview) */}
+      {roadmapCourseKey && (
+        <CoursePhaseRoadmap course={roadmapCourseKey} variant="course" />
+      )}
+
+      {/* 4. Course Overview & Practical Exposure */}
       <section className="course-overview-section container reveal-on-scroll">
         <div className="overview-split">
           <div className="overview-left">

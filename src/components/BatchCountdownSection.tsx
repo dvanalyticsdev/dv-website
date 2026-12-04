@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import {
   BATCH_COHORTS,
   COHORT_URGENCY_LABEL,
+  DATA_PROGRAM_OPTIONS,
   type CountdownTime,
-  DATA_PROGRAMS_BATCH_TARGET,
   FDE_BATCH_TARGET,
   calculateCountdownTime,
 } from '../data/batchSchedule';
@@ -16,15 +16,20 @@ export interface BatchCountdownSectionProps {
 export const BatchCountdownSection: React.FC<BatchCountdownSectionProps> = ({
   variant = 'home',
 }) => {
+  const [selectedDataProgram, setSelectedDataProgram] = useState<'apids' | 'apida'>('apids');
+
+  const activeDataProgram = DATA_PROGRAM_OPTIONS[selectedDataProgram];
+  const activeDataTarget = new Date(activeDataProgram.startDateIso).getTime();
+
   const [timers, setTimers] = useState<Record<'data-programs' | 'fde', CountdownTime>>(() => ({
-    'data-programs': calculateCountdownTime(DATA_PROGRAMS_BATCH_TARGET),
+    'data-programs': calculateCountdownTime(activeDataTarget),
     fde: calculateCountdownTime(FDE_BATCH_TARGET),
   }));
 
   useEffect(() => {
     const updateTimers = () => {
       setTimers({
-        'data-programs': calculateCountdownTime(DATA_PROGRAMS_BATCH_TARGET),
+        'data-programs': calculateCountdownTime(activeDataTarget),
         fde: calculateCountdownTime(FDE_BATCH_TARGET),
       });
     };
@@ -32,7 +37,7 @@ export const BatchCountdownSection: React.FC<BatchCountdownSectionProps> = ({
     updateTimers();
     const interval = window.setInterval(updateTimers, 1000);
     return () => window.clearInterval(interval);
-  }, []);
+  }, [activeDataTarget]);
 
   const renderCalendarIcon = () => (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
@@ -58,26 +63,50 @@ export const BatchCountdownSection: React.FC<BatchCountdownSectionProps> = ({
         <div className="home-bc-dual-grid">
           {BATCH_COHORTS.map((cohort) => {
             const timeLeft = timers[cohort.id];
+            const isDataProgramsCard = cohort.id === 'data-programs';
+            const cardTitle = isDataProgramsCard ? activeDataProgram.title : cohort.title;
+            const cardSubtitle = isDataProgramsCard ? activeDataProgram.subtitle : cohort.subtitle;
+            const cardDateLabel = isDataProgramsCard ? activeDataProgram.startDateLabel : cohort.startDateLabel;
+
             return (
               <div className="home-bc-card" key={cohort.id}>
                 <div className="home-bc-card-header">
-                  <div className="home-bc-tags">
-                    {cohort.tags.map((tag) => (
-                      <span
-                        key={tag.label}
-                        className={`home-bc-tag home-bc-tag-${tag.tone}`}
-                      >
-                        {tag.label}
-                      </span>
-                    ))}
+                  <div className="home-bc-tags" role={isDataProgramsCard ? 'tablist' : undefined} aria-label={isDataProgramsCard ? 'Select Data Program' : undefined}>
+                    {isDataProgramsCard ? (
+                      (['apids', 'apida'] as const).map((programKey) => {
+                        const option = DATA_PROGRAM_OPTIONS[programKey];
+                        const isActive = selectedDataProgram === programKey;
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            onClick={() => setSelectedDataProgram(programKey)}
+                            className={`home-bc-tag home-bc-tag-btn home-bc-tag-${option.tone} ${isActive ? 'is-active' : 'is-inactive'}`}
+                          >
+                            {option.label}
+                          </button>
+                        );
+                      })
+                    ) : (
+                      cohort.tags.map((tag) => (
+                        <span
+                          key={tag.label}
+                          className={`home-bc-tag home-bc-tag-${tag.tone}`}
+                        >
+                          {tag.label}
+                        </span>
+                      ))
+                    )}
                   </div>
                   <div className="home-bc-date-badge">
                     {renderCalendarIcon()}
-                    <span>{cohort.startDateLabel}</span>
+                    <span>{cardDateLabel}</span>
                   </div>
                 </div>
-                <h2 className="home-bc-title">{cohort.title}</h2>
-                <div className="home-bc-subtitle">{cohort.subtitle}</div>
+                <h2 className="home-bc-title">{cardTitle}</h2>
+                <div className="home-bc-subtitle">{cardSubtitle}</div>
 
                 <div className="home-bc-timer-grid">
                   <div className="home-bc-timer-box">

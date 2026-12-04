@@ -13,7 +13,7 @@ export const HeroBenefitBadges: React.FC = () => {
           </h3>
           <div className="hero-badge-divider" />
           <p className="hero-badge-text">
-            Learn Data Science, AI and Cybersecurity from experienced industry professionals who share practical knowledge, real-world applications and insights into current industry requirements.
+            Learn Data Science, AI and Data Analytics from experienced industry professionals who share practical knowledge, real-world applications and insights into current industry requirements.
           </p>
         </div>
         <div className="hero-badge-art" aria-hidden="true">

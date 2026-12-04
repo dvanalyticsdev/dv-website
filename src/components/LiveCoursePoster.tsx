@@ -68,40 +68,6 @@ export const posterDataMap: Record<string, PosterData> = {
       { name: 'MLOps & Docker', icon: 'docker' },
     ],
   },
-  apcs: {
-    prefix: 'AI Integrated Advanced Program in',
-    highlight: 'Cybersecurity & Forensics',
-    subtitle: '(APCF)',
-    duration: '6 Months',
-    projects: 'Hands-on Labs',
-    skills: 'Job Ready Skills',
-    domain: 'cybersecurity',
-    tools: [
-      { name: 'Network Security', icon: 'security' },
-      { name: 'Ethical Hacking', icon: 'terminal' },
-      { name: 'SOC & SIEM', icon: 'soc' },
-      { name: 'Splunk', icon: 'splunk' },
-      { name: 'Forensics', icon: 'forensics' },
-      { name: 'Cloud Security', icon: 'cloudsec' },
-    ],
-  },
-  specialist: {
-    prefix: 'Professional Program in',
-    highlight: 'Data Analytics Specialist',
-    subtitle: '(DAS)',
-    duration: '4 Months',
-    projects: 'Industry Projects',
-    skills: 'Job Ready Skills',
-    domain: 'specialist',
-    tools: [
-      { name: 'Excel & Copilot', icon: 'excel' },
-      { name: 'SQL Server', icon: 'sql' },
-      { name: 'Power BI', icon: 'powerbi' },
-      { name: 'Python', icon: 'python' },
-      { name: 'Tableau', icon: 'tableau' },
-      { name: 'KPI Dashboards', icon: 'bi' },
-    ],
-  },
   flp: {
     prefix: 'Self-Paced Program in',
     highlight: 'Flexi Learning Program',
@@ -598,32 +564,6 @@ export const horizontalPosterDataMap: Record<string, HorizontalPosterData> = {
       { name: 'MLOps', icon: 'docker' },
     ],
   },
-  apcs: {
-    prefix: 'AI Integrated Advanced Program in',
-    highlight: 'Cybersecurity & Forensics',
-    subtitle: '(APCF)',
-    domain: 'cybersecurity',
-    tools: [
-      { name: 'Network Sec', icon: 'security' },
-      { name: 'Ethical Hacking', icon: 'terminal' },
-      { name: 'Forensics', icon: 'forensics' },
-      { name: 'SOC & SIEM', icon: 'splunk' },
-      { name: 'Cloud Security', icon: 'cloudsec' },
-    ],
-  },
-  specialist: {
-    prefix: 'Professional Program in',
-    highlight: 'Data Analytics Specialist',
-    subtitle: '(DAS)',
-    domain: 'specialist',
-    tools: [
-      { name: 'Excel & VBA', icon: 'excel' },
-      { name: 'SQL Server', icon: 'sql' },
-      { name: 'Power BI', icon: 'powerbi' },
-      { name: 'Python', icon: 'python' },
-      { name: 'Tableau', icon: 'tableau' },
-    ],
-  },
   flp: {
     prefix: 'Self-Paced Program in',
     highlight: 'Flexi Learning Program',
@@ -694,10 +634,6 @@ export interface LiveCourseFullHeroProps {
 
 export const LiveCourseFullHero: React.FC<LiveCourseFullHeroProps> = ({
   courseId,
-  courseMeta,
-  onEnroll,
-  onDownloadBrochure,
-  enrollRef,
 }) => {
   const normId = courseId.toLowerCase();
   const poster =
@@ -728,30 +664,6 @@ export const LiveCourseFullHero: React.FC<LiveCourseFullHeroProps> = ({
                 <span className="full-poster-tool-label">{tool.name}</span>
               </div>
             ))}
-          </div>
-
-          <div className="full-poster-actions">
-            <button ref={enrollRef} className="btn-full-poster-enroll" onClick={onEnroll}>
-              Enroll Now
-            </button>
-            <button
-              type="button"
-              className="btn-full-poster-brochure"
-              onClick={onDownloadBrochure}
-              disabled={!courseMeta?.brochurePath}
-            >
-              <svg viewBox="0 0 24 24" className="brochure-download-icon">
-                <path
-                  d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              {courseMeta?.brochurePath ? 'Download Brochure' : 'Brochure Coming Soon'}
-            </button>
           </div>
         </div>
 
