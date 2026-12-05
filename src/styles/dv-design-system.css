@@ -1,0 +1,291 @@
+/* ==========================================================================
+   DV ANALYTICS — UNIFIED DESIGN SYSTEM (v2.0)
+   Reusable tokens, typography, layout primitives, buttons, cards & badges.
+   Designed to be adopted across /lp/apids and scaled across the full site.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Core Surfaces */
+  --dv-bg: #ffffff;
+  --dv-surface: #ffffff;
+  --dv-surface-subtle: #f7f9fc;
+  --dv-surface-elevated: #ffffff;
+
+  /* Brand Navy & Ink Hierarchy */
+  --dv-navy-950: #0a1026;
+  --dv-navy-900: #111b44;
+  --dv-navy-800: #1b2a60;
+  --dv-navy-700: #273a7d;
+  --dv-navy-100: #eef2ff;
+  --dv-navy-50: #f4f7ff;
+
+  --dv-ink: #0f172a;
+  --dv-ink-secondary: #334155;
+  --dv-ink-muted: #5b6782;
+  --dv-ink-subtle: #7c879e;
+
+  /* Primary Action Accent (DV Orange) */
+  --dv-accent: #ef5323;
+  --dv-accent-hover: #d94618;
+  --dv-accent-soft: #fff1ec;
+  --dv-accent-border: #fbd2c4;
+
+  /* Semantic & Phase Accents (Unified with CourseRoadmapFlowchart) */
+  --dv-phase-1: #2a52c4;
+  --dv-phase-1-soft: #eff4ff;
+  --dv-phase-2: #7c3aed;
+  --dv-phase-2-soft: #f5f0ff;
+  --dv-phase-3: #0f766e;
+  --dv-phase-3-soft: #ecfdf9;
+  --dv-phase-4: #c2410c;
+  --dv-phase-4-soft: #fff4ed;
+
+  --dv-success: #0f766e;
+  --dv-success-soft: #ecfdf5;
+  --dv-danger: #dc2626;
+  --dv-danger-soft: #fef2f2;
+  --dv-star: #f59e0b;
+
+  /* Borders & Hairlines */
+  --dv-border: #e2e8f0;
+  --dv-border-strong: #cbd5e1;
+
+  /* Typography */
+  --dv-font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --dv-font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --dv-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout & Spacing */
+  --dv-container-max: 1240px;
+  --dv-gutter: clamp(18px, 3.2vw, 36px);
+  --dv-section-py: clamp(56px, 6.5vw, 88px);
+
+  /* Radii */
+  --dv-radius-sm: 8px;
+  --dv-radius-md: 12px;
+  --dv-radius-lg: 18px;
+  --dv-radius-xl: 24px;
+  --dv-radius-pill: 999px;
+
+  /* Shadows */
+  --dv-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --dv-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --dv-shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+  --dv-shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.12);
+  --dv-shadow-accent: 0 10px 24px rgba(239, 83, 35, 0.24);
+
+  /* Motion */
+  --dv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   BASE SCOPED PRIMITIVES (.dv-ds)
+   ========================================================================== */
+.dv-ds {
+  background-color: var(--dv-bg);
+  color: var(--dv-ink);
+  font-family: var(--dv-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.dv-ds *,
+.dv-ds *::before,
+.dv-ds *::after {
+  box-sizing: border-box;
+}
+
+.dv-ds h1,
+.dv-ds h2,
+.dv-ds h3,
+.dv-ds h4 {
+  font-family: var(--dv-font-display);
+  color: var(--dv-navy-900);
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.dv-ds p {
+  margin: 0;
+}
+
+:where(.dv-ds) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dv-container {
+  width: 100%;
+  max-width: var(--dv-container-max);
+  margin-inline: auto;
+  padding-inline: var(--dv-gutter);
+}
+
+/* Section Rhythm */
+.dv-section {
+  padding-block: var(--dv-section-py);
+  background: var(--dv-bg);
+  border-bottom: 1px solid var(--dv-border);
+  scroll-margin-top: 80px;
+}
+
+.dv-section--subtle {
+  background: var(--dv-surface-subtle);
+}
+
+.dv-section--navy {
+  background: var(--dv-navy-950);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dv-section--navy h2,
+.dv-section--navy h3,
+.dv-section--navy h4 {
+  color: #ffffff;
+}
+
+/* Section Header Block */
+.dv-sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.dv-sec-head--center {
+  margin-inline: auto;
+  text-align: center;
+  align-items: center;
+}
+
+.dv-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--dv-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dv-accent);
+}
+
+.dv-kicker::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.dv-sec-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.14;
+}
+
+.dv-sec-lead {
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--dv-ink-muted);
+}
+
+.dv-section--navy .dv-sec-lead {
+  color: rgba(226, 232, 240, 0.82);
+}
+
+/* Buttons */
+.dv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--dv-font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 13px 22px;
+  border-radius: var(--dv-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s var(--dv-ease), background-color 0.2s var(--dv-ease),
+    border-color 0.2s var(--dv-ease), box-shadow 0.2s var(--dv-ease), color 0.2s var(--dv-ease);
+  white-space: nowrap;
+}
+
+.dv-btn:focus-visible {
+  outline: 2px solid var(--dv-accent);
+  outline-offset: 2px;
+}
+
+.dv-btn--primary {
+  background: var(--dv-accent);
+  color: #ffffff;
+  box-shadow: var(--dv-shadow-accent);
+}
+
+.dv-btn--primary:hover {
+  background: var(--dv-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(239, 83, 35, 0.3);
+}
+
+.dv-btn--navy {
+  background: var(--dv-navy-900);
+  color: #ffffff;
+  box-shadow: var(--dv-shadow-sm);
+}
+
+.dv-btn--navy:hover {
+  background: var(--dv-navy-800);
+  transform: translateY(-1px);
+}
+
+.dv-btn--outline {
+  background: #ffffff;
+  color: var(--dv-navy-900);
+  border-color: var(--dv-border-strong);
+}
+
+.dv-btn--outline:hover {
+  border-color: var(--dv-navy-800);
+  background: var(--dv-navy-50);
+  transform: translateY(-1px);
+}
+
+.dv-btn--call {
+  background: var(--dv-navy-50);
+  color: var(--dv-navy-900);
+  border-color: #c7d2fe;
+}
+
+.dv-btn--call:hover {
+  background: var(--dv-navy-900);
+  color: #ffffff;
+  border-color: var(--dv-navy-900);
+  transform: translateY(-1px);
+}
+
+/* Standard Elevated Card */
+.dv-card {
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius-lg);
+  padding: 24px;
+  box-shadow: var(--dv-shadow-xs);
+  transition: transform 0.24s var(--dv-ease), box-shadow 0.24s var(--dv-ease), border-color 0.24s var(--dv-ease);
+}
+
+.dv-card:hover {
+  border-color: var(--dv-border-strong);
+  box-shadow: var(--dv-shadow-md);
+  transform: translateY(-2px);
+}
