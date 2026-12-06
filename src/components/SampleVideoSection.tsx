@@ -11,6 +11,17 @@ export const SampleVideoSection: React.FC<SampleVideoSectionProps> = ({ onEnroll
   const [copiedText, setCopiedText] = useState<string | null>(null);
 
   useEffect(() => {
+    const handleOpenSampleVideos = () => {
+      setIsLmsModalOpen(true);
+    };
+
+    window.addEventListener('dv:open-sample-videos-modal', handleOpenSampleVideos);
+    return () => {
+      window.removeEventListener('dv:open-sample-videos-modal', handleOpenSampleVideos);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!isLmsModalOpen && !isVideoModalOpen) return;
 
     const previousOverflow = document.body.style.overflow;

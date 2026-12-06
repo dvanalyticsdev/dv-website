@@ -1,0 +1,115 @@
+body {
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+}
+
+#admissions-query-form {
+  scroll-margin-top: 104px;
+}
+
+.scroll-contact-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2440;
+  background-color: #001f60;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -6px 18px rgba(0, 15, 48, 0.24);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.scroll-contact-banner-inner {
+  max-width: var(--container-max-width, 1380px);
+  margin: 0 auto;
+  padding: 0.72rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: inherit;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.scroll-contact-text {
+  color: rgba(255, 255, 255, 0.94);
+  font-weight: 400;
+}
+
+.scroll-contact-phone {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: opacity 160ms ease;
+}
+
+.scroll-contact-phone:hover,
+.scroll-contact-phone:focus-visible {
+  opacity: 0.88;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.scroll-contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 160ms ease;
+}
+
+.scroll-contact-cta-label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.scroll-contact-arrow {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.scroll-contact-cta:hover,
+.scroll-contact-cta:focus-visible {
+  opacity: 0.9;
+}
+
+.scroll-contact-cta:hover .scroll-contact-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #admissions-query-form {
+    scroll-margin-top: 84px;
+  }
+
+  .scroll-contact-banner-inner {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.86rem;
+    gap: 0.35rem;
+  }
+
+  .scroll-contact-arrow {
+    width: 13px;
+    height: 13px;
+  }
+}

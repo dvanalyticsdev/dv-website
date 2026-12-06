@@ -54,6 +54,17 @@ export const GetACallButton: React.FC<GetACallButtonProps> = ({ defaultCourse })
   const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
+    const handleExternalOpen = () => {
+      setIsOpen(true);
+    };
+
+    window.addEventListener('dv:open-callback-modal', handleExternalOpen);
+    return () => {
+      window.removeEventListener('dv:open-callback-modal', handleExternalOpen);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!isOpen) {
       setFormData({
         ...initialFormState,

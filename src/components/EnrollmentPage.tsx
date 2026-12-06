@@ -464,7 +464,7 @@ export const EnrollmentPage: React.FC<EnrollmentPageProps> = ({ onBackHome, defa
             </div>
 
             {/* Right Form Card */}
-            <div className="enroll-form-card reveal-on-scroll delay-1">
+            <div id="admissions-query-form" className="enroll-form-card reveal-on-scroll delay-1">
               <h3>Admissions Query Form</h3>
               
               <form onSubmit={handleSubmit} className="enroll-form" noValidate>

@@ -1,152 +1,156 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { useGlowCard } from '../hooks/useGlowCard';
 import { getPathFromPage } from '../utils/routes';
 import { LiveCoursePoster } from './LiveCoursePoster';
+import './ProgramsSection.css';
 
-interface Module {
+interface LearningArea {
+  number: string;
   title: string;
-  topics: string[];
+  description: string;
 }
 
 interface Program {
-  id: string;
+  id: 'apids' | 'apida' | 'fde';
   title: string;
-  shortTitle: string;
-  tagline: string;
-  theme: 'blue' | 'purple' | 'indigo' | 'magenta' | 'orange' | 'teal';
-  bulletPoints: string[];
-  duration: string;
-  delivery: string;
+  theme: 'blue' | 'purple' | 'indigo';
   overview: string;
-  modules: Module[];
-  projects: string[];
-  tools: string[];
-  careers: string[];
+  learningAreas: LearningArea[];
+  whoCanJoin: string;
 }
 
 interface ProgramsSectionProps {
   onViewDetails?: (courseId: string) => void;
 }
 
+const PROGRAMS: Program[] = [
+  {
+    id: 'apids',
+    title: 'Advanced Program in Industrial Data Science with AI Deployment Engineering (APIDS)',
+    theme: 'blue',
+    overview:
+      'Transform your career with DV Analytics’ Advanced Program in Industrial Data Science with AI Deployment Engineering. Master data analytics, machine learning, Generative AI, Agentic AI, data engineering, and enterprise AI deployment through industry-oriented training, real-world projects, expert mentorship, and dedicated placement assistance to build future-ready skills for global career opportunities.',
+    learningAreas: [
+      {
+        number: '1',
+        title: 'Data Management, Analytics & Visualisation',
+        description:
+          'Master Excel AI, SQL, SAS, Python, Power BI and Tableau for data management, statistical analysis, automation and interactive dashboard development.',
+      },
+      {
+        number: '2',
+        title: 'Data Science & Machine Learning',
+        description:
+          'Build predictive models, forecasting solutions and deep learning applications using Python, Scikit-learn, TensorFlow and PyTorch.',
+      },
+      {
+        number: '3',
+        title: 'Generative AI & Agentic AI',
+        description:
+          'Develop intelligent applications, RAG solutions, autonomous AI agents and automated business workflows using OpenAI, Gemini, LangChain, LangGraph and CrewAI.',
+      },
+      {
+        number: '4',
+        title: 'Data Engineering & AI Deployment Engineering',
+        description:
+          'Build scalable data pipelines and deploy enterprise AI solutions using PySpark, Databricks, Airflow, FastAPI, Docker, Kubernetes, MLOps, LLMOps, AWS and Azure.',
+      },
+      {
+        number: '5',
+        title: 'Industrial Projects & Business Consulting',
+        description:
+          'Solve real-world business problems across Banking, Insurance, Retail, Healthcare, Telecom and Manufacturing through end-to-end AI implementation and strategic decision-making.',
+      },
+    ],
+    whoCanJoin:
+      'Graduates, postgraduates, freshers, working professionals, software engineers, analysts, managers, and aspiring Data Science and AI professionals.',
+  },
+  {
+    id: 'apida',
+    title: 'Advanced Program in Data Analytics with Gen AI & Agentic AI (APIDA)',
+    theme: 'purple',
+    overview:
+      'DV Analytics’ Advanced Program in Data Analytics with Gen AI & Agentic AI empowers learners to transform data into actionable business intelligence. Master advanced analytics, statistical programming, data visualisation, machine learning, Generative AI, and Agentic AI through industry projects, expert mentorship, and intelligent automation to accelerate career growth across industries.',
+    learningAreas: [
+      {
+        number: '1',
+        title: 'Data Management & Analytics',
+        description:
+          'Master Excel AI, SQL and SAS for data extraction, cleaning, transformation, statistical analysis, database programming and intelligent automation.',
+      },
+      {
+        number: '2',
+        title: 'Business Intelligence & Data Visualisation',
+        description:
+          'Develop interactive dashboards, automated reports, KPI monitoring and advanced business intelligence solutions using Power BI, Tableau, DAX and Power Query.',
+      },
+      {
+        number: '3',
+        title: 'Python Programming & Machine Learning',
+        description:
+          'Perform exploratory data analysis, statistical modelling, predictive analytics, customer segmentation and forecasting using Python, Pandas, NumPy and Scikit-learn.',
+      },
+      {
+        number: '4',
+        title: 'Generative AI & Agentic AI',
+        description:
+          'Build AI-powered analytics solutions, conversational dashboards, intelligent reporting systems and autonomous business workflows using OpenAI, Gemini, LangChain, LangGraph and n8n.',
+      },
+      {
+        number: '5',
+        title: 'Data Engineering, Deployment & Business Consulting',
+        description:
+          'Develop automated data pipelines, deploy analytical applications using PySpark, Databricks, Streamlit and FastAPI, and solve real-world business problems through industrial projects.',
+      },
+    ],
+    whoCanJoin:
+      'Graduates, postgraduates, freshers, working professionals, software engineers, analysts, managers, and aspiring Data Science and AI professionals.',
+  },
+  {
+    id: 'fde',
+    title: 'AI Forward Deployment Engineering Program (AI FDE)',
+    theme: 'indigo',
+    overview:
+      'DV Analytics’ AI Forward Deployment Engineering Program empowers professionals to design, develop, integrate, and deploy enterprise AI solutions. Master Generative AI, Agentic AI, Large Language Models, Data Engineering, and Cloud Deployment through practical industry projects, expert mentorship, and business consulting, developing future-ready skills to drive intelligent automation and enterprise AI transformation.',
+    learningAreas: [
+      {
+        number: '1',
+        title: 'Python, SQL Programming & Data Engineering',
+        description:
+          'Master Python, SQL, Pandas, PySpark, Databricks and Airflow for data processing, automation, ETL and scalable data pipeline development.',
+      },
+      {
+        number: '2',
+        title: 'Machine Learning & Generative AI',
+        description:
+          'Build intelligent solutions using Scikit-learn, PyTorch, Hugging Face, OpenAI, Gemini and Claude, covering LLMs, prompt engineering, fine-tuning, vector databases and RAG applications.',
+      },
+      {
+        number: '3',
+        title: 'Agentic AI & Intelligent Automation',
+        description:
+          'Develop autonomous AI agents, multi-agent systems and enterprise workflow automation using LangChain, LangGraph, CrewAI, AutoGen, MCP and n8n.',
+      },
+      {
+        number: '4',
+        title: 'AI Application Development & Deployment Engineering',
+        description:
+          'Build, integrate, deploy and monitor scalable AI applications using FastAPI, Streamlit, GitHub, Docker, Kubernetes, MLflow, MLOps, LLMOps, AWS, Azure and GCP.',
+      },
+      {
+        number: '5',
+        title: 'Enterprise AI Implementation & Business Consulting',
+        description:
+          'Understand client requirements, design AI architectures, integrate enterprise systems, implement industry-specific AI solutions, ensure AI governance and deliver measurable business outcomes.',
+      },
+    ],
+    whoCanJoin:
+      'Graduates, postgraduates, freshers, working professionals, software engineers, analysts, managers, and aspiring Data Science and AI professionals.',
+  },
+];
+
 export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ onViewDetails }) => {
   const sliderRef = useRef<HTMLDivElement>(null);
-
-  const programs: Program[] = [
-    {
-      id: 'apids',
-      title: 'Advanced Program in Industrial Data Science with AI Deployment (APIDS)',
-      shortTitle: 'Industrial Data Science & AI',
-      tagline: 'Complete learning journey from Data Management to Cloud Deployment of AI systems.',
-      theme: 'blue',
-      bulletPoints: [
-        'SQL, Python & PySpark/SAS Data Management',
-        'Excel AI, Power BI & Tableau Visualizations',
-        'Machine Learning & Advanced Statistics',
-        'Deep Learning, Generative AI & Agentic AI',
-        'Cloud MLOps, LLMOps & AIOps Deployment'
-      ],
-      duration: '9 Months',
-      delivery: 'Live Instructor-Led Online',
-      overview: 'The Advanced Program in Industrial Data Science with AI Deployment (APIDS) is a comprehensive industry-oriented training program designed to transform graduates and working professionals into highly skilled Data Science & AI practitioners.',
-      modules: [
-        {
-          title: 'Module 1: Data Management',
-          topics: ['SQL Server', 'Python Programming', 'SAS Base & Advanced', 'PySpark / Scala']
-        },
-        {
-          title: 'Module 2: Data Analysis & Visualization',
-          topics: ['Excel + AI', 'Power BI', 'Tableau']
-        },
-        {
-          title: 'Module 3: Data Mining & AI',
-          topics: ['Python Statistics', 'Machine Learning', 'Deep Learning', 'Generative AI', 'Agentic AI']
-        },
-        {
-          title: 'Module 4: Cloud Deployment',
-          topics: ['MLOps', 'LLMOps', 'AIOps']
-        }
-      ],
-      projects: ['Banking Credit Risk', 'Telecom Churn', 'Retail Demand Forecasting', 'Insurance Fraud Detection'],
-      tools: ['SQL Server', 'Python', 'SAS', 'PySpark', 'Power BI', 'Tableau', 'Excel AI', 'Scikit-Learn', 'TensorFlow', 'OpenAI', 'LangChain', 'AWS', 'Docker'],
-      careers: ['Data Scientist', 'Machine Learning Engineer', 'AI Engineer', 'Analytics Consultant', 'AI Solution Architect']
-    },
-    {
-      id: 'apida',
-      title: 'Advance Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA)',
-      shortTitle: 'Industrial Data Analytics with Gen AI & Agentic AI',
-      tagline: 'Master Data Analytics, Business Intelligence, and Predictive Modeling without deep code complexity.',
-      theme: 'purple',
-      bulletPoints: [
-        'Relational Database Management (SQL Server)',
-        'Python Programming & SAS Analytics',
-        'Power BI & Tableau Business Intelligence',
-        'Statistical Methods & Machine Learning Models',
-        'MLOps Production Model Deployment'
-      ],
-      duration: '7 Months',
-      delivery: 'Live Instructor-Led Online',
-      overview: 'The Advance Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA) is a specialized industry-focused program designed for graduates and working professionals who want to build expertise in Data Analytics, Business Intelligence, Machine Learning, and AI-driven Decision Making.',
-      modules: [
-        {
-          title: 'Module 1: Data Management',
-          topics: ['SQL Server', 'Python Programming', 'SAS Base & Advanced', 'PySpark / Scala']
-        },
-        {
-          title: 'Module 2: Data Analysis & Visualization',
-          topics: ['Excel + AI', 'Power BI', 'Tableau']
-        },
-        {
-          title: 'Module 3: Data Mining & AI',
-          topics: ['Python Statistics', 'Python Machine Learning', 'Model Evaluation']
-        },
-        {
-          title: 'Module 4: Cloud Deployment',
-          topics: ['MLOps Deployment']
-        }
-      ],
-      projects: ['Banking Credit Risk', 'Telecom Churn', 'Retail Sales Dashboard', 'Healthcare Performance'],
-      tools: ['SQL Server', 'Python', 'SAS', 'PySpark', 'Excel AI', 'Power BI', 'Tableau', 'NumPy', 'Pandas', 'Scikit-Learn', 'Docker'],
-      careers: ['Data Analyst', 'Business Analyst', 'Reporting Analyst', 'BI Analyst', 'Associate Data Scientist']
-    },
-    {
-      id: 'fde',
-      title: 'AI Forward Deployment Engineer (FDE)',
-      shortTitle: 'Forward Deployment Engineer',
-      tagline: 'Architect and deploy production-grade AI systems, LLM pipelines, autonomous agents, and enterprise integrations.',
-      theme: 'indigo',
-      bulletPoints: [
-        'Enterprise AI Architecture & System Design',
-        'Autonomous Agents, LangGraph, CrewAI & AutoGen',
-        'Production RAG, Vector Databases & Peft Fine-Tuning',
-        'Model Context Protocol (MCP) & Agent Workflows',
-        'Client-Facing Technical Engineering & Deployment'
-      ],
-      duration: '8 Months',
-      delivery: 'Live Hybrid (Online + Client Simulation Labs)',
-      overview: 'The AI Forward Deployment Engineer (FDE) program builds technical professionals who bridge advanced AI engineering and real-world enterprise delivery.',
-      modules: [
-        {
-          title: 'Module 1: Enterprise AI System Design',
-          topics: ['AI System Architecture', 'Scalable LLM APIs', 'API Integration & Middleware']
-        },
-        {
-          title: 'Module 2: Autonomous Agentic AI Systems',
-          topics: ['Multi-Agent Orchestration (CrewAI, LangGraph, AutoGen)', 'MCP Protocol & Agent Tooling']
-        },
-        {
-          title: 'Module 3: Enterprise RAG & LLMOps',
-          topics: ['Advanced RAG & Vector Databases', 'LLMOps, Guardrails & Cost Tracking']
-        },
-        {
-          title: 'Module 4: Deployment & Delivery',
-          topics: ['Docker, Kubernetes & CI/CD', 'Cloud Infrastructure (AWS)', 'Client-Facing AI Delivery']
-        }
-      ],
-      projects: ['Autonomous Research Agent', 'Enterprise RAG System', 'End-to-End Deployed AI Service', 'Production LLM Guardrails'],
-      tools: ['Python', 'LLM APIs', 'Vector Databases', 'LangChain', 'LangGraph', 'MCP', 'Docker', 'Kubernetes', 'AWS', 'GitHub Actions'],
-      careers: ['Forward Deployment Engineer', 'AI Solutions Engineer', 'AI Engineer', 'Enterprise AI Consultant', 'LLMOps Engineer']
-    }
-  ];
 
   const slide = (direction: 'left' | 'right') => {
     if (sliderRef.current) {
@@ -165,31 +169,20 @@ export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ onViewDetails 
         </div>
       </div>
 
-      <div className="benefits-tab-switcher course-term-tabs reveal-on-scroll delay-1" role="tablist" aria-label="Courses">
-        <div
-          role="tab"
-          tabIndex={0}
-          aria-selected={true}
-          className="tab-btn active"
-        >
-          <span className="tab-btn-text">Courses</span>
-        </div>
-      </div>
-
       <div className="slider-outer-wrapper">
         <button className="side-slider-arrow prev" onClick={() => slide('left')} aria-label="Previous programs">
           <svg viewBox="0 0 24 24">
-            <path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
 
         <div className="slider-container">
-          <div className="slider-track" ref={sliderRef}>
-            {programs.map((program, idx) => (
-              <ProgramCard 
-                key={program.id} 
-                program={program} 
-                onViewDetails={onViewDetails} 
+          <div className="slider-track program-cards-redesigned-track" ref={sliderRef}>
+            {PROGRAMS.map((program, idx) => (
+              <ProgramCard
+                key={program.id}
+                program={program}
+                onViewDetails={onViewDetails}
                 index={idx}
               />
             ))}
@@ -198,7 +191,7 @@ export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ onViewDetails 
 
         <button className="side-slider-arrow next" onClick={() => slide('right')} aria-label="Next programs">
           <svg viewBox="0 0 24 24">
-            <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
       </div>
@@ -206,7 +199,6 @@ export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ onViewDetails 
   );
 };
 
-// Subcomponent representing an individual interactive program card
 interface ProgramCardProps {
   program: Program;
   onViewDetails?: (courseId: string) => void;
@@ -215,38 +207,92 @@ interface ProgramCardProps {
 
 const ProgramCard: React.FC<ProgramCardProps> = ({ program, onViewDetails, index }) => {
   const cardRef = useGlowCard();
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const glowColors = {
     blue: 'rgba(2, 132, 199, 0.12)',
     purple: 'rgba(124, 58, 237, 0.12)',
     indigo: 'rgba(79, 70, 229, 0.12)',
-    magenta: 'rgba(219, 39, 119, 0.12)',
-    orange: 'rgba(239, 83, 35, 0.12)',
-    teal: 'rgba(13, 148, 136, 0.12)'
+  };
+
+  const toggleArea = (idx: number) => {
+    setOpenIndex((current) => (current === idx ? null : idx));
   };
 
   return (
-    <div 
-      className="program-card-wrapper" 
+    <div
+      className="program-card-wrapper program-card-wrapper-v2"
       style={{ transitionDelay: `${0.05 * (index + 1)}s` }}
     >
-      <div 
-        ref={cardRef} 
-        className={`program-card glow-card ${program.theme}`}
+      <div
+        ref={cardRef}
+        className={`program-card program-card-v2 glow-card ${program.theme}`}
         style={{ '--glow-color': glowColors[program.theme] } as React.CSSProperties}
       >
-        {/* Live Vector Poster Card: 100% Readable, Selectable, and SEO Friendly */}
+        {/* Existing Live Vector Poster Card at Top */}
         <LiveCoursePoster courseId={program.id} />
 
+        {/* Structured Course Details Below Poster */}
+        <div className="program-card-body-v2">
+          <h3 className="program-card-full-title">{program.title}</h3>
+          <p className="program-card-overview">{program.overview}</p>
+
+          <div className="program-learning-areas" role="region" aria-label={`${program.title} key learning areas`}>
+            {program.learningAreas.map((area, idx) => {
+              const isExpanded = openIndex === idx;
+              return (
+                <div
+                  key={area.number}
+                  className={`program-area-item ${isExpanded ? 'is-expanded' : ''}`}
+                >
+                  <button
+                    type="button"
+                    className="program-area-trigger"
+                    aria-expanded={isExpanded}
+                    onClick={() => toggleArea(idx)}
+                  >
+                    <span className="program-area-num">{area.number}.</span>
+                    <span className="program-area-title">{area.title}</span>
+                    <svg
+                      className="program-area-chevron"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  {isExpanded && (
+                    <div className="program-area-desc">
+                      <p>{area.description}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="program-who-can-join">
+            <h4>Who Can Join?</h4>
+            <p>{program.whoCanJoin}</p>
+          </div>
+        </div>
+
         <a
-          className="view-details-btn" 
+          className="view-details-btn program-explore-more-btn"
           href={getPathFromPage(`course-${program.id}`)}
           onClick={(event) => {
             event.preventDefault();
             onViewDetails?.(program.id);
           }}
         >
-          View Details
+          Explore More
         </a>
       </div>
     </div>

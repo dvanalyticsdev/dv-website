@@ -166,9 +166,9 @@ export const GoogleReviewsSection: React.FC = () => {
                   </div>
 
                   <div className="card-body">
-                    {review.text.split('\n').map((para, idx) => (
-                      <p key={idx}>{para}</p>
-                    ))}
+                    <p className="card-review-text">
+                      {review.text.replace(/\s*\n+\s*/g, ' ').trim()}
+                    </p>
                   </div>
 
                   <div className="card-link">

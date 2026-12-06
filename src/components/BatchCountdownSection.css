@@ -234,6 +234,58 @@
   font-weight: 700;
 }
 
+.home-bc-counsellor-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.home-bc-counsellor-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.92rem 1.85rem;
+  border-radius: 12px;
+  background: #ef5323;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  box-shadow: 0 10px 26px rgba(239, 83, 35, 0.38);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.home-bc-counsellor-cta:hover,
+.home-bc-counsellor-cta:focus-visible {
+  background: #e14617;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(239, 83, 35, 0.48);
+}
+
+.home-bc-counsellor-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.home-bc-counsellor-phone-icon {
+  flex-shrink: 0;
+}
+
+.home-bc-counsellor-sep {
+  opacity: 0.55;
+  font-weight: 400;
+}
+
+.home-bc-counsellor-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
 @media (max-width: 640px) {
   .home-batch-countdown-section {
     padding: 2.75rem 1rem;
@@ -257,6 +309,24 @@
     font-size: 0.76rem;
     padding: 0.4rem 0.95rem;
     margin-bottom: 1.5rem;
+  }
+
+  .home-bc-counsellor-cta-wrap {
+    margin-top: 1.5rem;
+  }
+
+  .home-bc-counsellor-cta {
+    width: 100%;
+    max-width: 340px;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.94rem;
+    text-align: center;
+  }
+
+  .home-bc-counsellor-sep {
+    display: none;
   }
 }
 

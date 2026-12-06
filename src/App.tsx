@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { AnimatedHeroGraphic } from './components/AnimatedHeroGraphic';
 import { Footer } from './components/Footer';
@@ -6,8 +6,13 @@ import { useScrollReveal } from './hooks/useScrollReveal';
 import { AauModal } from './components/AauModal';
 import { BrochureLeadModal } from './components/BrochureLeadModal';
 import { GetACallButton } from './components/GetACallButton';
-import { SkillPackageExplorer } from './components/SkillPackageExplorer';
-import './components/HeroBenefitBadges.css';
+import { ScrollContactBanner } from './components/ScrollContactBanner';
+import { DemandSalaryExplorer } from './components/DemandSalaryExplorer';
+import { StudentBenefitsAndGlance } from './components/StudentBenefitsAndGlance';
+import { KeyHighlightsSection } from './components/KeyHighlightsSection';
+import { HomeLearningRoadmap } from './components/HomeLearningRoadmap';
+import { InsideClassroomsSection } from './components/InsideClassroomsSection';
+import { LearningPathExplorer } from './components/LearningPathExplorer';
 import { HeroMobileContent } from './components/HeroMobileContent';
 import { getPageFromPath, seoLandingPageRedirects } from './utils/routes';
 import { applySeoForPage, routePathByPageId } from './utils/seo';
@@ -16,7 +21,6 @@ import { initAnalytics, trackEvent, trackPageView, ensureGoogleTagLoaded } from 
 const ProgramsSection = lazy(() => import('./components/ProgramsSection').then((module) => ({ default: module.ProgramsSection })));
 const BatchCountdownSection = lazy(() => import('./components/BatchCountdownSection').then((module) => ({ default: module.BatchCountdownSection })));
 const BenefitsSection = lazy(() => import('./components/BenefitsSection').then((module) => ({ default: module.BenefitsSection })));
-const CourseRoadmapFlowchart = lazy(() => import('./components/landing/CourseRoadmapFlowchart').then((module) => ({ default: module.CourseRoadmapFlowchart })));
 const RoadmapSection = lazy(() => import('./components/RoadmapSection').then((module) => ({ default: module.RoadmapSection })));
 const SuccessStories = lazy(() => import('./components/SuccessStories').then((module) => ({ default: module.SuccessStories })));
 const GoogleReviewsSection = lazy(() => import('./components/GoogleReviewsSection').then((module) => ({ default: module.GoogleReviewsSection })));
@@ -92,6 +96,7 @@ function App() {
   const scrollRevealRef = useScrollReveal(activePage);
   const [isAauModalOpen, setIsAauModalOpen] = useState(false);
   const [brochureCourseId, setBrochureCourseId] = useState<string | null>(null);
+  const pendingScrollToAdmissionsRef = useRef(false);
 
   useEffect(() => {
     initAnalytics();
@@ -146,6 +151,32 @@ function App() {
       return;
     }
 
+    if (
+      pendingScrollToAdmissionsRef.current &&
+      (activePage === 'enroll' || activePage.startsWith('enroll-'))
+    ) {
+      let frameCount = 0;
+      let rafId = 0;
+
+      const scrollWhenReady = () => {
+        const formEl = document.getElementById('admissions-query-form');
+        if (formEl) {
+          pendingScrollToAdmissionsRef.current = false;
+          formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        frameCount += 1;
+        if (frameCount < 120) {
+          rafId = window.requestAnimationFrame(scrollWhenReady);
+        } else {
+          pendingScrollToAdmissionsRef.current = false;
+        }
+      };
+
+      rafId = window.requestAnimationFrame(scrollWhenReady);
+      return () => window.cancelAnimationFrame(rafId);
+    }
+
     window.scrollTo(0, 0);
   }, [activePage]);
 
@@ -194,6 +225,11 @@ function App() {
 
     if (currentPath !== nextPath) {
       window.history.pushState({}, '', nextPath);
+    }
+
+    if (pageId === activePage && pageId === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
 
     setActivePage(pageId);
@@ -405,24 +441,26 @@ function App() {
             <div className="hero-left">
               <div className="hero-desktop-heading-group">
                 <h1 className="hero-heading-accent hero-front-page-heading hero-desktop-heading">
-                  <span>Data Science, AI &amp;</span>
-                  <span>Data Analytics Training</span>
+                  <span>DATA SCIENCE, DATA ANALYTICS &amp; AI</span>
+                  <span>DEPLOYMENT ENGINEERING</span>
                 </h1>
                 <h2 className="hero-desktop-subtitle">
-                  Any graduate can be an IT professional
+                  ANY GRADUATE CAN BE A DATA SCIENTIST
                 </h2>
+                <p className="hero-program-summary">
+                  Advance your career with DV Analytics’ Data Science &amp; AI Deployment Engineering Program. Master Python, SQL, Machine Learning, Generative AI, Agentic AI, Data Engineering, MLOps, and Cloud Deployment through real-world industry projects. Develop in-demand skills to build, deploy, and manage enterprise AI solutions and unlock high-growth career opportunities across industries.
+                </p>
               </div>
 
               <div className="hero-desc hero-copy-block">
                 <p className="hero-heading-accent hero-front-page-heading hero-mobile-heading">
-                  Data Science, AI &amp; Data Analytics Training
+                  DATA SCIENCE, DATA ANALYTICS &amp; AI DEPLOYMENT ENGINEERING
                 </p>
-                <h2 className="hero-copy-title">Explore Our Specialised Training Programmes</h2>
+                <h2 className="hero-copy-title">Our Program</h2>
                 <ul className="hero-expertise-list">
-                  <li>Data Science + AI Deployment</li>
-                  <li>Data Analytics + Gen AI</li>
-                  <li>Data Engineering + AI</li>
-                  <li>AI + Forward Deployment Engineer</li>
+                  <li>Advanced Program in Industrial Data Science &amp; AI Deployment Engineering (APIDS)</li>
+                  <li>AI Forward Deployment Engineering (AI FDE)</li>
+                  <li>Advanced Program in Industrial Data Analytics with Gen AI &amp; Agentic AI (APIDA)</li>
                 </ul>
               </div>
 
@@ -432,7 +470,53 @@ function App() {
                   <span>Freshers | Graduates (Technical &amp; Non-Technical)</span>
                   <span>Masters (Technical &amp; Non-Technical) | Working Professionals | Researchers | Entrepreneurs</span>
                 </p>
-                <SkillPackageExplorer onViewDetails={(courseId) => handleViewCourseClick(courseId, 'hero_skill_package')} />
+                <div className="hero-cta-actions hero-cta-row-3">
+                  <DemandSalaryExplorer />
+                  <LearningPathExplorer />
+                  <div className="hero-video-cta-wrap">
+                    <button
+                      type="button"
+                      className="hero-watch-video-btn hero-row-video-btn"
+                      onClick={() => window.dispatchEvent(new CustomEvent('dv:open-sample-videos-modal'))}
+                      aria-label="Watch Class Sample Videos"
+                    >
+                      Sample Class Videos
+                    </button>
+                  </div>
+                </div>
+
+                <div className="hero-sample-trust-stack">
+                  <div className="hero-rating-card" aria-label="4.8 Star Rating from 10,300+ Students Trained">
+                    <div className="hero-rating-score">4.8</div>
+                    <div className="hero-rating-details">
+                      <div className="hero-rating-label">STAR RATING</div>
+                      <div className="hero-rating-students">10,300+ Students Trained</div>
+                    </div>
+                    <div className="hero-rating-stars" aria-hidden="true">
+                      <svg className="star-icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                      <svg className="star-icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                      <svg className="star-icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                      <svg className="star-icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                      <svg className="star-icon" width="17" height="17" viewBox="0 0 24 24">
+                        <defs>
+                          <linearGradient id="hero-star-grad-48">
+                            <stop offset="80%" stopColor="currentColor" />
+                            <stop offset="80%" stopColor="#e2e8f0" />
+                          </linearGradient>
+                        </defs>
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="url(#hero-star-grad-48)" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -449,54 +533,68 @@ function App() {
             </div>
           </div>
 
-          <SkillPackageExplorer
-            className="skill-package-explorer-mobile"
-            onViewDetails={(courseId) => handleViewCourseClick(courseId, 'mobile_skill_package')}
-          />
+          <div className="hero-cta-actions hero-cta-actions-mobile">
+            <DemandSalaryExplorer className="demand-salary-explorer-mobile" />
+            <LearningPathExplorer className="learning-path-explorer-mobile" />
+            <div className="hero-sample-trust-stack hero-sample-trust-stack-mobile">
+              <div className="hero-video-cta-wrap">
+                <button
+                  type="button"
+                  className="hero-watch-video-btn"
+                  onClick={() => window.dispatchEvent(new CustomEvent('dv:open-sample-videos-modal'))}
+                  aria-label="Watch Class Sample Videos"
+                >
+                  Sample Class Videos
+                </button>
+              </div>
 
-          <div className="badges-header">
-            <h2 className="badges-title">Why Choose DV Analytics for Data Science and AI Training?</h2>
-            <p className="badges-intro-lead">
-              A leading Data Science and AI training institute in India helping students, freshers, and working professionals build rewarding IT careers.
-            </p>
-            <ul className="badges-intro-points">
-              <li className="badges-intro-point">
-                <span className="badges-point-check" aria-hidden="true">✓</span>
-                <div>
-                  <strong>Industry-Oriented Programmes</strong>
-                  <span>Data Science, Artificial Intelligence, Generative AI, and Data Analytics built around real enterprise skills.</span>
+              <div className="hero-rating-card" aria-label="4.8 Star Rating from 10,300+ Students Trained">
+                <div className="hero-rating-score">4.8</div>
+                <div className="hero-rating-details">
+                  <div className="hero-rating-label">STAR RATING</div>
+                  <div className="hero-rating-students">10,300+ Students Trained</div>
                 </div>
-              </li>
-              <li className="badges-intro-point">
-                <span className="badges-point-check" aria-hidden="true">✓</span>
-                <div>
-                  <strong>Flexible Online &amp; Classroom Modes</strong>
-                  <span>Join live online cohorts from anywhere or attend classroom sessions in Bangalore and Bhubaneswar.</span>
+                <div className="hero-rating-stars" aria-hidden="true">
+                  <svg className="star-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  <svg className="star-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  <svg className="star-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  <svg className="star-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  <svg className="star-icon" width="16" height="16" viewBox="0 0 24 24">
+                    <defs>
+                      <linearGradient id="hero-mobile-star-grad-48">
+                        <stop offset="80%" stopColor="currentColor" />
+                        <stop offset="80%" stopColor="#e2e8f0" />
+                      </linearGradient>
+                    </defs>
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="url(#hero-mobile-star-grad-48)" />
+                  </svg>
                 </div>
-              </li>
-              <li className="badges-intro-point">
-                <span className="badges-point-check" aria-hidden="true">✓</span>
-                <div>
-                  <strong>Expert-Led Practical Learning</strong>
-                  <span>Hands-on industry projects and mentor guidance tailored for students, freshers, and working professionals.</span>
-                </div>
-              </li>
-              <li className="badges-intro-point">
-                <span className="badges-point-check" aria-hidden="true">✓</span>
-                <div>
-                  <strong>End-to-End Career &amp; Placement Support</strong>
-                  <span>24/7 LMS access, resume-building guidance, interview preparation, and dedicated placement assistance.</span>
-                </div>
-              </li>
-            </ul>
+              </div>
+            </div>
           </div>
+
+          <StudentBenefitsAndGlance />
         </section>
 
-        <SampleVideoSection onEnroll={() => handleEnrollClick(undefined, 'sample_video')} />
+        <SampleVideoSection
+          onEnroll={() => handleEnrollClick(undefined, 'sample_video')}
+        />
+
+        <KeyHighlightsSection />
 
         <div id="batch-countdown-section" data-section="batch-countdown">
           <BatchCountdownSection />
         </div>
+
+        <HomeLearningRoadmap />
 
         <div id="programs-section" data-section="programs">
           <ProgramsSection onViewDetails={(courseId) => handleViewCourseClick(courseId, 'programs_section')} />
@@ -504,20 +602,18 @@ function App() {
         <div id="benefits-section" data-section="benefits">
           <BenefitsSection />
         </div>
-        <div id="ds-roadmap-flowchart-section" data-section="ds-roadmap-flowchart">
-          <CourseRoadmapFlowchart course="apids" showDetailCards={false} />
-        </div>
         <div id="roadmap-section" data-section="roadmap">
           <RoadmapSection />
         </div>
         <div data-section="companies">
           <CompaniesSection />
         </div>
-        <div data-section="success-stories">
-          <SuccessStories />
-        </div>
+        <InsideClassroomsSection />
         <div data-section="google-reviews">
           <GoogleReviewsSection />
+        </div>
+        <div data-section="success-stories">
+          <SuccessStories />
         </div>
         <div id="faqs-section" data-section="faqs">
           <FaqsPage onEnroll={() => handleEnrollClick(undefined, 'home_faqs')} isHomePage={true} />
@@ -618,6 +714,20 @@ function App() {
     );
   }
 
+  const handleBottomBannerRequestCall = () => {
+    const existingForm = document.getElementById('admissions-query-form');
+    if (existingForm) {
+      existingForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    pendingScrollToAdmissionsRef.current = true;
+    const currentCourseId = activePage.startsWith('course-')
+      ? activePage.replace('course-', '')
+      : undefined;
+    handleEnrollClick(currentCourseId, 'bottom_contact_banner');
+  };
+
   return (
     <div ref={scrollRevealRef}>
       <div className="page-progress-bar" key={activePage}></div>
@@ -627,6 +737,7 @@ function App() {
         onCourseEnrollClick={(courseId) => handleEnrollClick(courseId, 'header')}
         onCourseBrochureClick={handleOpenBrochure}
       />
+      <ScrollContactBanner onRequestCall={handleBottomBannerRequestCall} />
       <main style={{ flexGrow: 1 }}>
         <div className="page-transition-wrapper" key={activePage}>
           <Suspense fallback={<div className="route-loading" aria-label="Loading page content" />}>

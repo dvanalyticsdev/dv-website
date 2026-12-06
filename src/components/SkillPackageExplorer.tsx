@@ -396,7 +396,7 @@ export const SkillPackageExplorer: React.FC<SkillPackageExplorerProps> = ({ onVi
           aria-controls={panelId}
           onClick={() => setIsOpen((current) => !current)}
         >
-          Explore Skills and Salary
+          Know Your Skills and Salary
           <span className="skill-package-trigger-icon" aria-hidden="true">{isOpen ? '-' : '+'}</span>
         </button>
       </div>

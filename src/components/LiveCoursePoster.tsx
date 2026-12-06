@@ -1,4 +1,6 @@
 import React from 'react';
+import { LearningPathExplorer } from './LearningPathExplorer';
+import type { CourseRoadmapKey } from './landing/CourseRoadmapFlowchart';
 
 export interface PosterTool {
   name: string;
@@ -634,14 +636,21 @@ export interface LiveCourseFullHeroProps {
 
 export const LiveCourseFullHero: React.FC<LiveCourseFullHeroProps> = ({
   courseId,
+  courseMeta,
+  onEnroll,
+  onDownloadBrochure,
+  enrollRef,
 }) => {
   const normId = courseId.toLowerCase();
   const poster =
     horizontalPosterDataMap[normId] ||
     horizontalPosterDataMap['apids'];
+  const hideHeroEnroll = normId === 'apida' || normId === 'apids' || normId === 'fde';
 
   return (
-    <section className="course-hero-full-poster">
+    <section
+      className={`course-hero-full-poster ${hideHeroEnroll ? 'course-hero-full-poster--with-card' : ''}`}
+    >
       {/* Decorative ambient glowing orbs */}
       <div className="full-poster-ambient ambient-orange" aria-hidden="true" />
       <div className="full-poster-ambient ambient-blue" aria-hidden="true" />
@@ -655,21 +664,60 @@ export const LiveCourseFullHero: React.FC<LiveCourseFullHeroProps> = ({
             <span className="full-poster-subtitle">{poster.subtitle}</span>
           </div>
 
-          <div className="full-poster-tools-row">
-            {poster.tools.map((tool, idx) => (
-              <div key={idx} className="full-poster-tool-card" title={tool.name}>
-                <div className="full-poster-tool-icon">
-                  <ToolIcon icon={tool.icon} />
+          {!hideHeroEnroll && (
+            <div className="full-poster-tools-row">
+              {poster.tools.map((tool, idx) => (
+                <div key={idx} className="full-poster-tool-card" title={tool.name}>
+                  <div className="full-poster-tool-icon">
+                    <ToolIcon icon={tool.icon} />
+                  </div>
+                  <span className="full-poster-tool-label">{tool.name}</span>
                 </div>
-                <span className="full-poster-tool-label">{tool.name}</span>
-              </div>
-            ))}
+              ))}
+            </div>
+          )}
+
+          <div className="full-poster-actions">
+            {!hideHeroEnroll && (
+              <button ref={enrollRef} className="btn-full-poster-enroll" onClick={onEnroll}>
+                Enroll Now
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn-full-poster-brochure"
+              onClick={onDownloadBrochure}
+              disabled={!courseMeta?.brochurePath}
+            >
+              <svg viewBox="0 0 24 24" className="brochure-download-icon">
+                <path
+                  d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {courseMeta?.brochurePath ? 'Download Brochure' : 'Brochure Coming Soon'}
+            </button>
+            {hideHeroEnroll && (
+              <LearningPathExplorer
+                course={normId as CourseRoadmapKey}
+                showDetailCards={true}
+                className="course-hero-learning-path"
+              />
+            )}
           </div>
         </div>
 
-        {/* Right Column: 3D Perspective Laptop Graphic with Dashboard */}
+        {/* Right Column: Full Course Poster Card (APIDS, APIDA, FDE) or 3D Laptop Graphic */}
         <div className="full-poster-right">
-          <PosterLaptopGraphic domain={poster.domain} />
+          {hideHeroEnroll ? (
+            <LiveCoursePoster courseId={normId} className="full-poster-hero-card" />
+          ) : (
+            <PosterLaptopGraphic domain={poster.domain} />
+          )}
         </div>
       </div>
     </section>

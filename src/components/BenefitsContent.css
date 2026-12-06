@@ -135,7 +135,9 @@
 
 .benefits-inner-divider .diamond {
   color: #e52525;
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
 }
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import './CourseRoadmapFlowchart.css';
 
 export type CourseRoadmapKey = 'apida' | 'apids' | 'fde';
@@ -539,19 +539,25 @@ const ROADMAP_CONFIGS: Record<CourseRoadmapKey, CourseRoadmapConfig> = {
   fde: FDE_CONFIG,
 };
 
+const stripPhaseNumber = (label: string) =>
+  label.replace(/^phase\s+\d+\s*[·•:\-–—]\s*/i, '').trim();
+
 export interface CourseRoadmapFlowchartProps {
   course: CourseRoadmapKey;
   showDetailCards?: boolean;
+  sectionId?: string;
 }
 
 export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
   course,
   showDetailCards = true,
+  sectionId = 'roadmap-flowchart',
 }) => {
   const config = ROADMAP_CONFIGS[course];
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const uniqueId = useId().replace(/:/g, '');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -583,12 +589,12 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
     };
   }, []);
 
-  const markerId = `${config.idPrefix}-ah`;
-  const routeId = `${config.idPrefix}-route`;
+  const markerId = `${config.idPrefix}-ah-${uniqueId}`;
+  const routeId = `${config.idPrefix}-route-${uniqueId}`;
   const moduleNodes = config.nodes.filter((n) => Boolean(n.badge));
 
   return (
-    <section className="dv-roadmap-section" id="roadmap-flowchart" aria-label={config.heading}>
+    <section className="dv-roadmap-section" id={sectionId || undefined} aria-label={config.heading}>
       <div className="wrap dv-roadmap-wrap">
         <div className="dv-roadmap-header">
           <div className="dv-roadmap-eyebrow">{config.eyebrow}</div>
@@ -651,7 +657,7 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
                     fontWeight="800"
                     fill={phase.color}
                   >
-                    {phase.label}
+                    {stripPhaseNumber(phase.label)}
                   </text>
                 </g>
               ))}
@@ -836,7 +842,7 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
                     <span className="dv-roadmap-detail-badge">{node.badge}</span>
                     <div>
                       {node.phaseLabel && (
-                        <span className="dv-roadmap-detail-phase">{node.phaseLabel}</span>
+                        <span className="dv-roadmap-detail-phase">{stripPhaseNumber(node.phaseLabel)}</span>
                       )}
                       <h4>{node.fullTitle || node.titleLines.join(' ')}</h4>
                       <p>{node.description || node.subtitle}</p>

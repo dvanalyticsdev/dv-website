@@ -1,0 +1,186 @@
+.program-cards-redesigned-track {
+  align-items: stretch;
+}
+
+.program-card-wrapper-v2 {
+  display: flex;
+}
+
+.program-card-v2 {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  text-align: left;
+}
+
+.program-card-body-v2 {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.25rem 0.15rem 1.25rem;
+  gap: 0.9rem;
+}
+
+.program-card-full-title {
+  margin: 0;
+  font-family: var(--font-family-heading, inherit);
+  font-size: 1.12rem;
+  font-weight: 850;
+  line-height: 1.3;
+  color: #051f40;
+  letter-spacing: -0.015em;
+}
+
+.program-card-overview {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #334155;
+  font-weight: 450;
+}
+
+/* Expandable 5 Learning Areas */
+.program-learning-areas {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e2e8f0;
+}
+
+.program-area-item {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.program-area-trigger {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.68rem 0.2rem;
+  border: none;
+  background: transparent;
+  color: #051f40;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.program-area-trigger:hover {
+  color: #ef5323;
+}
+
+.program-area-num {
+  color: #ef5323;
+  font-weight: 850;
+  flex-shrink: 0;
+}
+
+.program-area-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.program-area-chevron {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #64748b;
+  transition: transform 200ms ease, color 160ms ease;
+}
+
+.program-area-item.is-expanded .program-area-chevron {
+  transform: rotate(180deg);
+  color: #ef5323;
+}
+
+.program-area-desc {
+  padding: 0 0.35rem 0.75rem 1.35rem;
+  animation: programAreaReveal 180ms ease-out;
+}
+
+.program-area-desc p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+@keyframes programAreaReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Who Can Join Block */
+.program-who-can-join {
+  margin-top: auto;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  background: #f8fafd;
+  border: 1px solid #e2e8f0;
+}
+
+.program-who-can-join h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #051f40;
+}
+
+.program-who-can-join p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+/* Orange Explore More Button */
+.program-card-v2 .program-explore-more-btn {
+  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: #ef5323;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.program-card-v2 .program-explore-more-btn:hover {
+  background: #e14617;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(239, 83, 35, 0.3);
+}
+
+@media (max-width: 768px) {
+  .program-card-full-title {
+    font-size: 1.04rem;
+  }
+
+  .program-card-overview {
+    font-size: 0.86rem;
+  }
+
+  .program-area-trigger {
+    font-size: 0.86rem;
+    padding: 0.65rem 0.1rem;
+  }
+
+  .program-area-desc p {
+    font-size: 0.83rem;
+  }
+}
