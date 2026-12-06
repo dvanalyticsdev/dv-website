@@ -22,16 +22,6 @@ export const alumniData: Alumni[] = [
     "logo": "/companies/commbank.png"
   },
   {
-    "name": "PADMINI PADHIARY",
-    "company": "FIRST CITIZENS INDIA",
-    "qualification": "B.TECH",
-    "linkedin": "https://www.linkedin.com/in/padminipadhiary",
-    "image": "/alumni-pictures/padmini-padhiary.jpeg",
-    "objectPosition": "center 15%",
-    "isFormal": true,
-    "logo": "/companies/firstcitizens.png"
-  },
-  {
     "name": "RISHI PATERIYA",
     "company": "KENVUE",
     "qualification": "B.TECH, IIT ROORKEE",

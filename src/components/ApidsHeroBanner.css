@@ -1,0 +1,275 @@
+/* Full-Width Soft Blue Gradient Hero Banner for APIDS Course Page */
+.apids-hero-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(112deg, #eef2fc 0%, #e6eefc 44%, #d6e3fb 78%, #c7d7fa 100%);
+  border-bottom: 1px solid rgba(5, 31, 64, 0.08);
+}
+
+.apids-hero-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 76% 48%, rgba(56, 189, 248, 0.2) 0%, rgba(59, 130, 246, 0.12) 34%, transparent 66%),
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.65) 0%, transparent 52%);
+}
+
+.apids-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(2.2rem, 3.8vw, 3.4rem) clamp(1.25rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Left Column Copy */
+.apids-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+
+.apids-hero-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #5b6b84;
+  margin-bottom: 1rem;
+}
+
+.apids-hero-breadcrumb a {
+  color: #475569;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.apids-hero-breadcrumb a:hover {
+  color: #ef5323;
+}
+
+.apids-hero-breadcrumb-current {
+  color: #051f40;
+  font-weight: 700;
+}
+
+.apids-hero-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-family-heading, inherit);
+  font-size: clamp(1.85rem, 3.05vw, 2.85rem);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #051f40;
+}
+
+.apids-hero-highlight {
+  color: #ef5323;
+}
+
+.apids-hero-desc {
+  margin: 0 0 1.55rem;
+  font-size: clamp(0.98rem, 1.18vw, 1.08rem);
+  line-height: 1.62;
+  color: #334155;
+  max-width: 540px;
+  font-weight: 450;
+}
+
+/* Side-by-side Download Brochure & Learning Path Buttons */
+.apids-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+.apids-hero-brochure-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.55rem;
+  border-radius: 999px;
+  background: var(--brand-orange-button, #ef5323);
+  color: #ffffff;
+  border: none;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(239, 83, 35, 0.3);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.apids-hero-brochure-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--brand-orange-button-hover, #d84315);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(239, 83, 35, 0.4);
+}
+
+.apids-hero-brochure-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.apids-hero-learning-path {
+  margin: 0;
+}
+
+/* Compact Metadata Row Below Buttons */
+.apids-hero-meta-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(5, 31, 64, 0.08);
+  box-shadow: 0 4px 14px rgba(5, 31, 64, 0.05);
+}
+
+.apids-hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #051f40;
+  white-space: nowrap;
+}
+
+.apids-hero-meta-item svg {
+  color: #ef5323;
+  flex-shrink: 0;
+}
+
+.apids-hero-meta-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(5, 31, 64, 0.14);
+}
+
+/* Right Column Blended Artwork */
+.apids-hero-artwork {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.apids-hero-scene-svg {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.apids-float-slow {
+  animation: apidsFloatSlow 5.5s ease-in-out infinite;
+}
+
+.apids-float-mid {
+  animation: apidsFloatMid 4.6s ease-in-out infinite;
+}
+
+@keyframes apidsFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes apidsFloatMid {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apids-float-slow,
+  .apids-float-mid {
+    animation: none;
+  }
+}
+
+/* Tablet & Mobile */
+@media (max-width: 960px) {
+  .apids-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 2rem 1.25rem 2.25rem;
+  }
+
+  .apids-hero-copy {
+    align-items: flex-start;
+  }
+
+  .apids-hero-scene-svg {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .apids-hero-inner {
+    padding: 1.65rem 1rem 2rem;
+    gap: 1.5rem;
+  }
+
+  .apids-hero-title {
+    font-size: 1.65rem;
+  }
+
+  .apids-hero-desc {
+    font-size: 0.94rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .apids-hero-actions {
+    gap: 0.85rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .apids-hero-brochure-btn {
+    padding: 0.72rem 1.2rem;
+    font-size: 0.88rem;
+  }
+
+  .apids-hero-meta-row {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    gap: 0.55rem 0.85rem;
+  }
+
+  .apids-hero-meta-sep {
+    display: none;
+  }
+
+  .apids-hero-meta-item {
+    font-size: 0.82rem;
+  }
+}

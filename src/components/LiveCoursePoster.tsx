@@ -425,6 +425,21 @@ export const PosterLaptopGraphic: React.FC<{ domain: string }> = ({ domain }) =>
   );
 };
 
+const COURSE_POSTER_IMAGES: Record<string, { src: string; alt: string }> = {
+  apids: {
+    src: '/course-posters/apids-poster.jpg',
+    alt: 'Advanced Program in Industrial Data Science with AI Deployment Engineering (APIDS)',
+  },
+  apida: {
+    src: '/course-posters/apida-poster.jpg',
+    alt: 'Advanced Program in Data Analytics with Gen AI & Agentic AI (APIDA)',
+  },
+  fde: {
+    src: '/course-posters/fde-poster.jpg',
+    alt: 'AI Forward Deployment Engineering Program (FDE)',
+  },
+};
+
 export interface LiveCoursePosterProps {
   courseId: string;
   className?: string;
@@ -636,9 +651,7 @@ export interface LiveCourseFullHeroProps {
 
 export const LiveCourseFullHero: React.FC<LiveCourseFullHeroProps> = ({
   courseId,
-  courseMeta,
   onEnroll,
-  onDownloadBrochure,
   enrollRef,
 }) => {
   const normId = courseId.toLowerCase();
@@ -683,24 +696,6 @@ export const LiveCourseFullHero: React.FC<LiveCourseFullHeroProps> = ({
                 Enroll Now
               </button>
             )}
-            <button
-              type="button"
-              className="btn-full-poster-brochure"
-              onClick={onDownloadBrochure}
-              disabled={!courseMeta?.brochurePath}
-            >
-              <svg viewBox="0 0 24 24" className="brochure-download-icon">
-                <path
-                  d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              {courseMeta?.brochurePath ? 'Download Brochure' : 'Brochure Coming Soon'}
-            </button>
             {hideHeroEnroll && (
               <LearningPathExplorer
                 course={normId as CourseRoadmapKey}
@@ -711,9 +706,17 @@ export const LiveCourseFullHero: React.FC<LiveCourseFullHeroProps> = ({
           </div>
         </div>
 
-        {/* Right Column: Full Course Poster Card (APIDS, APIDA, FDE) or 3D Laptop Graphic */}
+        {/* Right Column: Full Course Poster Artwork (APIDS, APIDA, FDE) or 3D Laptop Graphic */}
         <div className="full-poster-right">
-          {hideHeroEnroll ? (
+          {hideHeroEnroll && COURSE_POSTER_IMAGES[normId] ? (
+            <div className="full-poster-hero-image-card">
+              <img
+                src={COURSE_POSTER_IMAGES[normId].src}
+                alt={COURSE_POSTER_IMAGES[normId].alt}
+                className="full-poster-hero-image"
+              />
+            </div>
+          ) : hideHeroEnroll ? (
             <LiveCoursePoster courseId={normId} className="full-poster-hero-card" />
           ) : (
             <PosterLaptopGraphic domain={poster.domain} />

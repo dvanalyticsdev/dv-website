@@ -40,7 +40,7 @@ const PHASE_1_STEPS: RoadmapStep[] = [
     phase: 1,
     icon: (
       /* Official Microsoft SQL Server red-and-silver wireframe cone emblem */
-      <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg">
+      <svg viewBox="12 5 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg">
         <path d="M16 7C25 11 40 12 49 16C43 22 31 24 21 29C14 33 12 39 19 45C25 50 37 49 41 44" stroke="#CC292B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M20 9L38 45M26 11L32 47M33 12L25 46M40 14L19 43M46 16L15 39" stroke="#94A3B8" strokeWidth="1.4" strokeLinecap="round" />
         <path d="M17 16C26 17 37 18 46 21M16 24C25 24 36 25 43 28M15 33C23 32 33 33 41 36M17 41C24 41 33 41 39 43" stroke="#CC292B" strokeWidth="1.5" strokeLinecap="round" />
@@ -76,7 +76,7 @@ const PHASE_1_STEPS: RoadmapStep[] = [
     phase: 1,
     icon: (
       /* Official Python two-tone logo */
-      <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg">
+      <svg viewBox="5 5 100 100" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg">
         <defs>
           <linearGradient id="hlrPyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#387EB8" />
@@ -103,7 +103,7 @@ const PHASE_2_STEPS: RoadmapStep[] = [
     phase: 2,
     icon: (
       /* Official scikit-learn logo */
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg hlr-logo-sklearn">
+      <svg viewBox="0 4.5 21.5 15" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg hlr-logo-sklearn">
         <path fill="#3499CD" d="M3.116 10.806c-.863-.016-1.67.263-2.261.854-1.352 1.352-1.07 3.827.631 5.527 1.7 1.701 4.95 1.21 5.527.632.467-.466 1.07-3.827-.631-5.527-.957-.957-2.158-1.465-3.267-1.486z" />
         <path fill="#F7931E" d="M15.601 5.53c-1.91.035-3.981.91-5.63 2.56-2.93 2.93-2.083 8.53-1.088 9.525.805.804 6.595 1.843 9.526-1.088 2.93-2.93 2.66-8.04.888-9.812-1.019-1.02-2.209-1.214-3.696-1.185z" />
         <text x="15.2" y="12.2" textAnchor="middle" fontSize="3.4" fontWeight="700" fill="#111827" fontFamily="Inter, sans-serif">scikit</text>
@@ -181,7 +181,7 @@ const PHASE_3_STEPS: RoadmapStep[] = [
     subtitle: 'Deploy • Monitor • Govern Models',
     phase: 3,
     icon: (
-      <svg viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg hlr-logo-wide">
+      <svg viewBox="6 9 52 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg hlr-logo-wide">
         <path d="M21 12C14 12 9 16 9 21C9 26 14 30 21 30C27.5 30 36.5 12 43 12C50 12 55 16 55 21C55 26 50 30 43 30C36.5 30 27.5 12 21 12Z" stroke="#0284C7" strokeWidth="5" strokeLinecap="round" />
       </svg>
     ),
@@ -193,7 +193,7 @@ const PHASE_3_STEPS: RoadmapStep[] = [
     subtitle: 'Deploy • Secure • Manage LLM Apps',
     phase: 3,
     icon: (
-      <svg viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg hlr-logo-wide">
+      <svg viewBox="6 9 52 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg hlr-logo-wide">
         <path d="M21 12C14 12 9 16 9 21C9 26 14 30 21 30C27.5 30 36.5 12 43 12C50 12 55 16 55 21C55 26 50 30 43 30C36.5 30 27.5 12 21 12Z" stroke="#7C3AED" strokeWidth="5" strokeLinecap="round" />
       </svg>
     ),
@@ -230,7 +230,7 @@ const PHASE_4_STEPS: RoadmapStep[] = [
     subtitle: 'ROI • Use Cases • AI Roadmap',
     phase: 4,
     icon: (
-      <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg">
+      <svg viewBox="7 7 52 35" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg">
         <circle cx="17" cy="14" r="5" fill="#051F40" />
         <path d="M9 40V25C9 21.5 12 20 17 20C22 20 25 21.5 25 25V40" fill="#051F40" />
         <rect x="30" y="9" width="27" height="22" rx="3.5" stroke="#051F40" strokeWidth="2.4" fill="#FFFFFF" />
@@ -247,7 +247,7 @@ const PHASE_4_STEPS: RoadmapStep[] = [
     phase: 4,
     isOutcome: true,
     icon: (
-      <svg viewBox="0 0 56 52" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg">
+      <svg viewBox="6 2 44 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg">
         <path d="M28 4L33 9H40L42 15L48 19L46 26L48 33L42 37L40 43H33L28 48L23 43H16L14 37L8 33L10 26L8 19L14 15L16 9H23L28 4Z" fill="#FACC15" stroke="#D97706" strokeWidth="2" />
         <circle cx="28" cy="26" r="11" fill="#FEF08A" stroke="#D97706" strokeWidth="1.8" />
         <path d="M23 26L26.5 29.5L33.5 22.5" stroke="#B45309" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -281,10 +281,14 @@ const DottedArrowDown = () => (
   </svg>
 );
 
-export const HomeLearningRoadmap: React.FC = () => {
+interface HomeLearningRoadmapProps {
+  inModal?: boolean;
+}
+
+export const HomeLearningRoadmap: React.FC<HomeLearningRoadmapProps> = ({ inModal = false }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const desktopFlowRef = useRef<HTMLDivElement | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(inModal);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [desktopOrbPath, setDesktopOrbPath] = useState<string>('');
   const [desktopOrbBox, setDesktopOrbBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
@@ -297,7 +301,7 @@ export const HomeLearningRoadmap: React.FC = () => {
     const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
     mq.addEventListener?.('change', onChange);
 
-    if (!('IntersectionObserver' in window) || !containerRef.current) {
+    if (inModal || !('IntersectionObserver' in window) || !containerRef.current) {
       setIsVisible(true);
       return () => mq.removeEventListener?.('change', onChange);
     }
@@ -414,9 +418,9 @@ export const HomeLearningRoadmap: React.FC = () => {
 
   return (
     <section
-      className="hlr-section"
-      id="ds-roadmap-flowchart-section"
-      data-section="ds-roadmap-flowchart"
+      className={inModal ? 'hlr-section hlr-section--modal' : 'hlr-section'}
+      id={inModal ? undefined : 'ds-roadmap-flowchart-section'}
+      data-section={inModal ? undefined : 'ds-roadmap-flowchart'}
       aria-label="End-to-End Learning Roadmap — Data Science and AI Deployment Program"
     >
       <div className="hlr-header">

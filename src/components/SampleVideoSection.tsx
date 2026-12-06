@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import './SampleVideoSection.css';
 
 interface SampleVideoSectionProps {
-  onEnroll: () => void;
+  onEnroll?: () => void;
 }
 
-export const SampleVideoSection: React.FC<SampleVideoSectionProps> = ({ onEnroll }) => {
+export const SampleVideoSection: React.FC<SampleVideoSectionProps> = () => {
   const [isLmsModalOpen, setIsLmsModalOpen] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [copiedText, setCopiedText] = useState<string | null>(null);
@@ -54,152 +55,85 @@ export const SampleVideoSection: React.FC<SampleVideoSectionProps> = ({ onEnroll
 
   return (
     <>
-      <section className="sample-promo-section reveal-on-scroll">
-        <div className="promo-container">
-          {/* Main CTA Row */}
-          <div className="promo-grid">
-            <div className="promo-left-col">
-              {/* Buttons Row */}
-              <div className="promo-buttons-row">
-                <button 
-                  className="btn btn-watch-video" 
-                  onClick={() => setIsLmsModalOpen(true)}
-                  aria-label="Glimpse of DV Analytics"
-                >
-                  Watch class sample videos
-                  <svg className="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
-                  </svg>
-                </button>
+      <div className="glimpse-standalone-wrap">
+        <button
+          type="button"
+          className="glimpse-standalone-trigger"
+          onClick={() => setIsVideoModalOpen(true)}
+          aria-label="Play Glimpse of DV Analytics Video"
+        >
+          <span className="promo-play-btn" aria-hidden="true">
+            <span className="pulse-ring ring-1"></span>
+            <span className="pulse-ring ring-2"></span>
+            <span className="pulse-ring ring-3"></span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className="play-triangle">
+              <polygon points="6 3 20 12 6 21 6 3" />
+            </svg>
+          </span>
+          <span className="glimpse-standalone-label">Glimpse of DV Analytics</span>
+        </button>
+      </div>
 
-                <button 
-                  className="btn btn-enroll-now" 
-                  onClick={onEnroll}
-                  aria-label="Enroll Now"
-                >
-                  ENROLL NOW
-                  <svg className="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                  </svg>
-                </button>
+      {/* Free Demo LMS Access Modal (triggered from Hero "Sample Class Videos" button) */}
+      {isLmsModalOpen && createPortal(
+        <div className="promo-local-overlay" onClick={() => setIsLmsModalOpen(false)}>
+          <div className="aau-modal-box promo-modal-box" onClick={(e) => e.stopPropagation()}>
+            <button className="promo-modal-close" onClick={() => setIsLmsModalOpen(false)} aria-label="Close modal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+
+            <div className="promo-modal-content">
+              <div className="modal-header-icon">🎓</div>
+              <h2 className="promo-modal-title">Free Demo LMS Access</h2>
+
+              <div className="credentials-container">
+                <div className="credential-field">
+                  <div className="credential-label">User ID:</div>
+                  <div
+                    className="credential-value copyable"
+                    onClick={() => handleCopy('learner@dvanalyticsmds.com', 'email')}
+                    title="Click to copy"
+                  >
+                    learner@dvanalyticsmds.com
+                    <span className="copy-badge">
+                      {copiedText === 'email' ? 'Copied!' : 'Copy'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="credential-field">
+                  <div className="credential-label">Password:</div>
+                  <div
+                    className="credential-value copyable"
+                    onClick={() => handleCopy('learner@1', 'password')}
+                    title="Click to copy"
+                  >
+                    learner@1
+                    <span className="copy-badge">
+                      {copiedText === 'password' ? 'Copied!' : 'Copy'}
+                    </span>
+                  </div>
+                </div>
               </div>
 
-              {/* Rating Card */}
-              <div className="promo-rating-card">
-                <div className="rating-score">4.8</div>
-                <div className="rating-details">
-                  <div className="rating-label">STAR RATING</div>
-                  <div className="rating-students">10,300+ Students Trained</div>
-                </div>
-                <div className="rating-stars">
-                  <svg className="star-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                  </svg>
-                  <svg className="star-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                  </svg>
-                  <svg className="star-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                  </svg>
-                  <svg className="star-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                  </svg>
-                  <svg className="star-icon star-80" width="18" height="18" viewBox="0 0 24 24">
-                    <defs>
-                      <linearGradient id="grad-48">
-                        <stop offset="80%" stopColor="currentColor" />
-                        <stop offset="80%" stopColor="#e2e8f0" />
-                      </linearGradient>
-                    </defs>
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="url(#grad-48)" />
-                  </svg>
-                </div>
-              </div>
-            </div>
+              <p className="copy-hint">Click on User ID or Password to copy</p>
 
-            {/* Play Button Column */}
-            <div className="promo-right-col">
-              <button 
-                className="promo-play-btn" 
-                onClick={() => setIsVideoModalOpen(true)}
-                aria-label="Play Promo Video"
+              <a
+                href="https://edu.dvanalyticsmds.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-go-lms"
               >
-                <span className="pulse-ring ring-1"></span>
-                <span className="pulse-ring ring-2"></span>
-                <span className="pulse-ring ring-3"></span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className="play-triangle">
-                  <polygon points="6 3 20 12 6 21 6 3" />
-                </svg>
-              </button>
-              <span className="play-btn-text">Glimpse of DV Analytics</span>
+                Go to LMS Login
+              </a>
             </div>
           </div>
-        </div>
-
-        {/* Render at the body level so transformed page sections cannot offset it. */}
-        {isLmsModalOpen && createPortal(
-          <div className="promo-local-overlay" onClick={() => setIsLmsModalOpen(false)}>
-            <div className="aau-modal-box promo-modal-box" onClick={(e) => e.stopPropagation()}>
-              <button className="promo-modal-close" onClick={() => setIsLmsModalOpen(false)} aria-label="Close modal">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-
-              <div className="promo-modal-content">
-                <div className="modal-header-icon">🎓</div>
-                <h2 className="promo-modal-title">Free Demo LMS Access</h2>
-                
-                <div className="credentials-container">
-                  <div className="credential-field">
-                    <div className="credential-label">User ID:</div>
-                    <div 
-                      className="credential-value copyable"
-                      onClick={() => handleCopy('learner@dvanalyticsmds.com', 'email')}
-                      title="Click to copy"
-                    >
-                      learner@dvanalyticsmds.com
-                      <span className="copy-badge">
-                        {copiedText === 'email' ? 'Copied!' : 'Copy'}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="credential-field">
-                    <div className="credential-label">Password:</div>
-                    <div 
-                      className="credential-value copyable"
-                      onClick={() => handleCopy('learner@1', 'password')}
-                      title="Click to copy"
-                    >
-                      learner@1
-                      <span className="copy-badge">
-                        {copiedText === 'password' ? 'Copied!' : 'Copy'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <p className="copy-hint">Click on User ID or Password to copy</p>
-
-                <a 
-                  href="https://edu.dvanalyticsmds.com/" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="btn btn-go-lms"
-                >
-                  Go to LMS Login
-                </a>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
-      </section>
+        </div>,
+        document.body
+      )}
 
       {/* Video Player Modal (Rendered in Portal at the body level for true viewport centering) */}
       {isVideoModalOpen && createPortal(

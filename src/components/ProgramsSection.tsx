@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useGlowCard } from '../hooks/useGlowCard';
 import { getPathFromPage } from '../utils/routes';
-import { LiveCoursePoster } from './LiveCoursePoster';
 import './ProgramsSection.css';
 
 interface LearningArea {
@@ -13,6 +12,7 @@ interface LearningArea {
 interface Program {
   id: 'apids' | 'apida' | 'fde';
   title: string;
+  posterImage: string;
   theme: 'blue' | 'purple' | 'indigo';
   overview: string;
   learningAreas: LearningArea[];
@@ -27,6 +27,7 @@ const PROGRAMS: Program[] = [
   {
     id: 'apids',
     title: 'Advanced Program in Industrial Data Science with AI Deployment Engineering (APIDS)',
+    posterImage: '/course-posters/apids-poster.jpg',
     theme: 'blue',
     overview:
       'Transform your career with DV Analytics’ Advanced Program in Industrial Data Science with AI Deployment Engineering. Master data analytics, machine learning, Generative AI, Agentic AI, data engineering, and enterprise AI deployment through industry-oriented training, real-world projects, expert mentorship, and dedicated placement assistance to build future-ready skills for global career opportunities.',
@@ -68,6 +69,7 @@ const PROGRAMS: Program[] = [
   {
     id: 'apida',
     title: 'Advanced Program in Data Analytics with Gen AI & Agentic AI (APIDA)',
+    posterImage: '/course-posters/apida-poster.jpg',
     theme: 'purple',
     overview:
       'DV Analytics’ Advanced Program in Data Analytics with Gen AI & Agentic AI empowers learners to transform data into actionable business intelligence. Master advanced analytics, statistical programming, data visualisation, machine learning, Generative AI, and Agentic AI through industry projects, expert mentorship, and intelligent automation to accelerate career growth across industries.',
@@ -109,6 +111,7 @@ const PROGRAMS: Program[] = [
   {
     id: 'fde',
     title: 'AI Forward Deployment Engineering Program (AI FDE)',
+    posterImage: '/course-posters/fde-poster.jpg',
     theme: 'indigo',
     overview:
       'DV Analytics’ AI Forward Deployment Engineering Program empowers professionals to design, develop, integrate, and deploy enterprise AI solutions. Master Generative AI, Agentic AI, Large Language Models, Data Engineering, and Cloud Deployment through practical industry projects, expert mentorship, and business consulting, developing future-ready skills to drive intelligent automation and enterprise AI transformation.',
@@ -229,8 +232,15 @@ const ProgramCard: React.FC<ProgramCardProps> = ({ program, onViewDetails, index
         className={`program-card program-card-v2 glow-card ${program.theme}`}
         style={{ '--glow-color': glowColors[program.theme] } as React.CSSProperties}
       >
-        {/* Existing Live Vector Poster Card at Top */}
-        <LiveCoursePoster courseId={program.id} />
+        {/* Square Course Poster Artwork at Top */}
+        <div className="program-card-poster-frame">
+          <img
+            src={program.posterImage}
+            alt={program.title}
+            className="program-card-poster-img"
+            loading="lazy"
+          />
+        </div>
 
         {/* Structured Course Details Below Poster */}
         <div className="program-card-body-v2">

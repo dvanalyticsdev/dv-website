@@ -1,0 +1,56 @@
+/* Standalone Glimpse of DV Analytics Play Button (placed directly below DV Analytics at a Glance) */
+.glimpse-standalone-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1.25rem 1.25rem;
+  box-sizing: border-box;
+}
+
+.glimpse-standalone-trigger {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  text-align: center;
+}
+
+.glimpse-standalone-trigger:hover .promo-play-btn {
+  transform: scale(1.08);
+  background-color: var(--brand-orange-button-hover, #d84315) !important;
+  background: var(--brand-orange-button-hover, #d84315) !important;
+  box-shadow: 0 12px 30px rgba(239, 83, 35, 0.55);
+}
+
+.glimpse-standalone-trigger:hover .play-triangle {
+  transform: scale(1.1) translateX(2px);
+}
+
+.glimpse-standalone-label {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #051f40;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.glimpse-standalone-trigger:hover .glimpse-standalone-label {
+  color: #ef5323;
+}
+
+@media (max-width: 768px) {
+  .glimpse-standalone-wrap {
+    padding: 1.65rem 1rem 1rem;
+  }
+
+  .glimpse-standalone-label {
+    font-size: 0.85rem;
+  }
+}

@@ -1391,7 +1391,7 @@ a {
 .learning-path-panel {
   display: flex;
   flex-direction: column;
-  width: min(1240px, 100%);
+  width: min(1340px, 100%);
   max-height: calc(100dvh - 3rem);
   overflow-y: auto;
   overflow-x: hidden;

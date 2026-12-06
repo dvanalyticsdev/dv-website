@@ -4,6 +4,8 @@ import { getCourseMeta } from '../data/courseMeta';
 import { useMagneticEffect } from '../hooks/useMagneticEffect';
 import { AnimatedHeroGraphic } from './AnimatedHeroGraphic';
 import { LiveCourseFullHero } from './LiveCoursePoster';
+import { ApidsHeroBanner } from './ApidsHeroBanner';
+import { WhyDvBenefitsGrid } from './RoadmapSection';
 import { CoursePhaseRoadmap, type CourseRoadmapKey } from './landing/CourseRoadmapFlowchart';
 import {
   courseCustomHeadings,
@@ -348,14 +350,23 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
 
   return (
     <div className="course-detail-container theme-blue">
-      {/* 1. Full-Size End-to-End Live Poster Hero Section */}
-      <LiveCourseFullHero
-        courseId={normalizedCourseId}
-        courseMeta={courseMeta}
-        onEnroll={onEnroll}
-        onDownloadBrochure={onDownloadBrochure}
-        enrollRef={heroEnrollRef}
-      />
+      {/* 1. Hero Section: Full-width blended banner for APIDS, APIDA, and FDE */}
+      {roadmapCourseKey ? (
+        <ApidsHeroBanner
+          courseId={roadmapCourseKey}
+          courseMeta={courseMeta}
+          onBackHome={onBackHome}
+          onDownloadBrochure={onDownloadBrochure}
+        />
+      ) : (
+        <LiveCourseFullHero
+          courseId={normalizedCourseId}
+          courseMeta={courseMeta}
+          onEnroll={onEnroll}
+          onDownloadBrochure={onDownloadBrochure}
+          enrollRef={heroEnrollRef}
+        />
+      )}
 
       {/* 2. Quick Stats Grid */}
       <section className="course-stats-section container reveal-on-scroll">
@@ -372,34 +383,31 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
             </div>
           ))}
         </div>
-        <div className="course-stats-brochure-row">
-          <button
-            type="button"
-            className="btn btn-download-syllabus course-stats-brochure-btn"
-            onClick={onDownloadBrochure}
-            disabled={!courseMeta?.brochurePath}
-          >
-            <svg viewBox="0 0 24 24" className="download-icon">
-              <path
-                d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            {courseMeta?.brochurePath ? 'Download Brochure' : 'Brochure Coming Soon'}
-          </button>
-        </div>
+        {!roadmapCourseKey && (
+          <div className="course-stats-brochure-row">
+            <button
+              type="button"
+              className="btn btn-download-syllabus course-stats-brochure-btn"
+              onClick={onDownloadBrochure}
+              disabled={!courseMeta?.brochurePath}
+            >
+              <svg viewBox="0 0 24 24" className="download-icon">
+                <path
+                  d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {courseMeta?.brochurePath ? 'Download Brochure' : 'Brochure Coming Soon'}
+            </button>
+          </div>
+        )}
       </section>
 
-      {/* 3. Phase-Wise Course Roadmap (Just Above Program Overview) */}
-      {roadmapCourseKey && (
-        <CoursePhaseRoadmap course={roadmapCourseKey} variant="course" />
-      )}
-
-      {/* 4. Course Overview & Practical Exposure */}
+      {/* 3. Course Overview & Practical Exposure */}
       <section className="course-overview-section container reveal-on-scroll">
         <div className="overview-split">
           <div className="overview-left">
@@ -457,6 +465,27 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Phase-Wise Course Roadmap (Collapsed Stacked Accordion directly below Program Overview for APIDS, APIDA, and FDE) */}
+      {roadmapCourseKey && (
+        <CoursePhaseRoadmap course={roadmapCourseKey} variant="course" collapsible={true} />
+      )}
+
+      {/* Why Choose DV Analytics? (8-Card Grid directly above Program Modules for APIDS, APIDA, and FDE) */}
+      {roadmapCourseKey && (
+        <section
+          className="course-why-choose-section container reveal-on-scroll"
+          style={{ marginTop: '3.5rem', marginBottom: '3.5rem' }}
+          aria-label="Why Choose DV Analytics?"
+        >
+          <div className="text-center" style={{ marginBottom: '2rem' }}>
+            <h2 className="section-title">Why Choose DV Analytics?</h2>
+            <div className="title-underline center"></div>
+          </div>
+
+          <WhyDvBenefitsGrid />
+        </section>
+      )}
 
       {/* 4. Interactive Syllabus Accordion */}
       <section className="course-syllabus-section container reveal-on-scroll">
@@ -678,8 +707,8 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
         </div>
       </section>
 
-      {/* 5b. New Section: Why Choose DV Analytics for this Training */}
-      {whyChoose && (
+      {/* 5b. Why Choose DV Analytics for non-flagship courses */}
+      {!roadmapCourseKey && whyChoose && (
         <section className="course-why-choose-section container reveal-on-scroll" style={{ marginTop: '3.5rem', marginBottom: '3.5rem' }}>
           <div className="text-center" style={{ marginBottom: '2rem' }}>
             <h2 className="section-title">{whyChoose.heading}</h2>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Center orange cross -->
+  <path d="M30.2 19.5h3.6v10.7h10.7v3.6H33.8v10.7h-3.6V33.8H19.5v-3.6h10.7V19.5z" fill="#E97627"/>
+  <!-- Top blue cross -->
+  <path d="M30.7 4h2.6v5.2h5.2v2.6h-5.2V17h-2.6v-5.2h-5.2V9.2h5.2V4z" fill="#7099A6"/>
+  <!-- Bottom navy cross -->
+  <path d="M30.7 47h2.6v5.2h5.2v2.6h-5.2V60h-2.6v-5.2h-5.2v-2.6h5.2V47z" fill="#1F447E"/>
+  <!-- Left steel-blue cross -->
+  <path d="M9.2 25.5h2.6v5.2H17v2.6h-5.2v5.2H9.2v-5.2H4v-2.6h5.2v-5.2z" fill="#4E79A7"/>
+  <!-- Right red cross -->
+  <path d="M52.2 25.5h2.6v5.2H60v2.6h-5.2v5.2h-2.6v-5.2H47v-2.6h5.2v-5.2z" fill="#C72035"/>
+  <!-- Top-left orange cross -->
+  <path d="M16.4 10.6h2.8v5.6h5.6v2.8h-5.6v5.6h-2.8V19h-5.6v-2.8h5.6v-5.6z" fill="#E97627"/>
+  <!-- Top-right crimson cross -->
+  <path d="M44.8 10.6h2.8v5.6h5.6v2.8h-5.6v5.6h-2.8V19h-5.6v-2.8h5.6v-5.6z" fill="#C72035"/>
+  <!-- Bottom-left blue cross -->
+  <path d="M16.4 39.4h2.8V45h5.6v2.8h-5.6v5.6h-2.8v-5.6h-5.6V45h5.6v-5.6z" fill="#4E79A7"/>
+  <!-- Bottom-right navy cross -->
+  <path d="M44.8 39.4h2.8V45h5.6v2.8h-5.6v5.6h-2.8v-5.6h-5.6V45h5.6v-5.6z" fill="#1F447E"/>
+</svg>

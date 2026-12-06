@@ -8,6 +8,12 @@ const CourseRoadmapFlowchart = lazy(() =>
   }))
 );
 
+const HomeLearningRoadmap = lazy(() =>
+  import('./HomeLearningRoadmap').then((module) => ({
+    default: module.HomeLearningRoadmap,
+  }))
+);
+
 const COURSE_META: Record<
   CourseRoadmapKey,
   { badge: string; hint: string; ariaLabel: string }
@@ -99,11 +105,15 @@ export const LearningPathExplorer = ({
               <div className="learning-path-loading">Loading learning roadmap...</div>
             }
           >
-            <CourseRoadmapFlowchart
-              course={course}
-              showDetailCards={showDetailCards}
-              sectionId=""
-            />
+            {course === 'apids' ? (
+              <HomeLearningRoadmap inModal={true} />
+            ) : (
+              <CourseRoadmapFlowchart
+                course={course}
+                showDetailCards={showDetailCards}
+                sectionId=""
+              />
+            )}
           </Suspense>
         </div>
       </div>

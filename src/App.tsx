@@ -19,9 +19,7 @@ import { applySeoForPage, routePathByPageId } from './utils/seo';
 import { initAnalytics, trackEvent, trackPageView, ensureGoogleTagLoaded } from './utils/analytics';
 
 const ProgramsSection = lazy(() => import('./components/ProgramsSection').then((module) => ({ default: module.ProgramsSection })));
-const BatchCountdownSection = lazy(() => import('./components/BatchCountdownSection').then((module) => ({ default: module.BatchCountdownSection })));
 const BenefitsSection = lazy(() => import('./components/BenefitsSection').then((module) => ({ default: module.BenefitsSection })));
-const RoadmapSection = lazy(() => import('./components/RoadmapSection').then((module) => ({ default: module.RoadmapSection })));
 const SuccessStories = lazy(() => import('./components/SuccessStories').then((module) => ({ default: module.SuccessStories })));
 const GoogleReviewsSection = lazy(() => import('./components/GoogleReviewsSection').then((module) => ({ default: module.GoogleReviewsSection })));
 const CourseDetailPage = lazy(() => import('./components/CourseDetailPage').then((module) => ({ default: module.CourseDetailPage })));
@@ -582,17 +580,11 @@ function App() {
           </div>
 
           <StudentBenefitsAndGlance />
+
+          <SampleVideoSection />
         </section>
 
-        <SampleVideoSection
-          onEnroll={() => handleEnrollClick(undefined, 'sample_video')}
-        />
-
         <KeyHighlightsSection />
-
-        <div id="batch-countdown-section" data-section="batch-countdown">
-          <BatchCountdownSection />
-        </div>
 
         <HomeLearningRoadmap />
 
@@ -601,9 +593,6 @@ function App() {
         </div>
         <div id="benefits-section" data-section="benefits">
           <BenefitsSection />
-        </div>
-        <div id="roadmap-section" data-section="roadmap">
-          <RoadmapSection />
         </div>
         <div data-section="companies">
           <CompaniesSection />

@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { RoadmapNodeIcon, type RoadmapGlyphType } from './RoadmapNodeIcons';
 import './CourseRoadmapFlowchart.css';
 
 export type CourseRoadmapKey = 'apida' | 'apids' | 'fde';
@@ -21,36 +22,7 @@ const PALETTES: Record<string, CubePalette> = {
   gold: { accent: '#d97706', top: '#f5b942', left: '#e09a1a', right: '#b07410' },
 };
 
-type GlyphType =
-  | 'excel'
-  | 'sql'
-  | 'bi'
-  | 'sas'
-  | 'python'
-  | 'math'
-  | 'git'
-  | 'cloud'
-  | 'ml'
-  | 'dl'
-  | 'nlp'
-  | 'llm'
-  | 'rag'
-  | 'agent'
-  | 'arch'
-  | 'api'
-  | 'frontend'
-  | 'integrate'
-  | 'devops'
-  | 'mlops'
-  | 'llmops'
-  | 'security'
-  | 'eval'
-  | 'dataeng'
-  | 'consult'
-  | 'prototype'
-  | 'transform'
-  | 'capstone'
-  | 'star';
+type GlyphType = RoadmapGlyphType;
 
 interface PhaseBox {
   x: number;
@@ -113,207 +85,6 @@ interface CourseRoadmapConfig {
   detailHeading: string;
 }
 
-const renderGlyph = (glyph: GlyphType): React.ReactNode => {
-  switch (glyph) {
-    case 'excel':
-      return (
-        <>
-          <rect vectorEffect="non-scaling-stroke" x="-.8" y="-.8" width="1.6" height="1.6" />
-          <path vectorEffect="non-scaling-stroke" d="M-.27 -.8V.8M.27 -.8V.8M-.8 -.27H.8M-.8 .27H.8" />
-        </>
-      );
-    case 'sql':
-      return (
-        <>
-          <ellipse vectorEffect="non-scaling-stroke" cx="0" cy="-.5" rx=".7" ry=".28" />
-          <path vectorEffect="non-scaling-stroke" d="M-.7 -.5V.5M.7 -.5V.5M-.7 0A.7 .28 0 0 0 .7 0M-.7 .5A.7 .28 0 0 0 .7 .5" />
-        </>
-      );
-    case 'bi':
-      return (
-        <>
-          <rect vectorEffect="non-scaling-stroke" x="-.75" y="0" width=".4" height=".75" />
-          <rect vectorEffect="non-scaling-stroke" x="-.2" y="-.45" width=".4" height="1.2" />
-          <rect vectorEffect="non-scaling-stroke" x=".35" y="-.8" width=".4" height="1.55" />
-        </>
-      );
-    case 'sas':
-      return <path vectorEffect="non-scaling-stroke" d="M.65 -.75H-.55L.15 0L-.55 .75H.65" />;
-    case 'python':
-      return <path vectorEffect="non-scaling-stroke" d="M-.3 -.6L-.8 0L-.3 .6M.3 -.6L.8 0L.3 .6M.12 -.8L-.12 .8" />;
-    case 'math':
-      return <path vectorEffect="non-scaling-stroke" d="M-.75 .6C-.4 .6 -.3 -.6 0 -.6C.3 -.6 .4 .6 .75 .6M-.8 .6H.8" />;
-    case 'git':
-      return (
-        <>
-          <circle vectorEffect="non-scaling-stroke" cx="-.55" cy="-.55" r=".16" />
-          <circle vectorEffect="non-scaling-stroke" cx="-.55" cy=".55" r=".16" />
-          <circle vectorEffect="non-scaling-stroke" cx=".55" cy="0" r=".16" />
-          <path vectorEffect="non-scaling-stroke" d="M-.55 -.39V.39M-.4 -.45L.4 -.08" />
-        </>
-      );
-    case 'cloud':
-      return (
-        <path
-          vectorEffect="non-scaling-stroke"
-          d="M-.55 .45H.55A.35 .35 0 0 0 .58 -.22A.52 .52 0 0 0 -.42 -.32A.38 .38 0 0 0 -.55 .45Z"
-        />
-      );
-    case 'ml':
-      return (
-        <>
-          <circle vectorEffect="non-scaling-stroke" cx="-.6" cy=".4" r=".1" />
-          <circle vectorEffect="non-scaling-stroke" cx="-.2" cy="-.1" r=".1" />
-          <circle vectorEffect="non-scaling-stroke" cx=".2" cy=".15" r=".1" />
-          <circle vectorEffect="non-scaling-stroke" cx=".6" cy="-.5" r=".1" />
-          <path vectorEffect="non-scaling-stroke" d="M-.8 .6L.8 -.7" />
-        </>
-      );
-    case 'dl':
-      return (
-        <>
-          <circle vectorEffect="non-scaling-stroke" cx="-.65" cy="-.4" r=".13" />
-          <circle vectorEffect="non-scaling-stroke" cx="-.65" cy=".4" r=".13" />
-          <circle vectorEffect="non-scaling-stroke" cx="0" cy="-.65" r=".13" />
-          <circle vectorEffect="non-scaling-stroke" cx="0" cy="0" r=".13" />
-          <circle vectorEffect="non-scaling-stroke" cx="0" cy=".65" r=".13" />
-          <circle vectorEffect="non-scaling-stroke" cx=".65" cy="0" r=".13" />
-          <path
-            vectorEffect="non-scaling-stroke"
-            d="M-.65 -.4L0 -.65M-.65 -.4L0 0M-.65 .4L0 0M-.65 .4L0 .65M0 -.65L.65 0M0 0L.65 0M0 .65L.65 0"
-          />
-        </>
-      );
-    case 'nlp':
-      return <path vectorEffect="non-scaling-stroke" d="M-.75 -.55H.75M-.75 -.05H.5M-.75 .45H.2" />;
-    case 'llm':
-      return (
-        <path
-          vectorEffect="non-scaling-stroke"
-          d="M0 -.85C.1 -.25 .25 -.1 .85 0C.25 .1 .1 .25 0 .85C-.1 .25 -.25 .1 -.85 0C-.25 -.1 -.1 -.25 0 -.85Z"
-        />
-      );
-    case 'rag':
-      return (
-        <>
-          <circle vectorEffect="non-scaling-stroke" cx="-.18" cy="-.18" r=".48" />
-          <path vectorEffect="non-scaling-stroke" d="M.18 .18L.75 .75" />
-        </>
-      );
-    case 'agent':
-      return (
-        <>
-          <circle vectorEffect="non-scaling-stroke" cx="0" cy="0" r=".6" />
-          <circle vectorEffect="non-scaling-stroke" cx="0" cy="0" r=".15" />
-          <path vectorEffect="non-scaling-stroke" d="M0 -.85V-.6M0 .6V.85M-.85 0H-.6M.6 0H.85" />
-        </>
-      );
-    case 'arch':
-      return (
-        <>
-          <rect vectorEffect="non-scaling-stroke" x="-.7" y="-.7" width=".55" height=".55" />
-          <rect vectorEffect="non-scaling-stroke" x=".15" y="-.7" width=".55" height=".55" />
-          <rect vectorEffect="non-scaling-stroke" x="-.28" y=".15" width=".56" height=".55" />
-          <path vectorEffect="non-scaling-stroke" d="M-.42 -.15V.42H-.28M.42 -.15V.42H.28" />
-        </>
-      );
-    case 'api':
-      return (
-        <>
-          <path vectorEffect="non-scaling-stroke" d="M-.75 -.35H.75M.4 -.65L.75 -.35L.4 -.05" />
-          <path vectorEffect="non-scaling-stroke" d="M.75 .35H-.75M-.4 .05L-.75 .35L-.4 .65" />
-        </>
-      );
-    case 'frontend':
-      return (
-        <>
-          <rect vectorEffect="non-scaling-stroke" x="-.78" y="-.65" width="1.56" height="1.3" />
-          <path vectorEffect="non-scaling-stroke" d="M-.78 -.25H.78M-.2 -.25V.65" />
-        </>
-      );
-    case 'integrate':
-      return (
-        <>
-          <circle vectorEffect="non-scaling-stroke" cx="-.45" cy="0" r=".35" />
-          <circle vectorEffect="non-scaling-stroke" cx=".45" cy="0" r=".35" />
-          <path vectorEffect="non-scaling-stroke" d="M-.1 0H.1" />
-        </>
-      );
-    case 'devops':
-      return (
-        <>
-          <rect vectorEffect="non-scaling-stroke" x="-.7" y="-.35" width=".55" height=".7" />
-          <rect vectorEffect="non-scaling-stroke" x=".15" y="-.35" width=".55" height=".7" />
-          <path vectorEffect="non-scaling-stroke" d="M-.15 0H.15M0 -.75V-.35M0 .35V.75" />
-        </>
-      );
-    case 'mlops':
-      return (
-        <>
-          <path vectorEffect="non-scaling-stroke" d="M.65 -.2A.7 .7 0 1 0 .45 .5" />
-          <path vectorEffect="non-scaling-stroke" d="M.7 -.65V-.15H.2" />
-        </>
-      );
-    case 'llmops':
-      return (
-        <>
-          <path vectorEffect="non-scaling-stroke" d="M0 -.85L.7 -.55V.05C.7 .5 .35 .75 0 .9C-.35 .75 -.7 .5 -.7 .05V-.55Z" />
-          <path vectorEffect="non-scaling-stroke" d="M-.25 .05L-.05 .27L.3 -.2" />
-        </>
-      );
-    case 'security':
-      return (
-        <>
-          <rect vectorEffect="non-scaling-stroke" x="-.55" y="-.1" width="1.1" height=".8" />
-          <path vectorEffect="non-scaling-stroke" d="M-.32 -.1V-.4A.32 .32 0 0 1 .32 -.4V-.1" />
-        </>
-      );
-    case 'eval':
-      return (
-        <>
-          <circle vectorEffect="non-scaling-stroke" cx="0" cy="0" r=".72" />
-          <path vectorEffect="non-scaling-stroke" d="M0 0L.42 -.42M-.45 .45H.45" />
-        </>
-      );
-    case 'dataeng':
-      return (
-        <>
-          <circle vectorEffect="non-scaling-stroke" cx="-.65" cy="0" r=".15" />
-          <circle vectorEffect="non-scaling-stroke" cx=".65" cy="0" r=".15" />
-          <rect vectorEffect="non-scaling-stroke" x="-.2" y="-.2" width=".4" height=".4" />
-          <path vectorEffect="non-scaling-stroke" d="M-.5 0H-.2M.2 0H.5" />
-        </>
-      );
-    case 'consult':
-      return <path vectorEffect="non-scaling-stroke" d="M-.8 .6L-.2 0L.2 .3L.75 -.5M.3 -.55H.8V-.05" />;
-    case 'prototype':
-      return <path vectorEffect="non-scaling-stroke" d="M.1 -.85L-.55 .08H.05L-.1 .85L.55 -.08H-.05Z" />;
-    case 'transform':
-      return (
-        <>
-          <path vectorEffect="non-scaling-stroke" d="M-.7 .55L.55 -.7M.05 -.7H.55V-.2" />
-          <circle vectorEffect="non-scaling-stroke" cx="-.5" cy="-.35" r=".22" />
-          <circle vectorEffect="non-scaling-stroke" cx=".45" cy=".45" r=".22" />
-        </>
-      );
-    case 'capstone':
-      return (
-        <>
-          <path vectorEffect="non-scaling-stroke" d="M-.75 -.15L0 -.6L.75 -.15L0 .3Z" />
-          <path vectorEffect="non-scaling-stroke" d="M-.45 .08V.52C-.2 .72 .2 .72 .45 .52V.08" />
-        </>
-      );
-    case 'star':
-    default:
-      return (
-        <path
-          vectorEffect="non-scaling-stroke"
-          d="M0 -.85L.24 -.28L.85 -.24L.38 .15L.52 .75L0 .43L-.52 .75L-.38 .15L-.85 -.24L-.24 -.28Z"
-        />
-      );
-  }
-};
-
 // ============================================================================
 // COURSE CONFIG 1: APIDS — Data Science & AI Deployment Program (14 Modules)
 // Exact 1:1 layout match with reference HTML
@@ -322,8 +93,8 @@ const APIDS_CONFIG: CourseRoadmapConfig = {
   idPrefix: 'apids-rm',
   eyebrow: 'END-TO-END LEARNING ROADMAP',
   heading: 'Data Science & AI Deployment Program',
-  subheading: 'From Data Foundations to Enterprise AI Deployment & Business Consulting — 14 Skill Modules across 4 Learning Phases.',
-  ariaLabel: 'Roadmap flow of the 14 Data Science and AI Deployment modules in four phases',
+  subheading: 'From Data Foundations to Enterprise AI Deployment & Business Consulting — 14 Skill Modules across 5 Learning Phases.',
+  ariaLabel: 'Roadmap flow of the 14 Data Science and AI Deployment modules in five phases',
   viewBoxWidth: 1500,
   viewBoxHeight: 1370,
   staggerSeconds: 0.18,
@@ -355,18 +126,18 @@ const APIDS_CONFIG: CourseRoadmapConfig = {
   nodes: [
     { index: 1, badge: '01', x: 190, y: 156, palette: 'blue', glyph: 'excel', titleLines: ['Excel + AI'], subtitle: 'data + AI automation', phaseLabel: 'Phase 1 · Data Foundations', fullTitle: 'Excel + AI', description: 'Data management, analysis, visualization, statistical analysis and AI-powered automation.' },
     { index: 2, badge: '02', x: 470, y: 156, palette: 'blue', glyph: 'sql', titleLines: ['SQL'], subtitle: 'query + transform', phaseLabel: 'Phase 1 · Data Foundations', fullTitle: 'SQL Programming', description: 'Database management, data extraction, transformation, analysis and reporting.' },
-    { index: 3, badge: '03', x: 750, y: 156, palette: 'blue', glyph: 'bi', titleLines: ['Power BI'], subtitle: 'dashboards + BI', phaseLabel: 'Phase 1 · Data Foundations', fullTitle: 'Power BI', description: 'Advanced data visualization, data modelling, interactive dashboards and business intelligence.' },
+    { index: 3, badge: '03', x: 750, y: 156, palette: 'blue', glyph: 'bi', titleLines: ['Power BI'], subtitle: 'dashboards + BI', phaseLabel: 'Phase 2 · Business Intelligence & Visualization', fullTitle: 'Power BI', description: 'Advanced data visualization, data modelling, interactive dashboards and business intelligence.' },
     { index: 4, badge: '04', x: 1030, y: 156, palette: 'blue', glyph: 'sas', titleLines: ['SAS'], subtitle: 'stats + automation', phaseLabel: 'Phase 1 · Data Foundations', fullTitle: 'SAS Programming', description: 'Base to advanced data management, statistical programming and process automation.' },
     { index: 5, badge: '05', x: 1310, y: 156, palette: 'blue', glyph: 'python', titleLines: ['Python'], subtitle: 'EDA + DSA', phaseLabel: 'Phase 1 · Data Foundations', fullTitle: 'Python Programming', description: 'Data management, exploratory data analysis, statistical analysis, data structures and algorithms (DSA).' },
-    { index: 6, badge: '06', x: 1310, y: 556, palette: 'violet', glyph: 'ml', titleLines: ['Machine Learning'], subtitle: 'predict + forecast', phaseLabel: 'Phase 2 · ML & AI', fullTitle: 'Python — Machine Learning (ML)', description: 'Build predictive models, forecast business outcomes, identify risks and recommend strategic actions.' },
-    { index: 7, badge: '07', x: 1030, y: 556, palette: 'violet', glyph: 'dl', titleLines: ['Deep Learning'], subtitle: 'neural networks', phaseLabel: 'Phase 2 · ML & AI', fullTitle: 'Python — Deep Learning (DL)', description: 'Build neural networks for complex pattern recognition, image processing and advanced predictions.' },
-    { index: 8, badge: '08', x: 750, y: 556, palette: 'violet', glyph: 'nlp', titleLines: ['NLP'], subtitle: 'text + sentiment', phaseLabel: 'Phase 2 · ML & AI', fullTitle: 'Natural Language Processing (NLP)', description: 'Process unstructured text, perform sentiment analysis, extract information and understand human language.' },
-    { index: 9, badge: '09', x: 470, y: 556, palette: 'violet', glyph: 'llm', titleLines: ['LLM'], subtitle: 'GenAI, RAG, fine-tuning', phaseLabel: 'Phase 2 · ML & AI', fullTitle: 'Large Language Models (LLM)', description: 'Develop Generative AI applications using prompt engineering, embeddings, RAG and model fine-tuning.' },
-    { index: 10, badge: '10', x: 190, y: 556, palette: 'violet', glyph: 'agent', titleLines: ['Agentic AI'], subtitle: 'agents + workflows', phaseLabel: 'Phase 2 · ML & AI', fullTitle: 'Agentic AI', description: 'Build intelligent AI agents capable of reasoning, planning, using tools and executing multi-step business workflows.' },
-    { index: 11, badge: '11', x: 190, y: 956, palette: 'teal', glyph: 'mlops', titleLines: ['MLOps'], subtitle: 'deploy + monitor models', phaseLabel: 'Phase 3 · Deployment & Data Eng', fullTitle: 'MLOps — Machine Learning Operations', description: 'Deploy, version, monitor, maintain and automate machine learning models in production environments.' },
-    { index: 12, badge: '12', x: 470, y: 956, palette: 'teal', glyph: 'llmops', titleLines: ['LLMOps'], subtitle: 'deploy + secure LLM apps', phaseLabel: 'Phase 3 · Deployment & Data Eng', fullTitle: 'LLMOps — Large Language Model Operations', description: 'Deploy, evaluate, monitor, secure and optimize enterprise Generative AI and LLM applications.' },
-    { index: 13, badge: '13', x: 750, y: 956, palette: 'teal', glyph: 'dataeng', titleLines: ['Data Engineering', '& AI'], subtitle: 'pipelines + cloud', phaseLabel: 'Phase 3 · Deployment & Data Eng', fullTitle: 'Data Engineering & AI', description: 'Build scalable data pipelines, ETL/ELT workflows, cloud data platforms, AI-ready infrastructure and automated data processing systems.' },
-    { index: 14, badge: '14', x: 1030, y: 956, palette: 'orange', glyph: 'consult', titleLines: ['Business Consulting', '& AI Strategy'], subtitle: 'ROI + strategy', phaseLabel: 'Phase 4 · Business Consulting', fullTitle: 'Business Consulting & AI Strategy', description: 'Understand business problems, gather client requirements, design data-driven solutions, evaluate ROI, present strategic recommendations and drive enterprise AI transformation.' },
+    { index: 6, badge: '06', x: 1310, y: 556, palette: 'violet', glyph: 'ml', titleLines: ['Machine Learning'], subtitle: 'predict + forecast', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Python — Machine Learning (ML)', description: 'Build predictive models, forecast business outcomes, identify risks and recommend strategic actions.' },
+    { index: 7, badge: '07', x: 1030, y: 556, palette: 'violet', glyph: 'dl', titleLines: ['Deep Learning'], subtitle: 'neural networks', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Python — Deep Learning (DL)', description: 'Build neural networks for complex pattern recognition, image processing and advanced predictions.' },
+    { index: 8, badge: '08', x: 750, y: 556, palette: 'violet', glyph: 'nlp', titleLines: ['NLP'], subtitle: 'text + sentiment', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Natural Language Processing (NLP)', description: 'Process unstructured text, perform sentiment analysis, extract information and understand human language.' },
+    { index: 9, badge: '09', x: 470, y: 556, palette: 'violet', glyph: 'llm', titleLines: ['LLM'], subtitle: 'GenAI, RAG, fine-tuning', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Large Language Models (LLM)', description: 'Develop Generative AI applications using prompt engineering, embeddings, RAG and model fine-tuning.' },
+    { index: 10, badge: '10', x: 190, y: 556, palette: 'violet', glyph: 'agent', titleLines: ['Agentic AI'], subtitle: 'agents + workflows', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Agentic AI', description: 'Build intelligent AI agents capable of reasoning, planning, using tools and executing multi-step business workflows.' },
+    { index: 11, badge: '11', x: 190, y: 956, palette: 'teal', glyph: 'mlops', titleLines: ['MLOps'], subtitle: 'deploy + monitor models', phaseLabel: 'Phase 4 · Deployment & Data Eng', fullTitle: 'MLOps — Machine Learning Operations', description: 'Deploy, version, monitor, maintain and automate machine learning models in production environments.' },
+    { index: 12, badge: '12', x: 470, y: 956, palette: 'teal', glyph: 'llmops', titleLines: ['LLMOps'], subtitle: 'deploy + secure LLM apps', phaseLabel: 'Phase 4 · Deployment & Data Eng', fullTitle: 'LLMOps — Large Language Model Operations', description: 'Deploy, evaluate, monitor, secure and optimize enterprise Generative AI and LLM applications.' },
+    { index: 13, badge: '13', x: 750, y: 956, palette: 'teal', glyph: 'dataeng', titleLines: ['Data Engineering', '& AI'], subtitle: 'pipelines + cloud', phaseLabel: 'Phase 4 · Deployment & Data Eng', fullTitle: 'Data Engineering & AI', description: 'Build scalable data pipelines, ETL/ELT workflows, cloud data platforms, AI-ready infrastructure and automated data processing systems.' },
+    { index: 14, badge: '14', x: 1030, y: 956, palette: 'orange', glyph: 'consult', titleLines: ['Business Consulting', '& AI Strategy'], subtitle: 'ROI + strategy', phaseLabel: 'Phase 5 · Business Consulting', fullTitle: 'Business Consulting & AI Strategy', description: 'Understand business problems, gather client requirements, design data-driven solutions, evaluate ROI, present strategic recommendations and drive enterprise AI transformation.' },
     { index: 15, x: 1310, y: 956, palette: 'gold', glyph: 'star', titleLines: ['Industry-Ready', 'Professional'], subtitle: 'Manage to Consult' },
   ],
   callouts: [
@@ -712,12 +483,12 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
                 </circle>
               )}
 
-              {/* Isometric 3D Module Nodes */}
+              {/* Official Tool Logos & Subject Icon Module Nodes */}
               {config.nodes.map((node) => {
                 const pal = PALETTES[node.palette];
                 const cx = node.x;
                 const cy = node.y;
-                const titleStartY = cy + 112;
+                const titleStartY = cy + 94;
                 const subtitleY = titleStartY + node.titleLines.length * 25;
 
                 return (
@@ -726,46 +497,19 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
                     className="dv-roadmap-node"
                     style={{ ['--i' as string]: node.index }}
                   >
-                    <g className="dv-roadmap-cube-group">
-                      <ellipse cx={cx} cy={cy + 72} rx="76" ry="16" fill="#cfd5e4" opacity=".7" />
-                      {/* Top diamond */}
-                      <path
-                        d={`M${cx} ${cy - 26}L${cx + 50} ${cy}L${cx} ${cy + 26}L${cx - 50} ${cy}Z`}
-                        fill={pal.top}
-                      />
-                      {/* Left wall */}
-                      <path
-                        d={`M${cx - 50} ${cy}L${cx} ${cy + 26}L${cx} ${cy + 68}L${cx - 50} ${cy + 42}Z`}
-                        fill={pal.left}
-                      />
-                      {/* Right wall */}
-                      <path
-                        d={`M${cx + 50} ${cy}L${cx} ${cy + 26}L${cx} ${cy + 68}L${cx + 50} ${cy + 42}Z`}
-                        fill={pal.right}
-                      />
-                      {/* Isometric projected white glyph */}
-                      <g
-                        transform={`translate(${cx},${cy}) matrix(27,13.5,-27,13.5,0,0)`}
-                        fill="none"
-                        stroke="#fff"
-                        strokeWidth="3.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        style={{ vectorEffect: 'non-scaling-stroke' }}
-                      >
-                        {renderGlyph(node.glyph)}
-                      </g>
+                    <g className="dv-roadmap-cube-group" transform={`translate(${cx}, ${cy + 14})`}>
+                      <RoadmapNodeIcon glyph={node.glyph} />
                     </g>
 
-                    {/* Numbered Badge */}
+                    {/* Numbered Badge (clear of logo artwork) */}
                     {node.badge && (
                       <>
-                        <circle cx={cx - 56} cy={cy - 34} r="21" fill={pal.accent} stroke="#fff" strokeWidth="3" />
+                        <circle cx={cx - 64} cy={cy - 38} r="20" fill={pal.accent} stroke="#fff" strokeWidth="3" />
                         <text
-                          x={cx - 56}
-                          y={cy - 27}
+                          x={cx - 64}
+                          y={cy - 31}
                           textAnchor="middle"
-                          fontSize="20"
+                          fontSize="19"
                           fontWeight="800"
                           fill="#fff"
                         >
@@ -872,6 +616,7 @@ interface PhaseGroup {
 export interface CoursePhaseRoadmapProps {
   course: CourseRoadmapKey;
   variant?: 'home' | 'course';
+  collapsible?: boolean;
   heading?: string;
   subheading?: string;
 }
@@ -879,13 +624,14 @@ export interface CoursePhaseRoadmapProps {
 export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
   course,
   variant = 'course',
+  collapsible,
   heading,
   subheading,
 }) => {
   const [expandedPhase, setExpandedPhase] = useState<number | null>(null);
   const config = ROADMAP_CONFIGS[course];
   const moduleNodes = config.nodes.filter((n) => Boolean(n.badge));
-  const isCollapsible = variant === 'home';
+  const isCollapsible = collapsible ?? variant === 'home';
 
   // Group skill nodes by phaseLabel so numbering is phase-wise (01, 02, 03...)
   const phaseGroups: PhaseGroup[] = [];
@@ -942,7 +688,7 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
       id={variant === 'home' ? 'roadmap' : 'course-phase-roadmap'}
       aria-label={resolvedHeading}
     >
-      <div className="wrap dv-roadmap-wrap">
+      <div className={variant === 'course' ? 'container dv-roadmap-wrap dv-roadmap-wrap--course' : 'wrap dv-roadmap-wrap'}>
         {variant === 'home' ? (
           <>
             <div className="programs-section-header dv-phase-home-header">
@@ -972,8 +718,10 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
                 {isCollapsible ? (
                   <button
                     type="button"
+                    id={`phase-roadmap-trigger-${course}-${phase.phaseNumber}`}
                     className="dv-phase-card-head dv-phase-accordion-trigger"
                     aria-expanded={isOpen}
+                    aria-controls={`phase-roadmap-panel-${course}-${phase.phaseNumber}`}
                     onClick={() => togglePhase(idx)}
                   >
                     <span className="dv-roadmap-detail-badge dv-phase-badge">{phase.phaseNumber}</span>
@@ -1004,7 +752,12 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
                 )}
 
                 {isOpen && (
-                  <ul className="dv-phase-skills-list">
+                  <ul
+                    id={`phase-roadmap-panel-${course}-${phase.phaseNumber}`}
+                    className="dv-phase-skills-list"
+                    role={isCollapsible ? 'region' : undefined}
+                    aria-labelledby={isCollapsible ? `phase-roadmap-trigger-${course}-${phase.phaseNumber}` : undefined}
+                  >
                     {phase.skills.map((skill) => (
                       <li key={skill.title} className="dv-phase-skill-item">
                         <h4>{skill.title}</h4>

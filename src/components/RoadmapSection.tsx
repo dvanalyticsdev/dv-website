@@ -148,6 +148,24 @@ const WHY_DV_BENEFITS: WhyDvBenefit[] = [
   },
 ];
 
+export const WhyDvBenefitsGrid: React.FC = () => (
+  <div className="why-dv-grid">
+    {WHY_DV_BENEFITS.map((item) => (
+      <article
+        key={item.number}
+        className={`why-dv-card tone-${item.tone}`}
+      >
+        <span className="why-dv-badge">{item.number}</span>
+        <div className="why-dv-icon" aria-hidden="true">
+          {item.icon}
+        </div>
+        <h3 className="why-dv-card-title">{item.title}</h3>
+        <p className="why-dv-card-desc">{item.description}</p>
+      </article>
+    ))}
+  </div>
+);
+
 export const RoadmapSection: React.FC = () => {
   return (
     <section
@@ -160,21 +178,7 @@ export const RoadmapSection: React.FC = () => {
         <div className="why-dv-title-accent" aria-hidden="true" />
       </div>
 
-      <div className="why-dv-grid">
-        {WHY_DV_BENEFITS.map((item) => (
-          <article
-            key={item.number}
-            className={`why-dv-card tone-${item.tone}`}
-          >
-            <span className="why-dv-badge">{item.number}</span>
-            <div className="why-dv-icon" aria-hidden="true">
-              {item.icon}
-            </div>
-            <h3 className="why-dv-card-title">{item.title}</h3>
-            <p className="why-dv-card-desc">{item.description}</p>
-          </article>
-        ))}
-      </div>
+      <WhyDvBenefitsGrid />
     </section>
   );
 };
