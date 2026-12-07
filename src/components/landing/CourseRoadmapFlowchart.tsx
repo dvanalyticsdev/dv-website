@@ -670,13 +670,40 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
     });
   });
 
+  const courseHeaderCopy: Record<
+    CourseRoadmapKey,
+    { eyebrow: string; heading: string; description: string }
+  > = {
+    apids: {
+      eyebrow: 'Learning Roadmap',
+      heading: 'Data Science and AI Deployment Curriculum',
+      description:
+        'From Data Foundations to Enterprise AI Deployment and Business Consulting. The APIDS curriculum includes 14 modules across five phases.',
+    },
+    apida: {
+      eyebrow: 'Learning Roadmap',
+      heading: 'Data Analytics and AI Curriculum',
+      description:
+        'From Data Management and Business Intelligence to Predictive Analytics, AI Deployment and Business Consulting. The APIDA curriculum includes 9 modules across seven phases.',
+    },
+    fde: {
+      eyebrow: 'Learning Roadmap',
+      heading: 'AI Forward Deployment Engineering Curriculum',
+      description:
+        'From Data and Software Engineering to Enterprise AI Deployment and Business Consulting. The FDE curriculum includes 25 modules across seven phases.',
+    },
+  };
+
+  const phaseHeader = courseHeaderCopy[course];
+
   const resolvedHeading =
     heading ||
     (variant === 'home'
       ? 'Roadmap to Becoming a Data Scientist'
-      : `${config.heading} — Phase-Wise Roadmap`);
+      : phaseHeader.heading);
 
-  const resolvedSubheading = subheading || config.subheading;
+  const resolvedSubheading =
+    subheading || (variant === 'home' ? config.subheading : phaseHeader.description);
 
   const togglePhase = (idx: number) => {
     setExpandedPhase((current) => (current === idx ? null : idx));
@@ -700,7 +727,7 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
           </>
         ) : (
           <div className="dv-roadmap-header dv-phase-course-header">
-            <div className="dv-roadmap-eyebrow">{config.eyebrow}</div>
+            <div className="dv-roadmap-eyebrow">{phaseHeader.eyebrow}</div>
             <h2>{resolvedHeading}</h2>
             <p>{resolvedSubheading}</p>
           </div>

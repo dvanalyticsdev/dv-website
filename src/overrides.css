@@ -3207,7 +3207,7 @@ button {
   }
 
   .center-card-footer-panel {
-    height: 230px !important;
+    height: auto !important;
     min-height: 230px !important;
     padding: 1.15rem 1.5rem !important;
   }
@@ -3215,12 +3215,11 @@ button {
   .center-card .footer-flex-row,
   .center-card.bhubaneswar .footer-flex-row,
   .center-card.dubai .footer-flex-row {
-    height: 100%;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.65fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto auto !important;
     grid-template-areas:
       "company address"
-      "phone email" !important;
+      "phone phone"
+      "email email" !important;
     align-items: start;
     gap: 1rem 1.25rem;
   }
@@ -3253,7 +3252,7 @@ button {
   .center-card .footer-flex-row,
   .center-card.bhubaneswar .footer-flex-row,
   .center-card.dubai .footer-flex-row {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) !important;
     grid-template-areas:
       "company"
       "address"
@@ -3481,29 +3480,37 @@ button {
 
   .content-section[data-section="hero"] .hero-split {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr) !important;
     gap: 0 !important;
-    align-items: center !important;
+    align-items: stretch !important;
   }
 
   .content-section[data-section="hero"] .hero-left {
     padding-left: 0 !important;
-    padding-right: 2.5rem !important;
+    padding-right: 1.75rem !important;
   }
 
   .content-section[data-section="hero"] .hero-right {
     width: 100% !important;
     min-height: 100% !important;
-    padding-left: 2.5rem !important;
+    padding-left: 1.5rem !important;
+    padding-top: 0 !important;
     border-left: 1px solid #94a3b8 !important;
+    display: flex !important;
     justify-content: center !important;
+    align-items: center !important;
   }
 
   .content-section[data-section="hero"] .hero-image-container-home {
-    width: min(100%, 640px) !important;
-    max-width: none !important;
-    transform: translate(0, -6px) scale(1.04) !important;
+    width: 100% !important;
+    max-width: 780px !important;
+    transform: scale(1.06) !important;
     transform-origin: center center !important;
+  }
+
+  .content-section[data-section="hero"] .hero-image-container-home .slide-image-foreground {
+    object-fit: contain !important;
+    object-position: center center !important;
   }
 
   .hero-audience-text {
@@ -3816,7 +3823,8 @@ button {
 
   .hero-mobile-slideshow {
     display: block;
-    margin-top: 1rem;
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
   }
 
   .hero-mobile-slideshow .hero-image-container {
@@ -3824,17 +3832,28 @@ button {
   }
 
   .hero-mobile-slideshow .hero-slideshow-card {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: auto;
+    height: auto;
     background: #ffffff;
   }
 
+  .hero-mobile-slideshow .slideshow-slides-viewport {
+    height: auto;
+  }
+
   .hero-mobile-slideshow .slideshow-slide {
-    padding: 0.35rem 2.65rem;
+    padding: 0;
+  }
+
+  .hero-mobile-slideshow .slideshow-slide.active {
+    position: relative;
   }
 
   .hero-mobile-slideshow .slide-image-foreground {
+    width: 100%;
+    height: auto;
     object-fit: contain;
-    object-position: center top;
+    object-position: center center;
   }
 
   .content-section[data-section="hero"] .badges-header {

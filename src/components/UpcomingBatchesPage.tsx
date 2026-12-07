@@ -148,7 +148,7 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  <span>Starts Dec 5th</span>
+                  <span>Starts Dec 19th</span>
                 </div>
               </div>
               <h2 className="ub-timer-title">AI Forward Deployment Engineer (FDE)</h2>
@@ -284,7 +284,7 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
                 className="ub-btn-callback"
                 onClick={() => handleCallModalTrigger('APIDS')}
               >
-                Request Callback for Dec 5 Batch
+                Request Callback for Dec 19 Batch
               </button>
             </div>
           </div>
@@ -312,7 +312,7 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
                 className="ub-btn-callback"
                 onClick={() => handleCallModalTrigger('APIDA')}
               >
-                Request Callback for Dec 5 Batch
+                Request Callback for Dec 19 Batch
               </button>
             </div>
           </div>
@@ -340,7 +340,7 @@ export const UpcomingBatchesPage: React.FC<UpcomingBatchesPageProps> = ({
                 className="ub-btn-callback"
                 onClick={() => handleCallModalTrigger('FDE')}
               >
-                Request Callback for Dec 5 Batch
+                Request Callback for Dec 19 Batch
               </button>
             </div>
           </div>
