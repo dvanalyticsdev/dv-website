@@ -12,6 +12,7 @@ import { StudentBenefitsAndGlance } from './components/StudentBenefitsAndGlance'
 import { KeyHighlightsSection } from './components/KeyHighlightsSection';
 import { HomeLearningRoadmap } from './components/HomeLearningRoadmap';
 import { InsideClassroomsSection } from './components/InsideClassroomsSection';
+import { FacultyVeteransSection } from './components/FacultyVeteransSection';
 import { LearningPathExplorer } from './components/LearningPathExplorer';
 import { HeroMobileContent } from './components/HeroMobileContent';
 import { getPageFromPath, seoLandingPageRedirects } from './utils/routes';
@@ -590,6 +591,9 @@ function App() {
 
         <div id="programs-section" data-section="programs">
           <ProgramsSection onViewDetails={(courseId) => handleViewCourseClick(courseId, 'programs_section')} />
+        </div>
+        <div id="faculty-section" data-section="faculty">
+          <FacultyVeteransSection variant="home" />
         </div>
         <div id="benefits-section" data-section="benefits">
           <BenefitsSection />

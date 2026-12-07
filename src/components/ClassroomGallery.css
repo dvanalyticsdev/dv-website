@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Inside Our Classrooms — APIDS course page gallery
+   Desktop: fading pairs on a fixed-height stage. Mobile: swipeable track.
+   ========================================================================== */
+
+.cg-section {
+  --cg-radius: 24px;
+  --cg-gap: 1.5rem;
+  --cg-fade: 700ms;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.cg-header {
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- Desktop stage: all pairs share one grid cell, so height never changes ---------- */
+.cg-stage {
+  display: grid;
+}
+
+.cg-pair {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cg-gap);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--cg-fade) ease,
+    visibility 0s linear var(--cg-fade);
+}
+
+.cg-pair.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--cg-fade) ease,
+    visibility 0s linear 0s;
+}
+
+.cg-frame {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--cg-radius);
+  overflow: hidden;
+  background: #eef2f7;
+  border: 1px solid rgba(5, 31, 64, 0.08);
+  box-shadow: 0 10px 30px rgba(5, 31, 64, 0.08);
+}
+
+.cg-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* ---------- Mobile: one photo at a time, native swipe ---------- */
+@media (max-width: 768px) {
+  .cg-section {
+    --cg-radius: 18px;
+  }
+
+  .cg-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .cg-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--cg-radius);
+  }
+
+  .cg-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cg-slide {
+    flex: 0 0 100%;
+    margin: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .cg-slide .cg-frame {
+    aspect-ratio: 4 / 3;
+    box-shadow: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-section {
+    --cg-fade: 0ms;
+  }
+
+  .cg-track {
+    scroll-behavior: auto;
+  }
+}

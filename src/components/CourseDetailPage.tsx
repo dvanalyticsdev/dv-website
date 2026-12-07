@@ -7,6 +7,7 @@ import { LiveCourseFullHero } from './LiveCoursePoster';
 import { ApidsHeroBanner } from './ApidsHeroBanner';
 import { WhyDvBenefitsGrid } from './RoadmapSection';
 import { CoursePhaseRoadmap, type CourseRoadmapKey } from './landing/CourseRoadmapFlowchart';
+import { ClassroomGallery } from './ClassroomGallery';
 import {
   courseCustomHeadings,
   courseWhyChooseData,
@@ -914,6 +915,8 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
           </div>
         </section>
       )}
+
+      {['apids', 'apida', 'fde'].includes(normalizedCourseId) && <ClassroomGallery />}
 
       {/* 10. Course-Specific FAQs Section */}
       {courseFaqs && (
