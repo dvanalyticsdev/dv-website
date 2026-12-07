@@ -1,3 +1,4 @@
+import { useMediaQuery } from './hooks/useMediaQuery';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { AnimatedHeroGraphic } from './components/AnimatedHeroGraphic';
@@ -57,6 +58,26 @@ const heroPosterImages = [
 
 const paymentPageUrl = 'https://dvpayment.page.gd/';
 const unknownRouteStorageKey = 'dv_unknown_route_redirect';
+
+function HomeHeroHeadings() {
+  const mobile = useMediaQuery('(max-width: 768px)');
+  const graduateHeading = 'ANY GRADUATE CAN BE A DATA SCIENTIST';
+  const programHeading = (
+    <>
+      <span>DATA SCIENCE, DATA ANALYTICS &amp; AI</span>{' '}
+      <span>{mobile && 'FORWARD '}DEPLOYMENT ENGINEERING</span>
+    </>
+  );
+
+  return (
+    <>
+      <h1 className="hero-heading-accent hero-front-page-heading hero-desktop-heading">
+        {mobile ? graduateHeading : programHeading}
+      </h1>
+      <h2 className="hero-desktop-subtitle">{mobile ? programHeading : graduateHeading}</h2>
+    </>
+  );
+}
 
 // Keep floating contact actions clear of the introduction while it is being read.
 function observeHomeIntro(element: HTMLDivElement | null) {
@@ -447,13 +468,7 @@ function App() {
           <div className="hero-split">
             <div className="hero-left home-intro" ref={observeHomeIntro}>
               <div className="hero-desktop-heading-group">
-                <h1 className="hero-heading-accent hero-front-page-heading hero-desktop-heading">
-                  <span>DATA SCIENCE, DATA ANALYTICS &amp; AI</span>{' '}
-                  <span>DEPLOYMENT ENGINEERING</span>
-                </h1>
-                <h2 className="hero-desktop-subtitle">
-                  ANY GRADUATE CAN BE A DATA SCIENTIST
-                </h2>
+                <HomeHeroHeadings />
                 <p className="hero-program-summary">
                   Advance your career with DV Analytics’ Data Science &amp; AI Deployment Engineering Program. Master Python, SQL, Machine Learning, Generative AI, Agentic AI, Data Engineering, MLOps, and Cloud Deployment through real-world industry projects. Develop in-demand skills to build, deploy, and manage enterprise AI solutions and unlock high-growth career opportunities across industries.
                 </p>

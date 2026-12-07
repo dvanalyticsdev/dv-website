@@ -4,9 +4,10 @@ import './SampleVideoSection.css';
 
 interface SampleVideoSectionProps {
   onEnroll?: () => void;
+  modalOnly?: boolean;
 }
 
-export const SampleVideoSection: React.FC<SampleVideoSectionProps> = () => {
+export const SampleVideoSection: React.FC<SampleVideoSectionProps> = ({ modalOnly = false }) => {
   const [isLmsModalOpen, setIsLmsModalOpen] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [copiedText, setCopiedText] = useState<string | null>(null);
@@ -55,6 +56,7 @@ export const SampleVideoSection: React.FC<SampleVideoSectionProps> = () => {
 
   return (
     <>
+      {!modalOnly && (
       <div className="glimpse-standalone-wrap">
         <button
           type="button"
@@ -73,6 +75,7 @@ export const SampleVideoSection: React.FC<SampleVideoSectionProps> = () => {
           <span className="glimpse-standalone-label">Glimpse of DV Analytics</span>
         </button>
       </div>
+      )}
 
       {/* Free Demo LMS Access Modal (triggered from Hero "Sample Class Videos" button) */}
       {isLmsModalOpen && createPortal(

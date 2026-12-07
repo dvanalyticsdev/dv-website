@@ -1,3 +1,4 @@
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import './HomeLearningRoadmap.css';
 
@@ -75,21 +76,7 @@ const PHASE_1_STEPS: RoadmapStep[] = [
     subtitle: 'EDA • DSA • Analytics',
     phase: 1,
     icon: (
-      /* Official Python two-tone logo */
-      <svg viewBox="5 5 100 100" xmlns="http://www.w3.org/2000/svg" className="hlr-logo-svg">
-        <defs>
-          <linearGradient id="hlrPyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#387EB8" />
-            <stop offset="100%" stopColor="#366994" />
-          </linearGradient>
-          <linearGradient id="hlrPyYellow" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFE052" />
-            <stop offset="100%" stopColor="#FFC331" />
-          </linearGradient>
-        </defs>
-        <path fill="url(#hlrPyBlue)" d="M54.9 6.5c-24.6 0-23.1 10.7-23.1 10.7l.03 11.1h23.5v3.3H22.5S6.5 29.8 6.5 55s14 24.3 14 24.3h8.3V67.6s-.45-14 13.8-14h23.8s13.4.2 13.4-12.9V19.6S81.8 6.5 54.9 6.5zM41.7 14.1a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6z" />
-        <path fill="url(#hlrPyYellow)" d="M55.1 103.5c24.6 0 23.1-10.7 23.1-10.7l-.03-11.1H54.7v-3.3h32.8s16 1.8 16-23.4-14-24.3-14-24.3h-8.3v11.7s.45 14-13.8 14H43.6s-13.4-.2-13.4 12.9v21.1s-2 13.1 24.9 13.1zm13.2-7.6a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6z" />
-      </svg>
+      <img src="/tools/python-blue-yellow.png" alt="" className="hlr-logo-svg hlr-python-logo" />
     ),
   },
 ];
@@ -285,9 +272,20 @@ interface HomeLearningRoadmapProps {
   inModal?: boolean;
 }
 
+const MOBILE_PHASES = [
+  { title: 'Data Foundations & Analytics', subtitle: 'Build a Strong Analytics Base', steps: PHASE_1_STEPS, milestone: 'Foundations Done' },
+  { title: 'Machine Learning & Artificial Intelligence', subtitle: 'Build, Train & Scale AI Models', steps: PHASE_2_STEPS, milestone: 'Models Ready' },
+  { title: 'Deployment & Data Engineering', subtitle: 'Operationalise & Scale AI', steps: PHASE_3_STEPS, milestone: 'In Production' },
+  { title: 'Consulting & Industry Impact', subtitle: 'Business Strategy & Career Readiness', steps: PHASE_4_STEPS, milestone: '' },
+];
+
 export const HomeLearningRoadmap: React.FC<HomeLearningRoadmapProps> = ({ inModal = false }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const desktopFlowRef = useRef<HTMLDivElement | null>(null);
+  const mobile = useMediaQuery('(max-width: 768px)');
+  const [openPhase, setOpenPhase] = useState<number | null>(null);
+  const phaseId = useId();
+  const PhaseHeader = mobile ? 'button' : 'div';
   const [isVisible, setIsVisible] = useState(inModal);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [desktopOrbPath, setDesktopOrbPath] = useState<string>('');
@@ -581,108 +579,45 @@ export const HomeLearningRoadmap: React.FC<HomeLearningRoadmapProps> = ({ inModa
 
         {/* MOBILE / TABLET VERTICAL FLOW (True 01 -> 14 -> Outcome order) */}
         <div className="hlr-mobile-flow">
-          <div className="hlr-mobile-phase-group phase-1">
-            <div className="hlr-mobile-phase-head phase-1">
-              <span className="hlr-phase-pill">Phase 1</span>
-              <div>
-                <strong>Data Foundations &amp; Analytics</strong>
-                <span>Build a Strong Analytics Base</span>
-              </div>
-            </div>
-            <div className="hlr-mobile-steps">
-              {PHASE_1_STEPS.map((step, idx) => (
-                <React.Fragment key={step.order}>
-                  {renderStepNode(step)}
-                  {idx < PHASE_1_STEPS.length - 1 && (
-                    <div className="hlr-mobile-arrow phase-1">
-                      <DottedArrowDown />
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-
-          <div className="hlr-mobile-milestone phase-1">
-            <DottedArrowDown />
-            <span className="hlr-milestone-pill phase-1">Foundations Done</span>
-          </div>
-
-          <div className="hlr-mobile-phase-group phase-2">
-            <div className="hlr-mobile-phase-head phase-2">
-              <span className="hlr-phase-pill">Phase 2</span>
-              <div>
-                <strong>Machine Learning &amp; Artificial Intelligence</strong>
-                <span>Build, Train &amp; Scale AI Models</span>
-              </div>
-            </div>
-            <div className="hlr-mobile-steps">
-              {PHASE_2_STEPS.map((step, idx) => (
-                <React.Fragment key={step.order}>
-                  {renderStepNode(step)}
-                  {idx < PHASE_2_STEPS.length - 1 && (
-                    <div className="hlr-mobile-arrow phase-2">
-                      <DottedArrowDown />
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-
-          <div className="hlr-mobile-milestone phase-2">
-            <DottedArrowDown />
-            <span className="hlr-milestone-pill phase-2">Models Ready</span>
-          </div>
-
-          <div className="hlr-mobile-phase-group phase-3">
-            <div className="hlr-mobile-phase-head phase-3">
-              <span className="hlr-phase-pill">Phase 3</span>
-              <div>
-                <strong>Deployment &amp; Data Engineering</strong>
-                <span>Operationalise &amp; Scale AI</span>
-              </div>
-            </div>
-            <div className="hlr-mobile-steps">
-              {PHASE_3_STEPS.map((step, idx) => (
-                <React.Fragment key={step.order}>
-                  {renderStepNode(step)}
-                  {idx < PHASE_3_STEPS.length - 1 && (
-                    <div className="hlr-mobile-arrow phase-3">
-                      <DottedArrowDown />
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-
-          <div className="hlr-mobile-milestone phase-3">
-            <DottedArrowDown />
-            <span className="hlr-milestone-pill phase-3">In Production</span>
-          </div>
-
-          <div className="hlr-mobile-phase-group phase-4">
-            <div className="hlr-mobile-phase-head phase-4">
-              <span className="hlr-phase-pill">Phase 4</span>
-              <div>
-                <strong>Consulting &amp; Industry Impact</strong>
-                <span>Business Strategy &amp; Career Readiness</span>
-              </div>
-            </div>
-            <div className="hlr-mobile-steps">
-              {PHASE_4_STEPS.map((step, idx) => (
-                <React.Fragment key={step.order}>
-                  {renderStepNode(step)}
-                  {idx < PHASE_4_STEPS.length - 1 && (
-                    <div className="hlr-mobile-arrow phase-4">
-                      <DottedArrowDown />
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
+          {MOBILE_PHASES.map(({ title, subtitle, steps, milestone }, index) => {
+            const phase = index + 1;
+            const expanded = !mobile || openPhase === phase;
+            const panelId = `${phaseId}-phase-${phase}`;
+            return (
+              <React.Fragment key={phase}>
+                <div className={`hlr-mobile-phase-group phase-${phase}`}>
+                  <PhaseHeader
+                    className={`hlr-mobile-phase-head phase-${phase}`}
+                    {...(mobile && {
+                      type: 'button' as const,
+                      'aria-expanded': expanded,
+                      'aria-controls': panelId,
+                      onClick: () => setOpenPhase(expanded ? null : phase),
+                    })}
+                  >
+                    <span className="hlr-phase-pill">Phase {phase}</span>
+                    <span><strong>{title}</strong><span>{subtitle}</span></span>
+                  </PhaseHeader>
+                  <div id={panelId} className="hlr-mobile-steps" hidden={!expanded}>
+                    {steps.map((step, idx) => (
+                      <React.Fragment key={step.order}>
+                        {renderStepNode(step)}
+                        {idx < steps.length - 1 && (
+                          <div className={`hlr-mobile-arrow phase-${phase}`}><DottedArrowDown /></div>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+                {milestone && (
+                  <div className={`hlr-mobile-milestone phase-${phase}`}>
+                    <DottedArrowDown />
+                    <span className={`hlr-milestone-pill phase-${phase}`}>{milestone}</span>
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
         </div>
       </div>
     </section>

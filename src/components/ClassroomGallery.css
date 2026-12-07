@@ -3,12 +3,20 @@
    Desktop: fading pairs on a fixed-height stage. Mobile: swipeable track.
    ========================================================================== */
 
-.cg-section {
+.cg-section,
+.cg-embedded {
   --cg-radius: 24px;
   --cg-gap: 1.5rem;
   --cg-fade: 700ms;
+}
+
+.cg-section {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
+}
+
+.cg-embedded {
+  margin-top: 32px;
 }
 
 .cg-header {
@@ -60,8 +68,13 @@
 
 /* ---------- Mobile: one photo at a time, native swipe ---------- */
 @media (max-width: 768px) {
-  .cg-section {
+  .cg-section,
+  .cg-embedded {
     --cg-radius: 18px;
+  }
+
+  .cg-embedded {
+    margin-top: 22px;
   }
 
   .cg-header {
@@ -97,7 +110,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cg-section {
+  .cg-section,
+  .cg-embedded {
     --cg-fade: 0ms;
   }
 

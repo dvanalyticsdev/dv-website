@@ -1,0 +1,338 @@
+/* ==========================================================================
+   APIDA 7-Phase / 9-Module Learning Roadmap
+   Matches DV Analytics roadmap icons, phase badges & animated dotted flows
+   ========================================================================== */
+
+.alr-shell {
+  padding: 56px 0 64px;
+}
+
+.alr-header {
+  margin-bottom: 30px;
+}
+
+.alr-canvas {
+  background: #ffffff;
+  border: 1px solid var(--af-line);
+  border-radius: 26px;
+  padding: clamp(20px, 3vw, 34px);
+  box-shadow: 0 12px 34px rgba(17, 27, 68, 0.05);
+}
+
+.alr-phases {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.alr-phase-row {
+  display: grid;
+  grid-template-columns: 230px 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+/* Phase Side Badge */
+.alr-phase-badge {
+  border-radius: 16px;
+  padding: 16px 18px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 8px 20px rgba(17, 27, 68, 0.12);
+}
+
+.alr-phase-pill {
+  align-self: flex-start;
+  font-family: var(--af-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.alr-phase-badge strong {
+  font-family: var(--af-display);
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.28;
+}
+
+.alr-badge-blue { background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%); }
+.alr-badge-indigo { background: linear-gradient(135deg, #4338ca 0%, #312e81 100%); }
+.alr-badge-violet { background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%); }
+.alr-badge-cyan { background: linear-gradient(135deg, #0284c7 0%, #075985 100%); }
+.alr-badge-purple { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
+.alr-badge-orange { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); }
+.alr-badge-emerald { background: linear-gradient(135deg, #059669 0%, #065f46 100%); }
+
+/* Dotted Animated Arrows */
+.alr-arrow-h,
+.alr-node-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alr-arrow-h svg { width: 34px; height: 16px; }
+.alr-node-arrow svg { width: 30px; height: 16px; }
+
+.alr-tone-blue { color: #2563eb; }
+.alr-tone-indigo { color: #4f46e5; }
+.alr-tone-violet { color: #7c3aed; }
+.alr-tone-cyan { color: #0284c7; }
+.alr-tone-purple { color: #9333ea; }
+.alr-tone-orange { color: #ea580c; }
+.alr-tone-emerald { color: #059669; }
+
+@keyframes alrDashFlow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.alr-dash-anim {
+  animation: alrDashFlow 1.2s linear infinite;
+}
+
+/* Dashed Phase Box */
+.alr-phase-box {
+  border-radius: 18px;
+  border: 1.5px dashed;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.alr-box-blue { background: #f5f9ff; border-color: rgba(37, 99, 235, 0.35); }
+.alr-box-indigo { background: #f5f6ff; border-color: rgba(79, 70, 229, 0.35); }
+.alr-box-violet { background: #f8f5ff; border-color: rgba(124, 58, 237, 0.35); }
+.alr-box-cyan { background: #f0f9ff; border-color: rgba(2, 132, 199, 0.35); }
+.alr-box-purple { background: #faf5ff; border-color: rgba(147, 51, 234, 0.35); }
+.alr-box-orange { background: #fff7f3; border-color: rgba(234, 88, 12, 0.35); }
+.alr-box-emerald { background: #f0fdf8; border-color: rgba(5, 150, 105, 0.35); }
+
+/* Module Node */
+.alr-node {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 27, 68, 0.08);
+  box-shadow: 0 4px 12px rgba(17, 27, 68, 0.04);
+}
+
+.alr-node-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: var(--af-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.alr-num-blue { background: #1d4ed8; }
+.alr-num-indigo { background: #4338ca; }
+.alr-num-violet { background: #6d28d9; }
+.alr-num-cyan { background: #0284c7; }
+.alr-num-purple { background: #7c3aed; }
+.alr-num-orange { background: #ea580c; }
+.alr-num-emerald { background: #059669; }
+
+.alr-node-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.alr-icon-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alr-icon-pair--triple {
+  gap: 5px;
+}
+
+.alr-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.alr-img--wide {
+  width: 58px;
+  height: 30px;
+}
+
+.alr-svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.alr-svg--openai {
+  width: 28px;
+  height: 28px;
+  color: #111827;
+}
+
+.alr-svg--wide {
+  width: 46px;
+  height: 34px;
+}
+
+.alr-node-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.alr-node-copy h3 {
+  margin: 0 0 3px;
+  font-family: var(--af-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--af-ink-strong);
+}
+
+.alr-node-copy p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--af-ink-muted);
+}
+
+/* Vertical Connector & Milestone Pill */
+.alr-connector-v {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 310px;
+  margin: 4px 0;
+}
+
+.alr-v-svg {
+  width: 22px;
+  height: 30px;
+}
+
+.alr-milestone {
+  font-family: var(--af-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: #ffffff;
+}
+
+/* Outcome Banner */
+.alr-outcome-banner {
+  margin-top: 22px;
+  padding: 22px 26px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #051f40 0%, #102a5c 100%);
+  color: #ffffff;
+  text-align: center;
+}
+
+.alr-outcome-kicker {
+  display: inline-block;
+  font-family: var(--af-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff8e68;
+  margin-bottom: 6px;
+}
+
+.alr-outcome-title {
+  margin: 0 0 6px;
+  font-family: var(--af-display);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.alr-outcome-pillars {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+  letter-spacing: 0.02em;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .alr-phase-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .alr-arrow-h {
+    display: none;
+  }
+
+  .alr-phase-box.is-pair {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .alr-node-arrow {
+    transform: rotate(90deg);
+    margin: -4px 0;
+  }
+
+  .alr-connector-v {
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 540px) {
+  .alr-shell {
+    padding: 40px 0 48px;
+  }
+
+  .alr-canvas {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .alr-phase-box {
+    padding: 12px;
+  }
+
+  .alr-node {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alr-dash-anim {
+    animation: none;
+  }
+}

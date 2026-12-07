@@ -194,10 +194,10 @@ const basePages: Record<string, { title: string; description: string; image?: st
     noindex: true,
   },
   'lp-apida': {
-    title: 'Advance Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA) | DV Analytics',
+    title: 'Advanced Program in Industrial Data Analytics with Gen AI & Agentic AI (APIDA) | DV Analytics',
     description:
-      'Master Industrial Data Analytics, Power BI, SQL, Predictive Analytics & Business Intelligence with Live Mentorship and Placement Support.',
-    image: '/apida-training-banner.png',
+      'Master Data Analytics, SQL, Power BI, Tableau, SAS, Python, Gen AI, Agentic AI & MLOps in 5 Months with 11 industry projects, live classes and 100% placement support at DV Analytics.',
+    image: '/courses-poster/APIDA.png',
     noindex: true,
   },
   'lp-fde': {

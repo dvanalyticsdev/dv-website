@@ -1,3 +1,5 @@
+import { facultyFounders, facultyIntroduction } from '../data/facultyFounders';
+import { ganeshRath } from '../data/ganeshRath';
 import React from 'react';
 import './FacultyVeteransSection.css';
 
@@ -13,39 +15,22 @@ interface FacultyMember {
 }
 
 const FACULTY_MEMBERS: FacultyMember[] = [
-  {
-    name: 'Dr. Debendra D Das',
-    role: 'CO-FOUNDER & DIRECTOR',
-    qualifications: 'MBA in IT & Business Analytics • FPM from IIMB & ISBR',
-    image: '/debendra-d-das.png',
-    bullets: [
-      '18+ years of industry experience across Healthcare, Telecom, Retail Markets, and Banking Credit Risk.',
-      'Trained 1,800+ data science professionals across corporate cohorts and individual batches for over a decade.',
-      'Specialist in enterprise DBMS reporting, visualization, automated ML/AI strategy, and business consulting.',
-    ],
-    footerLabel: 'International Client Experience:',
-    footerValue: 'UHG, Tata, IBM, HP, and HSBC',
-  },
-  {
-    name: 'Venkat Reddy Konasani',
-    role: 'CO-FOUNDER & LEAD DATA SCIENTIST',
-    qualifications: 'MSc Applied Mathematics • IIT Bombay',
-    image: '/venkat.jpeg',
-    bullets: [
-      '12+ years of core Data Science development experience and 6+ years leading nearly 100 corporate batches.',
-      'Published author of "Practical Business Analytics Using SAS" and "Machine Learning & Deep Learning using Python and TensorFlow".',
-      'Deep expertise in Credit Risk Modeling, Market Response Modeling, NLP, and Deep Learning architectures.',
-    ],
-    footerLabel: 'Core Specialization:',
-    footerValue: 'Credit Risk Modeling, Deep Learning, SAS, Python & TensorFlow',
-  },
+  ...facultyFounders.map((founder) => ({
+    name: founder.name,
+    role: founder.role,
+    qualifications: founder.edu,
+    image: founder.img,
+    bullets: founder.points,
+    footerLabel: founder.clientsLabel,
+    footerValue: founder.clientsList,
+  })),
   {
     name: 'Dr. Lakshmi NR',
     role: 'DATA SCIENCE & AI FACULTY',
     qualifications: 'PhD in ECE • MTech (University First Rank) • Researcher & Industry Consultant',
     image: '/dr-lakshmi-nr.jpg',
     bullets: [
-      '15 years of experience in teaching, training, and consulting projects, including 10 years in engineering education and 5 years at DV Analytics.',
+      '15+ years of experience in teaching, training, and consulting projects, including 10 years in engineering education and 5 years at DV Analytics.',
       'Eight international SCIE-indexed journal publications and one patent; serves as an international journal reviewer.',
       'Holds a PhD in Electronics and Communication Engineering, an MTech with University First Rank, and a BTech in ECE.',
     ],
@@ -66,6 +51,15 @@ const FACULTY_MEMBERS: FacultyMember[] = [
     footerLabel: 'Core Expertise:',
     footerValue: 'Python, SQL, Machine Learning, Deep Learning, Generative AI, Agentic AI, MLOps, LLM Deployment, AI System Design, and Forward Deployment Engineering',
     homeOnly: true,
+  },
+  {
+    name: ganeshRath.name,
+    role: ganeshRath.role,
+    qualifications: ganeshRath.edu,
+    image: ganeshRath.img,
+    bullets: ganeshRath.points,
+    footerLabel: ganeshRath.clientsLabel,
+    footerValue: ganeshRath.clientsList,
   },
 ];
 
@@ -92,7 +86,7 @@ export const FacultyVeteransSection: React.FC<FacultyVeteransSectionProps> = ({
             <em className="faculty-vet-heading-accent">Industry Veterans.</em>
           </h2>
           <p className="faculty-vet-intro">
-            Learn directly from founders, published authors, and enterprise AI practitioners with decades of corporate consulting and delivery leadership.
+            {facultyIntroduction}
           </p>
         </div>
 

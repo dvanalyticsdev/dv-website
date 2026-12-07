@@ -1,3 +1,4 @@
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import React, { useEffect, useRef, useState } from 'react';
 import './ClassroomGallery.css';
 
@@ -60,24 +61,11 @@ const MOBILE_QUERY = '(max-width: 768px)';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const PAIRS = [0, 2, 4].map((start) => PHOTOS.slice(start, start + 2));
 
-const getMatch = (query: string) =>
-  typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-    ? window.matchMedia(query).matches
-    : false;
+interface ClassroomGalleryProps {
+  embedded?: boolean;
+}
 
-const useMediaQuery = (query: string) => {
-  const [matches, setMatches] = useState(() => getMatch(query));
-  useEffect(() => {
-    const mql = window.matchMedia(query);
-    const onChange = () => setMatches(mql.matches);
-    onChange();
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
-  }, [query]);
-  return matches;
-};
-
-export const ClassroomGallery: React.FC = () => {
+export const ClassroomGallery: React.FC<ClassroomGalleryProps> = ({ embedded = false }) => {
   const isMobile = useMediaQuery(MOBILE_QUERY);
   const prefersReducedMotion = useMediaQuery(REDUCED_MOTION_QUERY);
 
@@ -140,6 +128,62 @@ export const ClassroomGallery: React.FC = () => {
     />
   );
 
+  const galleryBody = isMobile ? (
+    <div
+      ref={trackRef}
+      className="cg-track"
+      onScroll={handleTrackScroll}
+      aria-live={isAutoplaying ? 'off' : 'polite'}
+    >
+      {PHOTOS.map((photo, i) => (
+        <figure
+          key={photo.src}
+          className="cg-slide"
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${PHOTOS.length}`}
+          aria-hidden={i !== index}
+        >
+          <div className="cg-frame">{renderPhoto(photo, i === 0)}</div>
+        </figure>
+      ))}
+    </div>
+  ) : (
+    <div className="cg-stage" aria-live={isAutoplaying ? 'off' : 'polite'}>
+      {PAIRS.map((pair, i) => {
+        const isActive = i === index;
+        return (
+          <div
+            key={pair[0].src}
+            className={`cg-pair${isActive ? ' is-active' : ''}`}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${PAIRS.length}`}
+            aria-hidden={!isActive}
+          >
+            {pair.map((photo) => (
+              <figure key={photo.src} className="cg-frame">
+                {renderPhoto(photo, i === 0)}
+              </figure>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  if (embedded) {
+    return (
+      <div
+        className="cg-embedded"
+        aria-roledescription="carousel"
+        aria-label="Inside Our Classrooms"
+      >
+        {galleryBody}
+      </div>
+    );
+  }
+
   return (
     <section
       className="cg-section container reveal-on-scroll"
@@ -151,49 +195,7 @@ export const ClassroomGallery: React.FC = () => {
         <div className="title-underline center"></div>
       </div>
 
-      {isMobile ? (
-        <div
-          ref={trackRef}
-          className="cg-track"
-          onScroll={handleTrackScroll}
-          aria-live={isAutoplaying ? 'off' : 'polite'}
-        >
-          {PHOTOS.map((photo, i) => (
-            <figure
-              key={photo.src}
-              className="cg-slide"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${PHOTOS.length}`}
-              aria-hidden={i !== index}
-            >
-              <div className="cg-frame">{renderPhoto(photo, i === 0)}</div>
-            </figure>
-          ))}
-        </div>
-      ) : (
-        <div className="cg-stage" aria-live={isAutoplaying ? 'off' : 'polite'}>
-          {PAIRS.map((pair, i) => {
-            const isActive = i === index;
-            return (
-              <div
-                key={pair[0].src}
-                className={`cg-pair${isActive ? ' is-active' : ''}`}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${i + 1} of ${PAIRS.length}`}
-                aria-hidden={!isActive}
-              >
-                {pair.map((photo) => (
-                  <figure key={photo.src} className="cg-frame">
-                    {renderPhoto(photo, i === 0)}
-                  </figure>
-                ))}
-              </div>
-            );
-          })}
-        </div>
-      )}
+      {galleryBody}
     </section>
   );
 };

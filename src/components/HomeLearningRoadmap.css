@@ -384,6 +384,12 @@
   display: block;
 }
 
+.hlr-python-logo {
+  object-fit: contain;
+  object-view-box: inset(5px 16px 9px 12px);
+  border-radius: 8px;
+}
+
 .hlr-logo-svg.hlr-logo-wide {
   width: 86px;
   max-width: 100%;
@@ -769,4 +775,40 @@
   .hlr-board.is-visible .hlr-flow-dots {
     animation: none;
   }
+}
+
+.hlr-mobile-steps[hidden] {
+  display: none;
+}
+
+button.hlr-mobile-phase-head {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.hlr-mobile-phase-head[aria-expanded="false"] {
+  margin-bottom: 0;
+}
+
+button.hlr-mobile-phase-head::after {
+  content: '';
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  margin-left: auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+button.hlr-mobile-phase-head[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+}
+
+button.hlr-mobile-phase-head:focus-visible {
+  outline: 3px solid #051f40;
+  outline-offset: 3px;
 }

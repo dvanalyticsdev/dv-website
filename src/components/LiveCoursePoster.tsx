@@ -699,7 +699,6 @@ export const LiveCourseFullHero: React.FC<LiveCourseFullHeroProps> = ({
             {hideHeroEnroll && (
               <LearningPathExplorer
                 course={normId as CourseRoadmapKey}
-                showDetailCards={true}
                 className="course-hero-learning-path"
               />
             )}

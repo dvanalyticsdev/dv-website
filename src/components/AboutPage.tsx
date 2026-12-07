@@ -18,7 +18,7 @@ export const AboutPage: React.FC = () => {
       img: '/debendra-d-das.png',
       bios: [
         'Mr. Das comes with 18+ years of industry experience in the Data Science field, having worked across Healthcare, Telecom, Retail Markets, and Banking Credit Risk domains.',
-        'He has trained more than 1800 data science resources across corporate cohorts and individuals for more than a decade now.',
+        'He has trained 10,000+ students in data science across corporate cohorts and individuals for more than a decade now.',
         'He has skilled and delivered industry-specific data analytics solutions for DBMS reporting, visualization, and automated actions for strategy building using Machine Learning and Artificial Intelligence.'
       ],
       clientsLabel: 'Experience with International Clients:',
@@ -30,8 +30,8 @@ export const AboutPage: React.FC = () => {
       edu: 'MSc Applied Mathematics, Indian Institute of Technology Bombay (IIT Bombay)',
       img: '/venkat.jpeg',
       bios: [
-        'Venkat holds rich industry experience as an applied Data Analyst and Data Scientist with 12 years of core development experience and 6+ years as a corporate trainer.',
-        'He has successfully handled nearly 100 corporate batches and trained countless professionals in advanced analytics tools and techniques.',
+        'Venkat is an applied Data Analyst and Data Scientist with 16+ years of industry experience and 6+ years as a corporate trainer.',
+        'He has successfully handled nearly 100 corporate batches and trained 10,000+ students in advanced analytics tools and techniques.',
         'He is the published author of the books "Practical Business Analytics Using SAS" and "Machine Learning and Deep Learning using Python and TensorFlow". He has specialized expertise in credit risk modeling, market response modeling, social media analytics, and deep learning.'
       ],
       clientsLabel: 'Corporate Training & Consulting Focus:',

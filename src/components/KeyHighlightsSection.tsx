@@ -7,7 +7,7 @@ interface HighlightItem {
   icon: React.ReactNode;
 }
 
-const LEFT_HIGHLIGHTS: HighlightItem[] = [
+export const LEFT_HIGHLIGHTS: HighlightItem[] = [
   {
     title: 'Industry-Aligned Curriculum',
     subtitle: 'Acquire in-demand, future-ready AI skills',
@@ -85,7 +85,7 @@ const LEFT_HIGHLIGHTS: HighlightItem[] = [
   },
 ];
 
-const RIGHT_HIGHLIGHTS: HighlightItem[] = [
+export const RIGHT_HIGHLIGHTS: HighlightItem[] = [
   {
     title: '24/7 Advanced LMS Access',
     subtitle: 'Practice and learn at your own pace',

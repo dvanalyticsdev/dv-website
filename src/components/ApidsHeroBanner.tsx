@@ -121,7 +121,6 @@ export const ApidsHeroBanner: React.FC<ApidsHeroBannerProps> = ({
           <div className="apids-hero-actions">
             <LearningPathExplorer
               course={courseId}
-              showDetailCards={true}
               className="apids-hero-learning-path"
             />
 
