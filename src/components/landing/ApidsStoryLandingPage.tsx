@@ -119,15 +119,15 @@ const FoundrySelect: React.FC<FoundrySelectProps> = ({
 };
 
 /* --------------------------------------------------------------------------
-   PROGRAM CONTENT DATA (PRESERVED 100% VERBATIM & REAL)
+   MASTER APIDS DOCUMENT CONTENT (PROGRESSIVE DISCLOSURE READY)
    -------------------------------------------------------------------------- */
 const PHONE_DISPLAY = '+91 8095 881 188';
 const PHONE_HREF = 'tel:+918095881188';
 
 const NAV_ITEMS = [
-  { id: 'about', label: 'Manifesto' },
+  { id: 'about', label: 'Overview' },
   { id: 'curriculum', label: 'Curriculum' },
-  { id: 'outcomes', label: 'Outcomes' },
+  { id: 'projects', label: 'Projects' },
   { id: 'success', label: 'Placements' },
   { id: 'faqs', label: 'FAQs' },
 ];
@@ -160,49 +160,13 @@ const LOCATION_OPTIONS: SelectOption[] = [
   'Ladakh', 'Lakshadweep', 'Puducherry', 'Dubai',
 ].map((v) => ({ value: v, label: v }));
 
-const TRANSFORMATION_STAGES = [
-  {
-    num: '01',
-    verb: 'Manage',
-    phase: 'Phase 1 • Foundations',
-    detail: 'Access, clean, transform, and govern enterprise datasets using Excel + AI, SQL, SAS, and Python.',
-  },
-  {
-    num: '02',
-    verb: 'Analyze',
-    phase: 'Phase 1 • Intelligence',
-    detail: 'Uncover business trends, run statistical tests, and build interactive Power BI executive dashboards.',
-  },
-  {
-    num: '03',
-    verb: 'Predict',
-    phase: 'Phase 2 • ML & Deep Learning',
-    detail: 'Build predictive ML models and neural networks for forecasting, risk scoring, and pattern recognition.',
-  },
-  {
-    num: '04',
-    verb: 'Automate',
-    phase: 'Phase 2 • LLMs & Agentic AI',
-    detail: 'Engineer RAG systems and autonomous AI agents capable of reasoning, planning, and multi-step tool execution.',
-  },
-  {
-    num: '05',
-    verb: 'Engineer',
-    phase: 'Phase 3 • Data Engineering',
-    detail: 'Architect scalable ETL/ELT pipelines, cloud data platforms, and AI-ready automated infrastructure.',
-  },
-  {
-    num: '06',
-    verb: 'Deploy',
-    phase: 'Phase 3 • MLOps & LLMOps',
-    detail: 'Ship containerized models and enterprise LLM apps into production with versioning, security, and drift monitoring.',
-  },
-  {
-    num: '07',
-    verb: 'Consult',
-    phase: 'Phase 4 • AI Strategy',
-    detail: 'Scope client requirements, evaluate ROI, present strategic recommendations, and drive enterprise AI transformation.',
-  },
+const SIMPLE_HIGHLIGHTS = [
+  { title: '6–8 Months Structured', desc: 'Complete progression from foundations to deployment.' },
+  { title: 'Live Online & Offline', desc: 'Interactive faculty-led classes + campus labs.' },
+  { title: '14 Modules • 10 Projects', desc: 'Analytics, ML, GenAI, Agentic AI, MLOps & Cloud.' },
+  { title: 'Profile & Portfolio', desc: 'Resume, LinkedIn, GitHub & live deployed apps.' },
+  { title: 'Industry Mentorship', desc: 'Direct guidance from founders & senior AI engineers.' },
+  { title: '100% Placement Support', desc: 'Mock interviews, DV Elite tests & job assistance.' },
 ];
 
 const MARKET_KPIS = [
@@ -212,7 +176,6 @@ const MARKET_KPIS = [
     isDecimalTenths: true,
     prefix: '',
     suffix: ' Lakh',
-    spark: 'M 2 26 C 24 23, 44 18, 66 14 C 88 10, 106 6, 126 3',
     label: 'Active AI-Related Job Roles',
     note: 'India — 2026 active hiring across AI, Data Science & Deployment roles.',
     hot: true,
@@ -223,7 +186,6 @@ const MARKET_KPIS = [
     isDecimalTenths: true,
     prefix: '',
     suffix: '%',
-    spark: 'M 2 24 C 28 24, 44 8, 72 8 C 96 8, 108 3, 126 3',
     label: 'Generative AI Talent Gap',
     note: 'Reported enterprise shortage in India for GenAI & LLM deployment skills.',
     hot: false,
@@ -234,7 +196,6 @@ const MARKET_KPIS = [
     isDecimalTenths: true,
     prefix: '',
     suffix: '%',
-    spark: 'M 2 25 L 30 21 L 58 16 L 86 10 L 108 6 L 126 4',
     label: 'AI Deployment Talent Gap',
     note: 'Significant skills shortage in MLOps, LLMOps & production engineering.',
     hot: false,
@@ -245,7 +206,6 @@ const MARKET_KPIS = [
     isDecimalTenths: true,
     prefix: '',
     suffix: '%',
-    spark: 'M 2 22 L 28 18 L 54 17 L 80 11 L 104 8 L 126 4',
     label: "Hiring Demand (3–5 Yrs' Exp.)",
     note: 'Nearly half of active AI hiring targets mid-career & upskilled talent.',
     hot: false,
@@ -284,186 +244,411 @@ const ROLE_SALARY_BENCHMARKS = [
   { role: 'GenAI Engineer', tier: 'Generative AI', mid: '₹30–55 LPA', senior: '₹70 LPA–1.3 Cr', ceilPct: 100, featured: true },
 ];
 
-const INDUSTRY_SECTORS = [
+const WHO_BACKGROUNDS = [
   {
-    sector: 'Banking',
-    title: 'Credit-Risk & Collections',
-    desc: 'Credit-risk assessment, real-time default scoring, and intelligent collections prioritization.',
-    img: '/industry-posters/banking-photo.jpg',
+    short: 'Fresh Graduates',
+    background: 'BE, BTech, BSc, BCA, MCA, MSc, MBA graduates',
+    outcome: 'Data Analytics & Data Science',
+    note: 'Start from programming and data fundamentals and graduate with a deployed project portfolio.',
   },
   {
-    sector: 'Insurance',
-    title: 'Claims & Fraud Risk',
-    desc: 'Automated claims triage, payout estimation, and fraud-risk pattern identification.',
-    img: '/industry-posters/insurance-photo.jpg',
+    short: 'Data Analysts',
+    background: 'Data Analysts',
+    outcome: 'Data Scientist or AI Engineer',
+    note: 'Move beyond dashboards into Machine Learning, Deep Learning, LLMs, and cloud deployment.',
   },
   {
-    sector: 'Retail',
-    title: 'Demand & Inventory',
-    desc: 'Store-level demand forecasting, dynamic replenishment, and supply chain planning.',
-    img: '/industry-posters/retail-photo.jpg',
+    short: 'Software Developers',
+    background: 'Software Developers',
+    outcome: 'ML & AI Engineering',
+    note: 'Leverage your engineering base to master predictive modelling, RAG, Agentic AI, and MLOps.',
   },
   {
-    sector: 'E-Commerce',
-    title: 'Retention & Recommendations',
-    desc: 'Personalized product recommendation engines, search intelligence, and churn prevention.',
-    img: '/industry-posters/ecommerce-photo.jpg',
+    short: 'Data Engineers',
+    background: 'Data Engineers',
+    outcome: 'AI Engineering & MLOps',
+    note: 'Expand from ETL/cloud pipelines into model serving, LLMOps, and enterprise AI infrastructure.',
   },
   {
-    sector: 'Telecom',
-    title: 'Churn & Service Quality',
-    desc: 'Subscriber churn prediction, network fault detection, and diagnostic analytics.',
-    img: '/industry-posters/telecom-photo.jpg',
+    short: 'Business Analysts',
+    background: 'Business Analysts',
+    outcome: 'Advanced Analytics & AI Consulting',
+    note: 'Pair business domain clarity with Python, predictive modelling, and AI ROI consulting.',
   },
   {
-    sector: 'Healthcare',
-    title: 'Operations & Resources',
-    desc: 'Patient admission forecasting, resource utilization, and clinical workflow optimization.',
-    img: '/industry-posters/healthcare-photo.jpg',
+    short: 'Testing & Support',
+    background: 'Testing & Support Professionals',
+    outcome: 'Data Science & AI Automation',
+    note: 'Structured transition from QA/support workflows into analytics, Python automation, and AI agents.',
+  },
+  {
+    short: 'BFSI Professionals',
+    background: 'Banking, Finance & Insurance Professionals',
+    outcome: 'Risk Analytics & AI Solutions',
+    note: 'Apply SAS, SQL, Python, and ML directly to credit risk, fraud detection, and collections.',
+  },
+  {
+    short: 'Marketing & Sales',
+    background: 'Marketing & Sales Professionals',
+    outcome: 'Customer Analytics & Predictive AI',
+    note: 'Master segmentation, churn prediction, attribution, and AI-powered customer intelligence.',
+  },
+  {
+    short: 'IT & Non-IT Switchers',
+    background: 'Experienced IT & Non-IT Professionals',
+    outcome: 'Data Science & AI Transition',
+    note: 'Foundation-first progression designed specifically for smooth mid-career transitions.',
+  },
+  {
+    short: 'Managers & Leaders',
+    background: 'Managers & Business Leaders',
+    outcome: 'AI-Driven Business Transformation',
+    note: 'Understand end-to-end AI architecture, governance, ROI measurement, and enterprise rollout.',
   },
 ];
 
-const WHO_PERSONAS = [
-  {
-    num: '01',
-    title: 'Fresh & Non-Tech Graduates',
-    desc: 'Graduates from Engineering, Science, Commerce, Management, or Arts building job-ready AI skills from the ground up.',
-  },
-  {
-    num: '02',
-    title: 'Working Professionals',
-    desc: 'IT, operations, finance, and domain professionals transitioning into high-growth Data Science and AI Deployment roles.',
-  },
-  {
-    num: '03',
-    title: 'Data & BI Analysts',
-    desc: 'Analysts ready to advance beyond static reports into Machine Learning, Deep Learning, LLMs, Agentic AI, and MLOps.',
-  },
-  {
-    num: '04',
-    title: 'Software Developers & Returnees',
-    desc: 'Engineers adding enterprise AI deployment depth, and career-gap professionals rebuilding proof-of-work portfolios.',
-  },
-];
+interface DetailedModule {
+  num: string;
+  title: string;
+  tools: string[];
+  topics: string[];
+}
 
-const ELIGIBLE_DEGREES = [
-  'B.Tech / B.E.',
-  'B.Sc (All Streams)',
-  'BCA',
-  'B.Com',
-  'BBA',
-  'BA',
-  'MBA',
-  'MCA',
-  'M.Tech / M.Sc',
-];
+interface CurriculumPhaseGroup {
+  id: string;
+  tag: string;
+  shortLabel: string;
+  title: string;
+  color: string;
+  modules: DetailedModule[];
+}
 
-const CURRICULUM_PHASES = [
+const CURRICULUM_PHASES: CurriculumPhaseGroup[] = [
   {
     id: 'phase-1',
     tag: 'PHASE 1',
-    shortLabel: 'Data Foundations',
-    title: 'Data Foundations & Analytics',
+    shortLabel: 'Data & BI Foundations',
+    title: 'Data Management, BI & Programming Foundations',
     color: 'var(--af-p1)',
     modules: [
       {
         num: '01',
-        title: 'Excel + AI',
-        description: 'Data management, analysis, visualization, statistical analysis and AI-powered automation.',
+        title: 'Advanced Excel with AI',
+        tools: ['Excel', 'Power Query', 'Power Pivot', 'Copilot'],
+        topics: [
+          'Data sourcing, management, cleaning and transformation',
+          'Advanced formulas, logical and lookup functions',
+          'Pivot tables, charts and interactive dashboards',
+          'Descriptive statistics and exploratory analysis',
+          'Power Query and Power Pivot data modelling',
+          'AI-assisted analysis, reporting and automation',
+        ],
       },
       {
         num: '02',
-        title: 'SQL Programming',
-        description: 'Database management, data extraction, transformation, analysis and reporting.',
+        title: 'SQL and Database Management',
+        tools: ['SQL Server', 'SSMS', 'MySQL', 'PostgreSQL'],
+        topics: [
+          'Relational databases, data types, keys and constraints',
+          'Data access, manipulation and transformation',
+          'Joins, subqueries, CTEs and set operators',
+          'Ranking and window functions',
+          'User-defined functions, stored procedures and automation',
+          'Fact and dimension data modelling',
+          'Performance tuning, indexing and query optimization',
+          'Enterprise database analytics projects',
+        ],
       },
       {
         num: '03',
-        title: 'Power BI',
-        description: 'Advanced data visualization, data modelling, interactive dashboards and business intelligence.',
+        title: 'Data Visualization and Business Intelligence',
+        tools: ['Power BI', 'Tableau', 'DAX', 'Power Query'],
+        topics: [
+          'Connect and integrate multiple data sources',
+          'Clean, transform and prepare data',
+          'Relational modelling and BI architecture',
+          'Advanced DAX and business KPIs',
+          'Interactive dashboards and visual storytelling',
+          'Row-level security, publishing and management',
+          'AI-enabled BI and automated reporting',
+        ],
       },
       {
         num: '04',
-        title: 'SAS Programming',
-        description: 'Base to advanced data management, statistical programming and process automation.',
+        title: 'Base and Advanced SAS',
+        tools: ['SAS Studio', 'Base SAS', 'PROC SQL', 'SAS Macros'],
+        topics: [
+          'SAS fundamentals and data management',
+          'Data sourcing, cleaning and transformation',
+          'Advanced DATA steps, functions, loops and arrays',
+          'Merging, appending and PROC SQL',
+          'Statistical analysis and summarization',
+          'Macro programming and automation',
+          'Banking, insurance and healthcare applications',
+        ],
       },
       {
         num: '05',
         title: 'Python Programming',
-        description: 'Data management, exploratory data analysis, statistical analysis, data structures and algorithms (DSA).',
+        tools: ['Python', 'Jupyter', 'VS Code', 'NumPy', 'Pandas'],
+        topics: [
+          'Programming fundamentals, data structures and functions',
+          'Object-oriented programming and exception handling',
+          'Data sourcing from files, databases and APIs',
+          'Cleaning and transformation with Pandas',
+          'Aggregation, merging and feature creation',
+          'Matplotlib and Seaborn visualization',
+          'Scripting, automation and reusable modules',
+          'Industrial analytics projects',
+        ],
       },
     ],
   },
   {
     id: 'phase-2',
     tag: 'PHASE 2',
-    shortLabel: 'ML & Artificial Intelligence',
-    title: 'Machine Learning & Artificial Intelligence',
+    shortLabel: 'Stats, ML & Deep Learning',
+    title: 'Statistics, Machine Learning & Deep Learning',
     color: 'var(--af-p2)',
     modules: [
       {
         num: '06',
-        title: 'Python — Machine Learning (ML)',
-        description: 'Build predictive models, forecast business outcomes, identify risks and recommend strategic actions.',
+        title: 'Statistics and Business Analytics',
+        tools: ['Python', 'SAS', 'Excel', 'SciPy', 'Statsmodels'],
+        topics: [
+          'Descriptive statistics and exploratory analysis',
+          'Probability and distributions',
+          'Sampling and statistical inference',
+          'Hypothesis testing and confidence intervals',
+          'Correlation and covariance',
+          'Regression and statistical modelling',
+          'Business experimentation and A/B testing',
+          'Statistical interpretation and decision-making',
+        ],
       },
       {
         num: '07',
-        title: 'Python — Deep Learning (DL)',
-        description: 'Build neural networks for complex pattern recognition, image processing and advanced predictions.',
+        title: 'Machine Learning',
+        tools: ['Scikit-learn', 'XGBoost', 'LightGBM'],
+        topics: [
+          'ML lifecycle and feature engineering',
+          'Regression and classification',
+          'Decision Trees, Random Forest and ensembles',
+          'Gradient Boosting, XGBoost and LightGBM',
+          'Clustering and customer segmentation',
+          'Cross-validation and hyperparameter tuning',
+          'SHAP and model explainability',
+          'Industrial predictive modelling',
+        ],
       },
       {
         num: '08',
-        title: 'Natural Language Processing (NLP)',
-        description: 'Process unstructured text, perform sentiment analysis, extract information and understand human language.',
-      },
-      {
-        num: '09',
-        title: 'Large Language Models (LLM)',
-        description: 'Develop Generative AI applications using prompt engineering, embeddings, RAG and model fine-tuning.',
-      },
-      {
-        num: '10',
-        title: 'Agentic AI',
-        description: 'Build intelligent AI agents capable of reasoning, planning, using tools and executing multi-step business workflows.',
+        title: 'Deep Learning',
+        tools: ['TensorFlow', 'Keras', 'PyTorch'],
+        topics: [
+          'Neural network fundamentals',
+          'Activation, loss and optimization',
+          'Forward propagation and backpropagation',
+          'CNNs for image processing',
+          'RNN and LSTM architectures',
+          'NLP and text classification',
+          'Transfer learning and pretrained models',
+          'Evaluation and deployment',
+        ],
       },
     ],
   },
   {
     id: 'phase-3',
     tag: 'PHASE 3',
-    shortLabel: 'Deployment & Data Eng',
-    title: 'Deployment & Data Engineering',
+    shortLabel: 'GenAI & Agentic AI',
+    title: 'Generative AI, LLMs & Agentic Automation',
     color: 'var(--af-p3)',
     modules: [
       {
-        num: '11',
-        title: 'MLOps — Machine Learning Operations',
-        description: 'Deploy, version, monitor, maintain and automate machine learning models in production environments.',
+        num: '09',
+        title: 'Generative AI and LLMs',
+        tools: ['OpenAI APIs', 'Hugging Face', 'LangChain', 'FAISS', 'ChromaDB'],
+        topics: [
+          'Generative AI and transformer architecture',
+          'Large Language Models and foundation models',
+          'Prompt engineering and structured outputs',
+          'Embeddings, semantic search and vector databases',
+          'Retrieval-Augmented Generation (RAG)',
+          'Document intelligence and knowledge assistants',
+          'LLM evaluation, hallucination mitigation and responsible AI',
+          'Industry-specific Gen AI applications',
+        ],
       },
       {
-        num: '12',
-        title: 'LLMOps — Large Language Model Operations',
-        description: 'Deploy, evaluate, monitor, secure and optimize enterprise Generative AI and LLM applications.',
-      },
-      {
-        num: '13',
-        title: 'Data Engineering & AI',
-        description: 'Build scalable data pipelines, ETL/ELT workflows, cloud data platforms, AI-ready infrastructure and automated data processing systems.',
+        num: '10',
+        title: 'Agentic AI and Intelligent Automation',
+        tools: ['LangGraph', 'LangChain', 'CrewAI', 'AutoGen', 'n8n'],
+        topics: [
+          'Agent architecture and autonomous workflows',
+          'Tool calling and API integration',
+          'Single-agent and multi-agent systems',
+          'Memory, reasoning, planning and execution',
+          'Business process automation',
+          'Human-in-the-loop workflows and guardrails',
+          'Evaluation, debugging and optimization',
+          'Enterprise agent deployment',
+        ],
       },
     ],
   },
   {
     id: 'phase-4',
     tag: 'PHASE 4',
-    shortLabel: 'Business Consulting',
-    title: 'Business Consulting',
+    shortLabel: 'Data Eng, MLOps & Consulting',
+    title: 'Data Engineering, MLOps, Deployment & Consulting',
     color: 'var(--af-p4)',
     modules: [
       {
+        num: '11',
+        title: 'Data Engineering and Cloud',
+        tools: ['Spark', 'PySpark', 'Databricks', 'Airflow', 'AWS/Azure/GCP'],
+        topics: [
+          'Enterprise data architecture',
+          'ETL and ELT pipelines',
+          'Batch and distributed processing',
+          'Big data with Spark and PySpark',
+          'Warehouses, lakes and lakehouses',
+          'Airflow orchestration',
+          'Cloud storage, compute and processing',
+          'Data quality, governance and AI-ready pipelines',
+        ],
+      },
+      {
+        num: '12',
+        title: 'MLOps and LLMOps',
+        tools: ['MLflow', 'Git', 'GitHub', 'DVC', 'Docker', 'CI/CD'],
+        topics: [
+          'ML and LLM operations lifecycle',
+          'Experiment tracking and version management',
+          'Data and model reproducibility',
+          'Model registry and training pipelines',
+          'Continuous integration and deployment',
+          'Data drift and model drift monitoring',
+          'LLM evaluation, observability, latency and cost',
+          'Retraining and production maintenance',
+        ],
+      },
+      {
+        num: '13',
+        title: 'AI Deployment Engineering',
+        tools: ['FastAPI', 'Flask', 'Streamlit', 'Docker', 'Kubernetes', 'Cloud'],
+        topics: [
+          'AI application architecture and system design',
+          'REST APIs for ML and AI models',
+          'AI application user interfaces',
+          'Docker containerization',
+          'Kubernetes orchestration',
+          'Cloud deployment of ML and Gen AI',
+          'Security, authentication and scalability',
+          'Monitoring, logging and optimization',
+        ],
+      },
+      {
         num: '14',
-        title: 'Business Consulting & AI Strategy',
-        description: 'Understand business problems, gather client requirements, design data-driven solutions, evaluate ROI, present strategic recommendations and drive enterprise AI transformation.',
+        title: 'Business Consulting',
+        tools: ['Analytics Frameworks', 'Power BI', 'Python', 'AI Strategy'],
+        topics: [
+          'Business objectives and industry challenges',
+          'Translate problems into AI solutions',
+          'Requirements gathering and solution design',
+          'KPIs and analytical frameworks',
+          'Model interpretation and recommendations',
+          'Business impact and ROI measurement',
+          'Stakeholder communication and presentations',
+          'End-to-end AI implementation and consulting',
+        ],
       },
     ],
+  },
+];
+
+const PROJECT_LIFECYCLE = [
+  'Business Problem',
+  'Data Sourcing',
+  'Cleaning & Modelling',
+  'Statistical Analysis',
+  'ML / GenAI / Agentic AI',
+  'Evaluation',
+  'API & Cloud Deploy',
+  'Monitoring & ROI',
+];
+
+const INDUSTRY_PROJECTS = [
+  {
+    num: '01',
+    cat: 'Analytics & ML',
+    title: 'Banking Credit Risk',
+    desc: 'Loan origination, performance and collection scorecards; risk segments and lending decision support.',
+    tools: ['SQL', 'Python', 'SAS', 'ML', 'Power BI', 'FastAPI'],
+  },
+  {
+    num: '02',
+    cat: 'Analytics & ML',
+    title: 'Insurance Fraud Detection',
+    desc: 'Policy and claim analysis, suspicious claims triage and fraud probability scoring application.',
+    tools: ['Python', 'SQL', 'ML', 'MLOps'],
+  },
+  {
+    num: '03',
+    cat: 'Analytics & ML',
+    title: 'E-Commerce Customer Intelligence',
+    desc: 'Customer segmentation, purchase propensity, recommendations and lifetime value modelling.',
+    tools: ['Python', 'SQL', 'ML', 'Power BI'],
+  },
+  {
+    num: '04',
+    cat: 'Analytics & ML',
+    title: 'Retail Demand Forecasting',
+    desc: 'Sales trend forecasting, store demand prediction, inventory optimization and executive dashboards.',
+    tools: ['Python', 'Time Series', 'SQL', 'Tableau'],
+  },
+  {
+    num: '05',
+    cat: 'Analytics & ML',
+    title: 'Telecom Churn Prediction',
+    desc: 'Subscriber churn prediction, key churn drivers and targeted retention strategy engine.',
+    tools: ['Python', 'XGBoost', 'SQL', 'MLflow'],
+  },
+  {
+    num: '06',
+    cat: 'Analytics & ML',
+    title: 'Healthcare Predictive Analytics',
+    desc: 'Patient risk scoring and hospital resource utilization using anonymized/synthetic datasets.',
+    tools: ['Python', 'SAS', 'ML', 'Power BI'],
+  },
+  {
+    num: '07',
+    cat: 'GenAI & Agentic',
+    title: 'Enterprise Gen AI Assistant',
+    desc: 'Enterprise document retrieval, semantic search and contextual RAG question answering.',
+    tools: ['LLMs', 'RAG', 'LangChain', 'Vector DBs'],
+  },
+  {
+    num: '08',
+    cat: 'GenAI & Agentic',
+    title: 'Agentic AI Automation',
+    desc: 'Multi-step agents accessing data, analyzing, reporting and executing workflows with approvals.',
+    tools: ['LangGraph', 'CrewAI', 'APIs', 'n8n'],
+  },
+  {
+    num: '09',
+    cat: 'Data Eng & Deploy',
+    title: 'Enterprise Data Pipeline',
+    desc: 'Automated cloud ingestion, transformation, quality validation and distributed data processing.',
+    tools: ['PySpark', 'Databricks', 'Airflow', 'Cloud'],
+  },
+  {
+    num: '10',
+    cat: 'Data Eng & Deploy',
+    title: 'AI Deployment Capstone',
+    desc: 'Full lifecycle: requirements, data, models, FastAPI endpoints, cloud deployment and drift monitoring.',
+    tools: ['Python', 'FastAPI', 'Docker', 'Kubernetes', 'MLflow'],
   },
 ];
 
@@ -483,32 +668,28 @@ const LEARNING_OUTCOMES = [
 
 const CAREER_ROLES = [
   'Data Analyst',
-  'Business Intelligence Analyst',
+  'Business Analyst',
   'Data Scientist',
   'Machine Learning Engineer',
-  'Deep Learning Engineer',
   'Generative AI Engineer',
   'Agentic AI Engineer',
-  'MLOps Engineer',
-  'LLMOps Engineer',
   'Data Engineer',
+  'MLOps Engineer',
   'AI Deployment Engineer',
-  'Data Science & AI Consultant',
+  'AI Forward Deployment Engineer',
 ];
 
 const ROLE_SKILL_MAP: Record<string, string[]> = {
   'Data Analyst': ['Data Management', 'Data Analytics', 'Data Visualization', 'Statistical Analysis'],
-  'Business Intelligence Analyst': ['Data Management', 'Data Analytics', 'Data Visualization', 'Business Consulting'],
+  'Business Analyst': ['Data Analytics', 'Data Visualization', 'Business Consulting'],
   'Data Scientist': ['Data Management', 'Statistical Analysis', 'Machine Learning', 'Deep Learning', 'Business Consulting'],
-  'Machine Learning Engineer': ['Data Management', 'Machine Learning', 'Deep Learning', 'Deployment Engineering', 'Data Engineering'],
-  'Deep Learning Engineer': ['Statistical Analysis', 'Machine Learning', 'Deep Learning', 'Deployment Engineering'],
+  'Machine Learning Engineer': ['Data Management', 'Machine Learning', 'Deep Learning', 'Deployment Engineering'],
   'Generative AI Engineer': ['Deep Learning', 'Generative AI', 'Agentic AI', 'Deployment Engineering'],
   'Agentic AI Engineer': ['Generative AI', 'Agentic AI', 'Deployment Engineering', 'Business Consulting'],
-  'MLOps Engineer': ['Machine Learning', 'Deployment Engineering', 'Data Engineering'],
-  'LLMOps Engineer': ['Generative AI', 'Agentic AI', 'Deployment Engineering', 'Data Engineering'],
   'Data Engineer': ['Data Management', 'Data Engineering', 'Deployment Engineering'],
-  'AI Deployment Engineer': ['Machine Learning', 'Generative AI', 'Agentic AI', 'Deployment Engineering', 'Data Engineering'],
-  'Data Science & AI Consultant': ['Data Analytics', 'Data Visualization', 'Machine Learning', 'Generative AI', 'Business Consulting'],
+  'MLOps Engineer': ['Machine Learning', 'Deployment Engineering', 'Data Engineering'],
+  'AI Deployment Engineer': ['Machine Learning', 'Generative AI', 'Deployment Engineering', 'Data Engineering'],
+  'AI Forward Deployment Engineer': ['Generative AI', 'Agentic AI', 'Deployment Engineering', 'Business Consulting'],
 };
 
 const FACULTIES = [
@@ -518,12 +699,11 @@ const FACULTIES = [
     edu: 'MBA in IT & Business Analytics • FPM from IIMB & ISBR',
     img: '/debendra-d-das.png',
     points: [
-      '18+ years of industry experience across Healthcare, Telecom, Retail Markets, and Banking Credit Risk.',
-      'Trained 1,800+ data science professionals across corporate cohorts and individual batches for over a decade.',
-      'Specialist in enterprise DBMS reporting, visualization, automated ML/AI strategy, and business consulting.',
+      '18+ years across Healthcare, Telecom, Retail, and Banking Credit Risk.',
+      'Trained 1,800+ data science professionals across corporate and individual cohorts.',
     ],
-    clientsLabel: 'International Client Experience:',
-    clientsList: 'UHG, Tata, IBM, HP, and HSBC',
+    clientsLabel: 'Client Experience:',
+    clientsList: 'UHG, Tata, IBM, HP & HSBC',
   },
   {
     name: 'Venkat Reddy Konasani',
@@ -531,12 +711,11 @@ const FACULTIES = [
     edu: 'MSc Applied Mathematics • IIT Bombay',
     img: '/venkat.jpeg',
     points: [
-      '12+ years of core Data Science development experience and 6+ years leading nearly 100 corporate batches.',
-      'Published author of "Practical Business Analytics Using SAS" and "Machine Learning & Deep Learning using Python and TensorFlow".',
-      'Deep expertise in Credit Risk Modeling, Market Response Modeling, NLP, and Deep Learning architectures.',
+      '12+ years in Data Science & Deep Learning, leading ~100 corporate batches.',
+      'Published author on Business Analytics (SAS) and ML/Deep Learning (Python & TensorFlow).',
     ],
-    clientsLabel: 'Core Specialization:',
-    clientsList: 'Credit Risk Modeling, Deep Learning, SAS, Python & TensorFlow',
+    clientsLabel: 'Core Focus:',
+    clientsList: 'Credit Risk, Deep Learning, SAS, Python & TensorFlow',
   },
 ];
 
@@ -577,9 +756,87 @@ const STORY_POSTERS: string[] = Array.from({ length: 4 }, (_, idx) =>
   STORY_GROUPS.map((g) => g[idx]),
 ).flat();
 
+const CLASSROOM_PHOTOS = [
+  {
+    src: '/classrooms/bangalore-classroom.jpg',
+    alt: 'Students attending Data Science and AI Deployment classes at DV Analytics Bengaluru',
+    title: 'Bengaluru Campus — Live Classroom Training',
+    tag: 'In-Person & Hybrid',
+  },
+  {
+    src: '/classrooms/bhubaneswar-classroom.jpg',
+    alt: 'Students attending hands-on Data Science and AI sessions at DV Analytics Bhubaneswar',
+    title: 'Bhubaneswar Campus — Hands-On Labs & Projects',
+    tag: 'Mentor-Led Sessions',
+  },
+];
+
+const FAQS_LIST = [
+  {
+    q: 'What is APIDS?',
+    a: 'A comprehensive 6–8 month program covering Data Analytics, Machine Learning, Deep Learning, Generative AI, Agentic AI, Data Engineering, MLOps, LLMOps, and production AI deployment.',
+  },
+  {
+    q: 'What is the duration of the program?',
+    a: '6–8 months including live faculty-led training, hands-on assignments, 10 industry projects, and structured career preparation.',
+  },
+  {
+    q: 'Can freshers and non-IT professionals join?',
+    a: 'Yes. Graduates from engineering, computer science, mathematics, statistics, commerce, management, and other disciplines can join. Programming fundamentals are taught from scratch.',
+  },
+  {
+    q: 'Is prior programming experience mandatory?',
+    a: 'No. Programming fundamentals in SQL, SAS, and Python are included from day one, progressing step by step to advanced AI engineering.',
+  },
+  {
+    q: 'Are both online and offline classes available?',
+    a: 'Yes. Live instructor-led online batches and in-person classroom batches (Bengaluru & Bhubaneswar) are available depending on batch schedules.',
+  },
+  {
+    q: 'Is placement support provided?',
+    a: 'Yes — 100% placement support through resume & portfolio building, technical mock interviews, DV Elite assessments, and job opportunity assistance. Final hiring decisions depend on employers and interview performance.',
+  },
+  {
+    q: 'What tools and technologies will I learn?',
+    a: 'Excel + AI, SQL, SAS, Python, Power BI, Tableau, Scikit-learn, XGBoost, TensorFlow, PyTorch, OpenAI APIs, LangChain, LangGraph, CrewAI, Spark, Databricks, Airflow, FastAPI, Docker, Kubernetes, MLflow, and cloud platforms.',
+  },
+  {
+    q: 'Will I learn Generative AI and Agentic AI?',
+    a: 'Yes — including transformers, LLMs, prompt engineering, embeddings, RAG, vector databases, multi-agent systems, tool calling, and automated workflows.',
+  },
+  {
+    q: 'Will I actually deploy AI models to production?',
+    a: 'Yes — you build REST APIs with FastAPI/Flask, containerize with Docker, orchestrate with Kubernetes, deploy to cloud, and monitor with MLflow and LLMOps.',
+  },
+  {
+    q: 'Will I work on real industry projects?',
+    a: 'Yes — 10 hands-on projects spanning Banking, Insurance, E-Commerce, Retail, Telecom, Healthcare, Enterprise GenAI, Agentic AI, Data Pipelines, and a full AI Deployment Capstone.',
+  },
+  {
+    q: 'How does Data Science differ from AI Deployment Engineering?',
+    a: 'Data Science focuses on insights and predictive models; AI Deployment Engineering integrates, scales, secures, and monitors those models and GenAI apps in live production environments.',
+  },
+  {
+    q: 'What job roles can I pursue after APIDS?',
+    a: 'Data Analyst, Business Analyst, Data Scientist, Machine Learning Engineer, Generative AI Engineer, Agentic AI Engineer, Data Engineer, MLOps Engineer, AI Deployment Engineer, and AI Forward Deployment Engineer.',
+  },
+  {
+    q: 'Can working professionals join?',
+    a: 'Yes. Flexible live batch schedules and recorded session access are structured so working professionals can upskill smoothly alongside full-time jobs.',
+  },
+  {
+    q: 'What salary package can I expect?',
+    a: 'Indicative 2026–27 benchmarks range from ₹8–15 LPA for freshers to ₹20–40+ LPA for 3–5 years of experience and ₹50 LPA–1 Cr+ for senior AI & GenAI engineers, depending on skills and employer criteria.',
+  },
+  {
+    q: 'How can I apply or book free counselling?',
+    a: 'Fill out the quick registration form at the top of this page or call +91 8095 881 188 to speak directly with our admissions & career counselling team.',
+  },
+];
+
 const OFFICES = [
   {
-    city: 'Bengaluru, India',
+    city: 'Bengaluru, Karnataka',
     company: 'DV Data & Analytics Private Limited',
     address: '#52, 3rd Floor, Malleshpalya Maruthinagar, Bengaluru 560075, India',
     phones: [
@@ -589,13 +846,20 @@ const OFFICES = [
     email: 'info@dvanalyticsmds.com',
   },
   {
-    city: 'Bhubaneswar, India',
+    city: 'Bhubaneswar, Odisha',
     company: 'DV Data & Analytics Private Limited',
-    address: 'Plot No A/7, Adjacent to Maharaja Cine Complex, Bhoinagar, Acharya Vihar, Bhubaneswar 751022, India',
+    address: 'Plot No A/7, Adjacent to Maharaja Cine Complex, Bhoinagar, Acharya Vihar, Bhubaneswar 751022',
     phones: [
       { display: '+91 8095 881 188', href: 'tel:+918095881188' },
       { display: '+91 9108 350 033', href: 'tel:+919108350033' },
     ],
+    email: 'info@dvanalyticsmds.com',
+  },
+  {
+    city: 'Cuttack, Odisha',
+    company: 'DV Analytics — Cuttack Center',
+    address: 'CDA Sector 9, Cuttack, Odisha, India',
+    phones: [{ display: '+91 8095 881 188', href: 'tel:+918095881188' }],
     email: 'info@dvanalyticsmds.com',
   },
   {
@@ -621,7 +885,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
 }) => {
   const pageRef = useRef<HTMLDivElement>(null);
 
-  // Registration Form State
+  // Registration Form State (100% Intact CRM Connection)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -645,16 +909,24 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
 
-  // Interactive Experience State
+  // Interactive Progressive-Disclosure State
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isBrochureOpen, setIsBrochureOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeNav, setActiveNav] = useState('about');
-  const [openStageIdx, setOpenStageIdx] = useState(0);
   const [marketTab, setMarketTab] = useState<'salary' | 'shortage' | 'roles'>('salary');
   const marketTabsRef = useRef<HTMLDivElement>(null);
   const [marketGlider, setMarketGlider] = useState({ left: 5, width: 160, ready: false });
-  const [activePhase, setActivePhase] = useState<string>('all');
+  const [selectedBgIdx, setSelectedBgIdx] = useState(0);
+  const [activePhase, setActivePhase] = useState<string>('phase-1');
+  const [openModuleNum, setOpenModuleNum] = useState<string | null>('01');
+  const [projectFilter, setProjectFilter] = useState<string>('featured');
+  const [selectedRole, setSelectedRole] = useState<string | null>('Data Scientist');
+  const [reviewIdx, setReviewIdx] = useState(0);
+  const [reviewPaused, setReviewPaused] = useState(false);
+  const [showAllFaqs, setShowAllFaqs] = useState(false);
+
+  const totalReviews = googleReviewsData.length;
 
   useEffect(() => {
     const updateGlider = () => {
@@ -672,11 +944,6 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
     window.addEventListener('resize', updateGlider);
     return () => window.removeEventListener('resize', updateGlider);
   }, [marketTab]);
-  const [selectedRole, setSelectedRole] = useState<string | null>('Data Scientist');
-  const [reviewIdx, setReviewIdx] = useState(0);
-  const [reviewPaused, setReviewPaused] = useState(false);
-
-  const totalReviews = googleReviewsData.length;
 
   const nextReview = useCallback(() => {
     setReviewIdx((p) => (p + 1) % totalReviews);
@@ -692,7 +959,6 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
     return () => clearInterval(t);
   }, [reviewPaused, nextReview]);
 
-  // Scroll Progress + Active Nav Spy
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -713,14 +979,13 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // GSAP + ScrollTrigger Motion Architecture
+  // GSAP Entrance + Reliable IntersectionObserver Counters
   useEffect(() => {
     if (!pageRef.current) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let counterObserver: IntersectionObserver | null = null;
     const ctx = gsap.context(() => {
-      // Snappy Hero Entrance (~0.6s total)
       const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       heroTl
         .from('.af-hero-kicker', { y: 12, opacity: 0, duration: 0.3 })
@@ -730,28 +995,6 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
         .from('.af-hero-ctas', { y: 10, opacity: 0, duration: 0.3 }, '-=0.2')
         .from('.af-dossier-card', { y: 20, opacity: 0, duration: 0.45 }, 0.08);
 
-      // Manifesto Pull Quote
-      gsap.from('.af-manifesto-quote', {
-        y: 24,
-        opacity: 0,
-        duration: 0.55,
-        ease: 'power3.out',
-        immediateRender: false,
-        scrollTrigger: { trigger: '#about', start: 'top 90%', once: true },
-      });
-
-      // Bento Cards Stagger
-      gsap.from('.af-bento-card', {
-        y: 20,
-        opacity: 0,
-        duration: 0.42,
-        stagger: 0.05,
-        ease: 'power2.out',
-        immediateRender: false,
-        scrollTrigger: { trigger: '.af-bento', start: 'top 92%', once: true },
-      });
-
-      // Reliable IntersectionObserver Counters (immune to dynamic page height changes)
       const counterEls = Array.from(document.querySelectorAll<HTMLElement>('.af-counter'));
       const animateCounter = (el: HTMLElement) => {
         const target = Number(el.dataset.target || '0');
@@ -762,9 +1005,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
         const obj = { val: 0 };
 
         const formatVal = (v: number) => {
-          if (isDecimalTenths) {
-            return `${prefix}${(v / 10).toFixed(1)}${suffix}`;
-          }
+          if (isDecimalTenths) return `${prefix}${(v / 10).toFixed(1)}${suffix}`;
           const n = Math.round(v);
           return `${prefix}${useComma ? n.toLocaleString('en-IN') : n}${suffix}`;
         };
@@ -798,51 +1039,6 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
       } else {
         counterEls.forEach((el) => animateCounter(el));
       }
-
-      // Animated SVG Sparklines
-      document.querySelectorAll<SVGPathElement>('.af-spark-path').forEach((path) => {
-        const len = path.getTotalLength();
-        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-        gsap.to(path, {
-          strokeDashoffset: 0,
-          duration: 1.0,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: path, start: 'top 92%', once: true },
-        });
-      });
-
-      // Sector Cards
-      gsap.from('.af-sector-card', {
-        y: 20,
-        opacity: 0,
-        duration: 0.4,
-        stagger: 0.045,
-        ease: 'power2.out',
-        immediateRender: false,
-        scrollTrigger: { trigger: '.af-sector-grid', start: 'top 92%', once: true },
-      });
-
-      // Who Can Items
-      gsap.from('.af-who-item', {
-        x: 18,
-        opacity: 0,
-        duration: 0.38,
-        stagger: 0.05,
-        ease: 'power2.out',
-        immediateRender: false,
-        scrollTrigger: { trigger: '.af-who-list', start: 'top 92%', once: true },
-      });
-
-      // Faculty Portraits
-      gsap.from('.af-faculty-card', {
-        y: 22,
-        opacity: 0,
-        duration: 0.48,
-        stagger: 0.1,
-        ease: 'power3.out',
-        immediateRender: false,
-        scrollTrigger: { trigger: '.af-faculty-grid', start: 'top 92%', once: true },
-      });
     }, pageRef);
 
     return () => {
@@ -859,6 +1055,19 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
   const visiblePhases = useMemo(
     () => (activePhase === 'all' ? CURRICULUM_PHASES : CURRICULUM_PHASES.filter((p) => p.id === activePhase)),
     [activePhase],
+  );
+
+  const visibleProjects = useMemo(() => {
+    if (projectFilter === 'featured') {
+      return [INDUSTRY_PROJECTS[0], INDUSTRY_PROJECTS[6], INDUSTRY_PROJECTS[7], INDUSTRY_PROJECTS[9]];
+    }
+    if (projectFilter === 'all') return INDUSTRY_PROJECTS;
+    return INDUSTRY_PROJECTS.filter((p) => p.cat === projectFilter);
+  }, [projectFilter]);
+
+  const visibleFaqs = useMemo(
+    () => (showAllFaqs ? FAQS_LIST : FAQS_LIST.slice(0, 5)),
+    [showAllFaqs],
   );
 
   const scrollToForm = () => {
@@ -1019,12 +1228,11 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
   );
 
   const matchedSkills = selectedRole ? ROLE_SKILL_MAP[selectedRole] || [] : [];
+  const activeBg = WHO_BACKGROUNDS[selectedBgIdx];
 
   return (
     <div ref={pageRef} className="af-page">
-      {/* =====================================================================
-          FLOATING DETACHED PILL NAVIGATION
-         ===================================================================== */}
+      {/* FLOATING LIGHT GLASS PILL NAVIGATION */}
       <header className="af-nav-shell">
         <div className="af-nav-pill">
           <a
@@ -1067,7 +1275,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
               className="af-btn af-btn--ghost-dark af-nav-call"
             >
               <DownloadIcon />
-              <span>Brochure</span>
+              <span>Curriculum</span>
             </button>
             <button type="button" onClick={scrollToForm} className="af-btn af-btn--primary af-nav-cta">
               Apply Now →
@@ -1116,7 +1324,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                 }}
               >
                 <DownloadIcon />
-                <span>Brochure</span>
+                <span>Curriculum</span>
               </button>
             </div>
           </div>
@@ -1125,7 +1333,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
 
       <main>
         {/* ===================================================================
-            ACT I — FULL-BLEED OBSIDIAN CINEMATIC HERO + PAPER DOSSIER FORM
+            1. TITLE — HERO + REGISTRATION FORM
            =================================================================== */}
         <section className="af-hero" id="title">
           <div className="af-hero-mesh" aria-hidden="true" />
@@ -1133,36 +1341,32 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
             <path
               className="af-stream-line"
               d="M -40 160 C 200 160, 280 280, 500 260 C 700 240, 820 100, 1080 140 L 1320 170"
-              stroke="rgba(59, 130, 246, 0.32)"
+              stroke="rgba(42, 82, 196, 0.2)"
               strokeWidth="1.5"
             />
             <path
               className="af-stream-line"
               d="M -40 480 C 220 460, 340 340, 580 390 C 800 435, 920 530, 1140 450 L 1320 410"
-              stroke="rgba(255, 87, 34, 0.28)"
+              stroke="rgba(239, 83, 35, 0.18)"
               strokeWidth="1.5"
             />
-            <circle cx="500" cy="260" r="4" fill="#3b82f6" />
-            <circle cx="580" cy="390" r="4" fill="#ff5722" />
-            <circle cx="1080" cy="140" r="4" fill="#3b82f6" />
           </svg>
 
           <div className="af-wrap af-hero-grid">
             <div className="af-hero-copy">
               <span className="af-hero-kicker">
                 <span className="af-live-dot" />
-                DV Analytics • Flagship APIDS Program
+                DV Analytics | Transforming You
               </span>
 
               <h1 className="af-hero-title">
-                Data Science &amp;{' '}
+                Industrial Data Science &amp;{' '}
                 <span className="af-italic">AI Deployment</span>{' '}
-                Program
+                Engineering (APIDS)
               </h1>
 
               <p className="af-hero-sub">
-                End-to-End Learning Roadmap — From Data Foundations to Enterprise AI Deployment
-                &amp; Business Consulting.
+                Master Data Science. Build Intelligent AI Solutions. Deploy Real-World Applications.
               </p>
 
               <div className="af-hero-specs">
@@ -1171,12 +1375,12 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                   <span className="af-hero-spec-val">6–8 Months</span>
                 </div>
                 <div className="af-hero-spec">
-                  <span className="af-hero-spec-label">Format</span>
-                  <span className="af-hero-spec-val">Live Online &amp; Campus</span>
+                  <span className="af-hero-spec-label">Classes</span>
+                  <span className="af-hero-spec-val">Live Online &amp; Offline</span>
                 </div>
                 <div className="af-hero-spec">
-                  <span className="af-hero-spec-label">Depth</span>
-                  <span className="af-hero-spec-val">14 Modules • 4 Phases</span>
+                  <span className="af-hero-spec-label">Practical</span>
+                  <span className="af-hero-spec-val">14 Modules • 10 Projects</span>
                 </div>
                 <div className="af-hero-spec">
                   <span className="af-hero-spec-label">Career</span>
@@ -1191,7 +1395,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                   className="af-btn af-btn--primary"
                 >
                   <DownloadIcon />
-                  <span>Download Brochure</span>
+                  <span>Download Curriculum</span>
                 </button>
                 <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
                   <PhoneIcon />
@@ -1200,13 +1404,14 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
               </div>
 
               <div className="af-hero-proof">
-                <span><strong>16+ Years</strong> Training Excellence</span>
-                <span><strong>10,000+</strong> Learners Enrolled</span>
-                <span><strong>Bengaluru • Bhubaneswar • Dubai</strong></span>
+                <span><strong>16+ Years</strong> Expertise</span>
+                <span><strong>10,000+</strong> Trained</span>
+                <span><strong>300+</strong> Batches</span>
+                <span><strong>India &amp; Dubai</strong></span>
               </div>
             </div>
 
-            {/* Paper-White Application Dossier */}
+            {/* Crisp White Application Dossier (Intact CRM Connection) */}
             <div className="af-dossier-card" id="apids-hero-lead-form">
               {isSubmitted ? (
                 <div className="af-success-box">
@@ -1240,12 +1445,12 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
 
                   <div className="af-dossier-top">
                     <span className="af-dossier-tag">APIDS • Data Science &amp; AI</span>
-                    <span className="af-dossier-code">COHORT ADMISSIONS</span>
+                    <span className="af-dossier-code">FREE COUNSELLING</span>
                   </div>
 
-                  <h2>Register for APIDS</h2>
+                  <h2>Apply / Book Free Counselling</h2>
                   <p className="af-dossier-sub">
-                    Book free counselling or reserve your seat for the upcoming batch.
+                    Reserve your seat or speak with our admissions advisors.
                   </p>
 
                   {formError && <div className="af-err-banner" role="alert">{formError}</div>}
@@ -1343,7 +1548,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                   </div>
 
                   <button type="submit" className="af-btn af-btn--primary af-submit" disabled={isSubmitting}>
-                    {isSubmitting ? 'Submitting Registration...' : 'REGISTER NOW →'}
+                    {isSubmitting ? 'Submitting Registration...' : 'APPLY NOW →'}
                   </button>
 
                   <p className="af-privacy">Your information is strictly confidential. No spam.</p>
@@ -1354,164 +1559,58 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
         </section>
 
         {/* ===================================================================
-            ACT II — ABOUT THE COURSE (WARM PAPER MANIFESTO + 7-STAGE DECK)
+            2. ABOUT THE PROGRAM & KEY HIGHLIGHTS (UNIFIED, ZERO REPETITION)
            =================================================================== */}
         <section className="af-sec-paper" id="about">
           <div className="af-wrap">
-            <span className="af-eyebrow">About The Course</span>
-            <h2 className="af-manifesto-quote">
-              From Raw Data to Business Intelligence. From Predictive Models to{' '}
-              <span className="af-italic">Autonomous AI.</span> From Learning to Enterprise Deployment.
-            </h2>
-
+            <span className="af-eyebrow">About The Program &amp; Key Highlights</span>
             <div className="af-about-spread">
               <div className="af-about-copy">
+                <h2 className="af-sec-title">
+                  Learn Data Science. Build AI.{' '}
+                  <span className="af-italic af-accent-text">Deploy to Production.</span>
+                </h2>
                 <p className="af-about-p">
-                  The <strong>Advanced Program in Industrial Data Science with AI Deployment (APIDS)</strong>{' '}
-                  is engineered to close the gap between classroom notebooks and live enterprise AI.
-                  Instead of stopping at isolated models, you master the entire lifecycle — analytics,
-                  machine learning, Generative AI, Agentic AI, cloud deployment, data engineering, and
-                  business consulting.
+                  APIDS prepares graduates and working professionals for modern AI careers — combining
+                  Data Analytics, Machine Learning, Generative AI, Agentic AI, Data Engineering, and
+                  cloud deployment into one clear program.
                 </p>
 
-                <div className="af-objective-plate">
-                  <span className="af-objective-tag">Program Objective</span>
-                  <p>
-                    To transform graduates and working professionals into industry-ready Data Science
-                    &amp; AI professionals with end-to-end capabilities in data management, advanced
-                    analytics, artificial intelligence, data engineering, production deployment and
-                    strategic business consulting.
-                  </p>
-                </div>
-              </div>
-
-              {/* Interactive 7-Stage Transformation Accordion */}
-              <div className="af-stage-deck" aria-label="7 Core Professional Capabilities">
-                {TRANSFORMATION_STAGES.map((stage, idx) => {
-                  const isOpen = openStageIdx === idx;
-                  return (
-                    <div key={stage.verb} className={`af-stage-row ${isOpen ? 'is-open' : ''}`}>
-                      <button
-                        type="button"
-                        className="af-stage-trigger"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenStageIdx(idx)}
-                      >
-                        <span className="af-stage-left">
-                          <span className="af-stage-num">{stage.num}</span>
-                          <span className="af-stage-verb">{stage.verb}</span>
-                        </span>
-                        <span className="af-stage-phase">{stage.phase}</span>
-                      </button>
-                      {isOpen && <div className="af-stage-body">{stage.detail}</div>}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            ACT III — KEY HIGHLIGHTS (ASYMMETRIC 12-COLUMN BENTO)
-           =================================================================== */}
-        <section className="af-sec-white" id="highlights">
-          <div className="af-wrap">
-            <span className="af-eyebrow">Key Highlights</span>
-            <h2 className="af-sec-title">
-              Engineered for Depth, <span className="af-italic af-accent-text">Built for Hiring.</span>
-            </h2>
-            <p className="af-sec-lead" style={{ color: 'var(--af-ink-muted)' }}>
-              Every component of APIDS is designed around what enterprise AI hiring managers actually evaluate.
-            </p>
-
-            <div className="af-bento">
-              <article className="af-bento-card af-bento-card--hero">
-                <span className="af-bento-num">01 / COMPLETE ARCHITECTURE</span>
-                <div>
-                  <h3>14 Structured Modules Across 4 Career Phases</h3>
-                  <p>
-                    A clear, linear mastery path from Excel + AI, SQL, Power BI, SAS &amp; Python
-                    through ML, Deep Learning, NLP, LLMs, Agentic AI, MLOps, LLMOps, Data Engineering,
-                    and Business Consulting.
-                  </p>
-                </div>
-                <div className="af-bento-phases-bar">
-                  <span className="af-bento-phase-chip">P1 • Foundations</span>
-                  <span className="af-bento-phase-chip">P2 • ML &amp; GenAI</span>
-                  <span className="af-bento-phase-chip">P3 • MLOps &amp; DE</span>
-                  <span className="af-bento-phase-chip">P4 • Consulting</span>
-                </div>
-              </article>
-
-              <article className="af-bento-card af-bento-card--accent">
-                <span className="af-bento-num">02 / CAREER OUTCOMES</span>
-                <div>
-                  <h3>100% Placement Support</h3>
-                  <p>
-                    Structured resume &amp; portfolio reviews, technical mock interviews, assessment
-                    practice, and hiring opportunity coordination.
-                  </p>
-                </div>
                 <button
                   type="button"
                   onClick={scrollToForm}
-                  className="af-btn af-btn--ink"
+                  className="af-btn af-btn--primary"
                   style={{ alignSelf: 'flex-start' }}
                 >
-                  Book Free Counselling →
+                  Book Free Career Counselling →
                 </button>
-              </article>
+              </div>
 
-              <article className="af-bento-card af-bento-card--third">
-                <span className="af-bento-num">03 / FORMAT</span>
-                <div>
-                  <h3>Live Mentor-Led Training</h3>
-                  <p>
-                    Interactive instructor-led sessions available Online and in-person at our
-                    Bengaluru and Bhubaneswar centers.
-                  </p>
-                </div>
-              </article>
-
-              <article className="af-bento-card af-bento-card--third">
-                <span className="af-bento-num">04 / DEPLOYMENT</span>
-                <div>
-                  <h3>Production MLOps &amp; LLMOps</h3>
-                  <p>
-                    Go beyond notebooks — build APIs, RAG systems, Agentic AI workflows, and
-                    monitored cloud deployments.
-                  </p>
-                </div>
-              </article>
-
-              <article className="af-bento-card af-bento-card--third">
-                <span className="af-bento-num">05 / PORTFOLIO</span>
-                <div>
-                  <h3>Real-Time Industry Projects</h3>
-                  <p>
-                    Hands-on case studies across Banking, Insurance, Retail, E-Commerce, Telecom,
-                    and Healthcare with 1-on-1 mentor feedback.
-                  </p>
-                </div>
-              </article>
+              <div className="af-simple-highlights">
+                {SIMPLE_HIGHLIGHTS.map((item) => (
+                  <div key={item.title} className="af-simple-hl-item">
+                    <strong>{item.title}</strong>
+                    <span>{item.desc}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* ===================================================================
-            ACT IV — WHY THIS COURSE (OBSIDIAN MARKET INTELLIGENCE STUDIO)
+            4. CURRENT JOB MARKET & FUTURE DEMAND (QUESS 2026–27 BENCHMARKS)
            =================================================================== */}
         <section className="af-sec-obsidian" id="why-this-course">
           <div className="af-wrap">
-            <span className="af-eyebrow">Why This Course • Market Data</span>
+            <span className="af-eyebrow">Job Market &amp; Future Demand</span>
             <h2 className="af-sec-title">
-              Why Enterprises Pay a Premium for{' '}
-              <span className="af-italic af-accent-text">Deployment-Ready</span> AI Talent
+              Why Enterprises Hire{' '}
+              <span className="af-italic af-accent-text">AI Deployment</span> Engineers
             </h2>
             <p className="af-sec-lead">
-              Building an isolated model is only half the job. Organizations hire professionals who
-              connect data pipelines, AI applications, cloud deployment, and measurable ROI.
+              Hiring is shifting from standalone reporting toward end-to-end AI development,
+              automation, and production deployment.
             </p>
 
             <div className="af-kpi-strip">
@@ -1532,15 +1631,14 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
               ))}
             </div>
 
-            {/* Interactive India 2026-27 Market Data Explorer */}
             <div className="af-market-explorer">
               <div className="af-market-head">
                 <div>
-                  <h3 style={{ fontSize: '1.22rem', fontWeight: 800 }}>
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>
                     India AI &amp; Data Science Benchmarks (2026–27)
                   </h3>
                   <p style={{ fontSize: '0.86rem', color: 'var(--af-ink-muted)', marginTop: '2px' }}>
-                    Explore salary progression, reported AI skill shortages, and role-wise CTC bands.
+                    Switch tabs to inspect salary progression, skill shortages, and role-wise CTC.
                   </p>
                 </div>
 
@@ -1689,77 +1787,72 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                 </div>
               )}
             </div>
-
-            <div className="af-sector-grid">
-              {INDUSTRY_SECTORS.map((item) => (
-                <article key={item.sector} className="af-sector-card">
-                  <img src={item.img} alt={`${item.sector} — ${item.title}`} loading="lazy" />
-                  <div className="af-sector-content">
-                    <span className="af-sector-tag">{item.sector}</span>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 
         {/* ===================================================================
-            ACT V — LEARNING PATH (ISOMETRIC INTERACTIVE FLOWCHART)
+            5. LEARNING PATH (VISUAL ISOMETRIC FLOWCHART)
            =================================================================== */}
         <div className="af-roadmap-plate" id="learning-path">
           <CourseRoadmapFlowchart course="apids" showDetailCards={false} />
         </div>
 
         {/* ===================================================================
-            ACT VI — WHO CAN JOIN (EDITORIAL SPLIT)
+            6. WHO CAN JOIN (INTERACTIVE 10-BACKGROUND PICKER — ZERO WALL)
            =================================================================== */}
         <section className="af-sec-paper" id="who-can">
           <div className="af-wrap af-who-grid">
             <div className="af-who-sticky">
               <span className="af-eyebrow">Who Can Join</span>
               <h2 className="af-sec-title">
-                Any Graduate Can <span className="af-italic af-accent-text">Engineer AI.</span>
+                Built for Freshers &amp;{' '}
+                <span className="af-italic af-accent-text">Working Professionals.</span>
               </h2>
-              <p className="af-sec-lead" style={{ color: 'var(--af-ink-muted)', marginTop: 0 }}>
-                Our foundation-first pedagogy starts from data basics and builds step by step into
-                enterprise AI deployment. Prior coding experience is helpful, not mandatory.
+              <p className="af-sec-lead" style={{ marginTop: 0 }}>
+                Select your current background to see your career transformation path with APIDS.
               </p>
-
-              <div className="af-degrees-wrap">
-                {ELIGIBLE_DEGREES.map((d) => (
-                  <span key={d} className="af-degree-chip">{d}</span>
-                ))}
-              </div>
             </div>
 
-            <div className="af-who-list">
-              {WHO_PERSONAS.map((p) => (
-                <article key={p.num} className="af-who-item">
-                  <span className="af-who-num">{p.num}</span>
-                  <div>
-                    <h3>{p.title}</h3>
-                    <p>{p.desc}</p>
-                  </div>
-                </article>
-              ))}
+            <div className="af-bg-picker-wrap">
+              <div className="af-bg-pills" role="tablist" aria-label="Select your background">
+                {WHO_BACKGROUNDS.map((item, idx) => (
+                  <button
+                    key={item.short}
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedBgIdx === idx}
+                    className={`af-bg-pill ${selectedBgIdx === idx ? 'is-active' : ''}`}
+                    onClick={() => setSelectedBgIdx(idx)}
+                  >
+                    {item.short}
+                  </button>
+                ))}
+              </div>
+
+              <div key={activeBg.short} className="af-bg-outcome-card">
+                <span className="af-bg-outcome-kicker">Your Career Transformation</span>
+                <div className="af-bg-outcome-arrow">
+                  <span>{activeBg.background}</span>
+                  <span style={{ color: 'var(--af-accent)' }}>→</span>
+                  <span style={{ color: 'var(--af-accent-hover)' }}>{activeBg.outcome}</span>
+                </div>
+                <p style={{ fontSize: '0.93rem', color: 'var(--af-ink-body)' }}>{activeBg.note}</p>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ===================================================================
-            ACT VII — CURRICULUM (OBSIDIAN SPLIT-SCREEN 4-PHASE STUDIO)
+            7. DETAILED COURSE CURRICULUM (14 EXPANDABLE MODULES — ZERO OVERWHELM)
            =================================================================== */}
         <section className="af-sec-obsidian" id="curriculum">
           <div className="af-wrap">
-            <span className="af-eyebrow">Curriculum • 4 Phases • 14 Modules</span>
+            <span className="af-eyebrow">Detailed Course Curriculum</span>
             <h2 className="af-sec-title">
-              End-to-End 14-Module <span className="af-italic af-accent-text">Syllabus</span>
+              14 Structured Modules. <span className="af-italic af-accent-text">Click Any Module to Inspect.</span>
             </h2>
             <p className="af-sec-lead">
-              Filter by phase or explore the complete 14-module progression from Excel &amp; SQL to
-              Agentic AI, MLOps, LLMOps, Data Engineering, and Business Consulting.
+              Filter by phase or tap any module row to view its exact syllabus topics and tools.
             </p>
 
             <div className="af-curr-layout">
@@ -1771,7 +1864,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                   className={`af-phase-nav-btn ${activePhase === 'all' ? 'is-active' : ''}`}
                   onClick={() => setActivePhase('all')}
                 >
-                  <span className="af-phase-nav-tag">COMPLETE ROADMAP</span>
+                  <span className="af-phase-nav-tag">COMPLETE SYLLABUS</span>
                   <span className="af-phase-nav-title">All 14 Modules</span>
                 </button>
                 {CURRICULUM_PHASES.map((phase) => (
@@ -1783,7 +1876,9 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                     className={`af-phase-nav-btn ${activePhase === phase.id ? 'is-active' : ''}`}
                     onClick={() => setActivePhase(phase.id)}
                   >
-                    <span className="af-phase-nav-tag">{phase.tag} • {phase.modules.length} {phase.modules.length === 1 ? 'MODULE' : 'MODULES'}</span>
+                    <span className="af-phase-nav-tag">
+                      {phase.tag} • {phase.modules.length} MODULES
+                    </span>
                     <span className="af-phase-nav-title">{phase.shortLabel}</span>
                   </button>
                 ))}
@@ -1804,13 +1899,40 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                     </div>
 
                     <div>
-                      {phase.modules.map((m) => (
-                        <article key={m.num} className="af-mod-row">
-                          <span className="af-mod-num">{m.num}</span>
-                          <h4 className="af-mod-title">{m.title}</h4>
-                          <p className="af-mod-desc">{m.description}</p>
-                        </article>
-                      ))}
+                      {phase.modules.map((m) => {
+                        const isOpen = openModuleNum === m.num;
+                        return (
+                          <article key={m.num} className={`af-mod-row ${isOpen ? 'is-open' : ''}`}>
+                            <button
+                              type="button"
+                              className="af-mod-trigger"
+                              aria-expanded={isOpen}
+                              onClick={() => setOpenModuleNum(isOpen ? null : m.num)}
+                            >
+                              <span className="af-mod-num">{m.num}</span>
+                              <div className="af-mod-head-main">
+                                <h3 className="af-mod-title">{m.title}</h3>
+                                <div className="af-mod-tools">
+                                  {m.tools.map((t) => (
+                                    <span key={t} className="af-mod-tool-chip">{t}</span>
+                                  ))}
+                                </div>
+                              </div>
+                              <span className="af-mod-toggle" aria-hidden="true">
+                                {isOpen ? '−' : '+'}
+                              </span>
+                            </button>
+
+                            {isOpen && (
+                              <ul className="af-mod-topics">
+                                {m.topics.map((topic) => (
+                                  <li key={topic}>{topic}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </article>
+                        );
+                      })}
                     </div>
                   </div>
                 ))}
@@ -1819,10 +1941,8 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
 
             <div className="af-curr-note-bar">
               <p>
-                <strong>Curriculum design note:</strong> The 14 modules
-                retain our original sequence and are organized into four learning phases. Foundational
-                data engineering concepts can also be introduced before MLOps and LLMOps to support
-                practical deployment.
+                <strong>Want the complete printable syllabus?</strong> Download the detailed APIDS
+                curriculum PDF with week-by-week breakdown, tools, and project specifications.
               </p>
               <button
                 type="button"
@@ -1830,23 +1950,95 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                 className="af-btn af-btn--primary"
               >
                 <DownloadIcon />
-                <span>Download Detailed Brochure</span>
+                <span>Download Detailed Curriculum</span>
               </button>
             </div>
           </div>
         </section>
 
         {/* ===================================================================
-            ACT VIII — LEARNING OUTCOMES (INTERACTIVE ROLE-TO-SKILL MATRIX)
+            8. 10 HANDS-ON INDUSTRY PROJECTS (FILTERABLE + LIFECYCLE STRIP)
+           =================================================================== */}
+        <section className="af-sec-white" id="projects">
+          <div className="af-wrap">
+            <span className="af-eyebrow">Hands-On Industry Projects</span>
+            <h2 className="af-sec-title">
+              10 End-to-End <span className="af-italic af-accent-text">Production Projects.</span>
+            </h2>
+
+            <div className="af-lifecycle-strip" aria-label="Project lifecycle">
+              {PROJECT_LIFECYCLE.map((step, i) => (
+                <React.Fragment key={step}>
+                  <span className="af-lifecycle-step">{step}</span>
+                  {i < PROJECT_LIFECYCLE.length - 1 && (
+                    <span className="af-lifecycle-sep" aria-hidden="true">→</span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+
+            <div className="af-bg-pills" role="tablist" aria-label="Filter industry projects">
+              {[
+                { id: 'featured', label: 'Featured (4)' },
+                { id: 'all', label: 'All 10 Projects' },
+                { id: 'Analytics & ML', label: 'Analytics & ML (6)' },
+                { id: 'GenAI & Agentic', label: 'GenAI & Agentic (2)' },
+                { id: 'Data Eng & Deploy', label: 'Data Eng & Cloud (2)' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={projectFilter === tab.id}
+                  className={`af-bg-pill ${projectFilter === tab.id ? 'is-active' : ''}`}
+                  onClick={() => setProjectFilter(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="af-projects-grid">
+              {visibleProjects.map((proj) => (
+                <article key={proj.num} className="af-project-card">
+                  <div className="af-project-top">
+                    <span className="af-project-num">PROJECT {proj.num}</span>
+                    <span className="af-project-cat">{proj.cat}</span>
+                  </div>
+                  <h3>{proj.title}</h3>
+                  <p>{proj.desc}</p>
+                  <div className="af-mod-tools">
+                    {proj.tools.map((t) => (
+                      <span key={t} className="af-mod-tool-chip">{t}</span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="af-curr-note-bar" style={{ marginTop: '24px' }}>
+              <p>
+                <strong>See how our students build &amp; deploy live projects.</strong> Attend a free
+                interactive demo class with our lead faculty.
+              </p>
+              <button type="button" onClick={scrollToForm} className="af-btn af-btn--primary">
+                Attend Free Demo Class →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            9. LEARNING OUTCOMES & CAREER OPPORTUNITIES (ROLE-TO-SKILL MATCHER)
            =================================================================== */}
         <section className="af-sec-paper" id="outcomes">
           <div className="af-wrap">
-            <span className="af-eyebrow">Learning Outcomes &amp; Career Paths</span>
+            <span className="af-eyebrow">Learning Outcomes &amp; Career Roles</span>
             <h2 className="af-sec-title">
-              11 Core Competencies. <span className="af-italic af-accent-text">12 High-Growth Roles.</span>
+              11 Core Competencies. <span className="af-italic af-accent-text">10 Target AI Roles.</span>
             </h2>
-            <p className="af-sec-lead" style={{ color: 'var(--af-ink-muted)' }}>
-              Select any target career role on the right to see the exact competencies APIDS equips you with.
+            <p className="af-sec-lead">
+              Click any target role to highlight the exact competencies APIDS builds for that career.
             </p>
 
             <div className="af-outcomes-grid">
@@ -1890,7 +2082,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
               <div className="af-roles-box">
                 <div>
                   <span className="af-eyebrow" style={{ marginBottom: '6px' }}>Interactive Role Matcher</span>
-                  <h3 style={{ fontSize: '1.3rem', fontWeight: 800 }}>Career Opportunities</h3>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800 }}>Career Opportunities</h3>
                 </div>
 
                 <div className="af-roles-grid">
@@ -1907,8 +2099,8 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                   ))}
                 </div>
 
-                <button type="button" onClick={scrollToForm} className="af-btn af-btn--ink" style={{ width: '100%' }}>
-                  Get Personalized Career Roadmap →
+                <button type="button" onClick={scrollToForm} className="af-btn af-btn--primary" style={{ width: '100%' }}>
+                  Talk to Career Experts →
                 </button>
               </div>
             </div>
@@ -1916,17 +2108,17 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
         </section>
 
         {/* ===================================================================
-            ACT IX — KNOW YOUR FACULTIES
+            10. KNOW YOUR FACULTIES
            =================================================================== */}
         <section className="af-sec-white" id="faculty">
           <div className="af-wrap">
-            <span className="af-eyebrow">Know Your Faculties</span>
+            <span className="af-eyebrow">Our Faculties</span>
             <h2 className="af-sec-title">
               Mentored by <span className="af-italic af-accent-text">Industry Veterans.</span>
             </h2>
-            <p className="af-sec-lead" style={{ color: 'var(--af-ink-muted)' }}>
-              Learn directly from founders, published authors, and enterprise AI practitioners with
-              decades of corporate consulting and delivery leadership.
+            <p className="af-sec-lead">
+              Learn from practicing Data Scientists, AI Engineers, founders, and academic leaders
+              through live demonstrations and real case studies.
             </p>
 
             <div className="af-faculty-grid">
@@ -1953,19 +2145,19 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
             </div>
 
             <div className="af-mentors-callout">
-              <strong>Specialized GenAI &amp; Agentic AI Mentors:</strong> Alongside our founding
-              faculty, Generative AI, Agentic AI, and Cloud Deployment modules are supported by
-              senior industry practitioners (including ex-Google and enterprise AI leaders).
+              <strong>Specialized AI &amp; Cloud Mentors:</strong> Generative AI, Agentic AI, Data
+              Engineering, and MLOps modules are further supported by senior enterprise AI
+              practitioners.
             </div>
           </div>
         </section>
 
         {/* ===================================================================
-            ACT X — OUR SUCCESS (OBSIDIAN PROOF WALL)
+            11. WHY DV ANALYTICS, SUCCESS @ DV, HIRING PARTNERS & PLACEMENT STORIES
            =================================================================== */}
         <section className="af-sec-obsidian" id="success">
           <div className="af-wrap">
-            <span className="af-eyebrow">Our Success</span>
+            <span className="af-eyebrow">Why DV Analytics • Our Success</span>
             <h2 className="af-sec-title">
               Proven Track Record &amp; <span className="af-italic af-accent-text">Verified Placements</span>
             </h2>
@@ -1973,19 +2165,19 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
             <div className="af-legacy-strip">
               <div className="af-legacy-cell">
                 <strong className="af-counter" data-target="16" data-suffix="+ Years">16+ Years</strong>
-                <span>Training Legacy</span>
+                <span>Expertise</span>
               </div>
               <div className="af-legacy-cell">
                 <strong className="af-counter" data-target="10000" data-comma="true" data-suffix="+">10,000+</strong>
-                <span>Learners Enrolled</span>
+                <span>Learners Trained</span>
               </div>
               <div className="af-legacy-cell">
-                <strong className="af-counter" data-target="1800" data-comma="true" data-suffix="+">1,800+</strong>
-                <span>Professionals Trained</span>
+                <strong className="af-counter" data-target="300" data-suffix="+">300+</strong>
+                <span>Batches Delivered</span>
               </div>
               <div className="af-legacy-cell">
-                <strong>Global MNCs</strong>
-                <span>Alumni Network</span>
+                <strong className="af-counter" data-target="250" data-suffix="+">250+</strong>
+                <span>Corporate Partners</span>
               </div>
             </div>
 
@@ -2034,7 +2226,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
         </section>
 
         {/* ===================================================================
-            ACT XI — STUDENTS FEEDBACK
+            12. STUDENTS FEEDBACK (VERIFIED GOOGLE REVIEWS)
            =================================================================== */}
         <section
           className="af-sec-paper"
@@ -2045,7 +2237,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
           <div className="af-wrap">
             <div className="af-reviews-head">
               <div>
-                <span className="af-eyebrow">Students Feedback</span>
+                <span className="af-eyebrow">Student Feedback</span>
                 <h2 className="af-sec-title">
                   Verified <span className="af-italic af-accent-text">Google Reviews</span>
                 </h2>
@@ -2064,7 +2256,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                   rel="noreferrer"
                   className="af-btn af-btn--outline-light"
                 >
-                  All Google Reviews ↗
+                  Read Student Reviews ↗
                 </a>
               </div>
             </div>
@@ -2094,140 +2286,94 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
         </section>
 
         {/* ===================================================================
-            ACT XII — FAQs (2-COLUMN ARCHITECTURAL SPLIT)
+            13. CLASS PICTURES & LEARNING EXPERIENCE (HOMEPAGE CLASSROOM PHOTOS)
            =================================================================== */}
-        <section className="af-sec-white" id="faqs">
+        <section className="af-sec-white" id="classrooms">
+          <div className="af-wrap">
+            <span className="af-eyebrow">Learning Experience</span>
+            <h2 className="af-sec-title">
+              Inside Our <span className="af-italic af-accent-text">Classrooms.</span>
+            </h2>
+            <p className="af-sec-lead">
+              Experience practical, interactive, and mentor-led training across our campuses and live online cohorts.
+            </p>
+
+            <div className="af-classroom-grid">
+              {CLASSROOM_PHOTOS.map((photo) => (
+                <figure key={photo.src} className="af-classroom-card" style={{ margin: 0 }}>
+                  <img src={photo.src} alt={photo.alt} loading="lazy" />
+                  <figcaption className="af-classroom-cap">
+                    <strong>{photo.title}</strong>
+                    <span>{photo.tag}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            14. FREQUENTLY ASKED QUESTIONS (COMPACT 6 + EXPAND ALL 15)
+           =================================================================== */}
+        <section className="af-sec-paper" id="faqs">
           <div className="af-wrap af-faq-layout">
             <div className="af-faq-aside">
-              <span className="af-eyebrow">FAQs</span>
+              <span className="af-eyebrow">Frequently Asked Questions</span>
               <h2 className="af-sec-title">
                 Questions, <span className="af-italic af-accent-text">Answered Clearly.</span>
               </h2>
-              <p className="af-sec-lead" style={{ color: 'var(--af-ink-muted)', marginTop: 0 }}>
-                Straightforward answers on prerequisites, coding expectations, duration, and placement support.
+              <p className="af-sec-lead" style={{ marginTop: 0 }}>
+                Straightforward answers on curriculum, prerequisites, projects, and placement support.
               </p>
 
-              <div className="af-faq-call-card">
-                <strong style={{ fontSize: '1rem' }}>Still deciding between Data Analytics and APIDS?</strong>
+              <div className="af-faq-call-card" style={{ background: '#ffffff' }}>
+                <strong style={{ fontSize: '1rem' }}>Need a quick career fit check?</strong>
                 <p style={{ fontSize: '0.89rem', color: 'var(--af-ink-muted)' }}>
-                  Speak directly with an academic counsellor for a 10-minute career fit check.
+                  Speak directly with a DV Analytics academic counsellor.
                 </p>
-                <a href={PHONE_HREF} className="af-btn af-btn--ink" style={{ alignSelf: 'flex-start' }}>
+                <a href={PHONE_HREF} className="af-btn af-btn--primary" style={{ alignSelf: 'flex-start' }}>
                   <PhoneIcon />
                   <span>Call {PHONE_DISPLAY}</span>
                 </a>
               </div>
             </div>
 
-            <div className="af-faq-list">
-              <details className="af-faq-item" open>
-                <summary>1. Data Science vs Data Analytics: Which career is better, and why?</summary>
-                <div className="af-faq-body">
-                  <p>
-                    Both are valuable careers. The right path depends on whether you prefer business
-                    reporting or building and deploying predictive AI systems.
-                  </p>
-                  <div className="af-faq-table-wrap">
-                    <table className="af-faq-table">
-                      <thead>
-                        <tr>
-                          <th>Area</th>
-                          <th>Data Analytics</th>
-                          <th>Data Science &amp; AI Deployment (APIDS)</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td><strong>Main focus</strong></td>
-                          <td>Analyze data &amp; explain business performance</td>
-                          <td>Build predictive models &amp; deploy AI solutions</td>
-                        </tr>
-                        <tr>
-                          <td><strong>Typical work</strong></td>
-                          <td>Reports, dashboards, KPI tracking</td>
-                          <td>Prediction, GenAI/Agentic apps, MLOps &amp; LLMOps</td>
-                        </tr>
-                        <tr>
-                          <td><strong>Core skills</strong></td>
-                          <td>SQL, Excel, Power BI/Tableau, statistics</td>
-                          <td>Python, SQL, ML, DL, LLMs, Agentic AI, MLOps &amp; DE</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </details>
+            <div>
+              <div className="af-faq-list">
+                {visibleFaqs.map((faq, idx) => (
+                  <details key={faq.q} className="af-faq-item" open={idx === 0}>
+                    <summary>
+                      <span>{idx + 1}. {faq.q}</span>
+                    </summary>
+                    <div className="af-faq-body">{faq.a}</div>
+                  </details>
+                ))}
+              </div>
 
-              <details className="af-faq-item">
-                <summary>2. Can I join APIDS as a non-technical graduate?</summary>
-                <div className="af-faq-body">
-                  Yes. Graduates from commerce, management, arts, science, and engineering backgrounds
-                  can start from the foundations and progress systematically to deployment.
-                </div>
-              </details>
-
-              <details className="af-faq-item">
-                <summary>3. How much coding is required?</summary>
-                <div className="af-faq-body">
-                  Coding is taught step by step — SQL, Python, APIs, and deployment workflows. You do
-                  not need to arrive as a programmer, but consistent weekly practice is essential.
-                </div>
-              </details>
-
-              <details className="af-faq-item">
-                <summary>4. Is advanced mathematics required before joining?</summary>
-                <div className="af-faq-body">
-                  No. Practical probability, statistics, hypothesis testing, and applied linear algebra
-                  are built cleanly during the program.
-                </div>
-              </details>
-
-              <details className="af-faq-item">
-                <summary>5. How long does the program take to complete?</summary>
-                <div className="af-faq-body">
-                  APIDS runs for 6–8 months of structured mentor-led training, with a recommended
-                  10–15 hours per week of personal practice and project work.
-                </div>
-              </details>
-
-              <details className="af-faq-item">
-                <summary>6. What does 100% placement support include?</summary>
-                <div className="af-faq-body">
-                  Structured placement support under written enrollment terms — resume &amp; portfolio
-                  reviews, mock interviews, assessment practice, and hiring coordination. Hiring
-                  decisions depend on employers and individual interview performance.
-                </div>
-              </details>
-
-              <details className="af-faq-item">
-                <summary>7. What salary package can I expect?</summary>
-                <div className="af-faq-body">
-                  Packages up to ₹40 LPA are achievable depending on individual technical mastery,
-                  prior domain experience, project quality, and employer criteria.
-                </div>
-              </details>
-
-              <details className="af-faq-item">
-                <summary>8. What laptop configuration is recommended?</summary>
-                <div className="af-faq-body">
-                  A laptop with 16 GB RAM and SSD storage (Windows, macOS, or Linux) is recommended,
-                  while cloud notebooks and browser-based coding tools are also supported.
-                </div>
-              </details>
+              {FAQS_LIST.length > 6 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllFaqs((prev) => !prev)}
+                  className="af-btn af-btn--outline-light af-faq-more-btn"
+                >
+                  {showAllFaqs ? 'Show Fewer Questions' : `View All ${FAQS_LIST.length} Questions →`}
+                </button>
+              )}
             </div>
           </div>
         </section>
 
         {/* ===================================================================
-            ACT XIII — CLOSING APPLICATION ATELIER & GLOBAL CENTERS
+            15. CONTACT DETAILS & CLOSING APPLICATION CTA
            =================================================================== */}
         <section className="af-sec-obsidian" id="contact">
           <div className="af-wrap">
             <div className="af-closing-banner">
               <div>
-                <span className="af-eyebrow">Admissions &amp; Counselling</span>
+                <span className="af-eyebrow">DV Analytics – Transforming You</span>
                 <h2 className="af-closing-title">
-                  Start Building <span className="af-italic af-accent-text">Production AI.</span>
+                  Don&apos;t Just Learn Data Science.{' '}
+                  <span className="af-italic af-accent-text">Build &amp; Deploy</span> the Future of AI.
                 </h2>
               </div>
 
@@ -2242,10 +2388,10 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                   className="af-btn af-btn--ghost-dark"
                 >
                   <DownloadIcon />
-                  <span>Download Brochure</span>
+                  <span>Download Curriculum</span>
                 </button>
                 <button type="button" onClick={scrollToForm} className="af-btn af-btn--primary">
-                  Apply for APIDS →
+                  Apply for Upcoming Batch →
                 </button>
               </div>
             </div>
@@ -2275,8 +2421,8 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
 
       <footer className="af-footer">
         <div className="af-wrap">
-          © {new Date().getFullYear()} DV Analytics. All rights reserved. Data Science &amp; AI
-          Deployment Program (APIDS).
+          © {new Date().getFullYear()} DV Analytics. All rights reserved. Advanced Program in Industrial
+          Data Science with AI Deployment Engineering (APIDS).
         </div>
       </footer>
 
@@ -2289,7 +2435,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
           </a>
           <button type="button" className="af-btn af-btn--ghost-dark" onClick={() => setIsBrochureOpen(true)}>
             <DownloadIcon />
-            <span>Brochure</span>
+            <span>Curriculum</span>
           </button>
           <button type="button" className="af-btn af-btn--primary" onClick={scrollToForm}>
             Apply Now →
