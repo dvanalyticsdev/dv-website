@@ -53,6 +53,20 @@ const FACULTY_MEMBERS: FacultyMember[] = [
     footerValue: 'Advanced Excel, SQL, Python, Tableau & Machine Learning',
     homeOnly: true,
   },
+  {
+    name: 'Dr. Suresh D. R.',
+    role: 'Senior Data Science & AI Trainer | Industry Expert | Career Advisor & Mentor',
+    qualifications: "Master's degree and PhD in Artificial Intelligence from premier Indian institutes",
+    image: '/dr-suresh-dr.jpg',
+    bullets: [
+      '8+ years of industry experience as a Data Science and AI professional.',
+      'He has contributed to large-scale AI initiatives at leading global technology companies and mentored hundreds of learners.',
+      'As a strategic advisor and student mentor, he is passionate about shaping Indian talent through industry-oriented training, career guidance, and practical AI deployment skills to seize emerging global AI job opportunities.',
+    ],
+    footerLabel: 'Core Expertise:',
+    footerValue: 'Python, SQL, Machine Learning, Deep Learning, Generative AI, Agentic AI, MLOps, LLM Deployment, AI System Design, and Forward Deployment Engineering',
+    homeOnly: true,
+  },
 ];
 
 interface FacultyVeteransSectionProps {
