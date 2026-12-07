@@ -14,7 +14,6 @@ import { HomeLearningRoadmap } from './components/HomeLearningRoadmap';
 import { InsideClassroomsSection } from './components/InsideClassroomsSection';
 import { FacultyVeteransSection } from './components/FacultyVeteransSection';
 import { LearningPathExplorer } from './components/LearningPathExplorer';
-import { HeroMobileContent } from './components/HeroMobileContent';
 import { getPageFromPath, seoLandingPageRedirects } from './utils/routes';
 import { applySeoForPage, routePathByPageId } from './utils/seo';
 import { initAnalytics, trackEvent, trackPageView, ensureGoogleTagLoaded } from './utils/analytics';
@@ -58,6 +57,19 @@ const heroPosterImages = [
 
 const paymentPageUrl = 'https://dvpayment.page.gd/';
 const unknownRouteStorageKey = 'dv_unknown_route_redirect';
+
+// Keep floating contact actions clear of the introduction while it is being read.
+function observeHomeIntro(element: HTMLDivElement | null) {
+  if (!element) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('home-intro-visible', entry.isIntersecting);
+  });
+  observer.observe(element);
+  return () => {
+    observer.disconnect();
+    document.body.classList.remove('home-intro-visible');
+  };
+}
 
 const normalizedBrowserPath = () => window.location.pathname.replace(/\/+$/, '') || '/';
 
@@ -433,14 +445,10 @@ function App() {
       <div className="page-wrapper container">
         <section className="content-section" data-section="hero">
           <div className="hero-split">
-            <div className="hero-mobile-poster-frame">
-              <HeroMobileContent />
-            </div>
-
-            <div className="hero-left">
+            <div className="hero-left home-intro" ref={observeHomeIntro}>
               <div className="hero-desktop-heading-group">
                 <h1 className="hero-heading-accent hero-front-page-heading hero-desktop-heading">
-                  <span>DATA SCIENCE, DATA ANALYTICS &amp; AI</span>
+                  <span>DATA SCIENCE, DATA ANALYTICS &amp; AI</span>{' '}
                   <span>DEPLOYMENT ENGINEERING</span>
                 </h1>
                 <h2 className="hero-desktop-subtitle">
@@ -452,9 +460,6 @@ function App() {
               </div>
 
               <div className="hero-desc hero-copy-block">
-                <p className="hero-heading-accent hero-front-page-heading hero-mobile-heading">
-                  DATA SCIENCE, DATA ANALYTICS &amp; AI DEPLOYMENT ENGINEERING
-                </p>
                 <h2 className="hero-copy-title">Our Program</h2>
                 <ul className="hero-expertise-list">
                   <li>Advanced Program in Industrial Data Science &amp; AI Deployment Engineering (APIDS)</li>

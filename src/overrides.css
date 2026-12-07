@@ -3644,7 +3644,6 @@ button {
 }
 
 @media (max-width: 768px) {
-  .content-section[data-section="hero"] .hero-left,
   .content-section[data-section="hero"] .hero-right {
     display: none !important;
   }
@@ -6700,3 +6699,81 @@ button {
 }
 
 
+
+@media (max-width: 768px) {
+  .content-section[data-section="hero"]:has(.home-intro) {
+    /* The page container already supplies a 1rem gutter. */
+    padding-inline: clamp(0px, calc(4.6vw - 1rem), 4px) !important;
+  }
+
+  .hero-split .home-intro {
+    display: block !important;
+    width: 100%;
+    padding: 1rem 0 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #051f40;
+    text-align: left;
+  }
+
+  .home-intro .hero-desktop-heading {
+    display: block;
+    margin: 0 0 0.75rem !important;
+    font-size: clamp(1.8rem, 7.6vw, 2.6rem) !important;
+    line-height: 1.08 !important;
+    color: inherit !important;
+    text-wrap: wrap;
+  }
+
+  .home-intro .hero-desktop-subtitle {
+    display: block;
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    font-weight: 800;
+  }
+
+  .home-intro .hero-program-summary {
+    margin: 0;
+    color: #334155;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .home-intro .hero-copy-block,
+  .home-intro .hero-desc .hero-audience-text {
+    color: #051f40 !important;
+  }
+
+  .home-intro .hero-expertise-list {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc outside;
+    line-height: 1.5;
+  }
+
+  .home-intro .hero-expertise-list li {
+    display: list-item;
+    padding: 0;
+  }
+
+  .home-intro .hero-expertise-list li::marker {
+    color: #ef5323;
+  }
+
+  .home-intro .hero-expertise-list li::after,
+  .home-intro .hero-cta-actions,
+  .home-intro .hero-sample-trust-stack {
+    display: none;
+  }
+
+  .home-intro .hero-audience-text span {
+    display: block;
+    line-height: 1.6;
+  }
+
+  .home-intro-visible :is(.mobile-floating-contact-actions, .mobile-bottom-dock, .get-call-btn-trigger) {
+    visibility: hidden;
+  }
+}
