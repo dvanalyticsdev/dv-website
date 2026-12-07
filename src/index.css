@@ -7692,6 +7692,18 @@ a {
   justify-content: center;
 }
 
+@media (max-width: 768px) {
+  .enroll-hero,
+  .enroll-info-pane {
+    display: none;
+  }
+
+  .enroll-content-section {
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+  }
+}
+
 /* ================================================
    Page Transitions & Scroll Reveals
    ================================================ */

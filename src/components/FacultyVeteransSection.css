@@ -65,11 +65,11 @@
 }
 
 .faculty-vet-heading-accent {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 500;
+  font-family: var(--font-family-heading, inherit);
+  font-style: normal;
+  font-weight: 900;
   color: #ef5323;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 
 .faculty-vet-intro {
