@@ -1,3 +1,4 @@
+import { apidaPhases } from '../../data/apidaPhases';
 import React from 'react';
 import './ApidaLearningRoadmap.css';
 
@@ -8,13 +9,6 @@ interface ApidaRoadmapModule {
   icon: React.ReactNode;
 }
 
-interface ApidaRoadmapPhase {
-  phaseNum: number;
-  name: string;
-  tone: 'blue' | 'indigo' | 'violet' | 'cyan' | 'purple' | 'orange' | 'emerald';
-  milestone?: string;
-  modules: ApidaRoadmapModule[];
-}
 
 const OpenAILogo = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="alr-svg alr-svg--openai">
@@ -31,22 +25,6 @@ const SqlSvg = () => (
   </svg>
 );
 
-const PythonSvg = () => (
-  <svg viewBox="5 5 100 100" className="alr-svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="alrPyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#387EB8" />
-        <stop offset="100%" stopColor="#366994" />
-      </linearGradient>
-      <linearGradient id="alrPyYellow" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#FFE052" />
-        <stop offset="100%" stopColor="#FFC331" />
-      </linearGradient>
-    </defs>
-    <path fill="url(#alrPyBlue)" d="M54.9 6.5c-24.6 0-23.1 10.7-23.1 10.7l.03 11.1h23.5v3.3H22.5S6.5 29.8 6.5 55s14 24.3 14 24.3h8.3V67.6s-.45-14 13.8-14h23.8s13.4.2 13.4-12.9V19.6S81.8 6.5 54.9 6.5zM41.7 14.1a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6z" />
-    <path fill="url(#alrPyYellow)" d="M55.1 103.5c24.6 0 23.1-10.7 23.1-10.7l-.03-11.1H54.7v-3.3h32.8s16 1.8 16-23.4-14-24.3-14-24.3h-8.3v11.7s.45 14-13.8 14H43.6s-13.4-.2-13.4 12.9v21.1s-2 13.1 24.9 13.1zm13.2-7.6a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6z" />
-  </svg>
-);
 
 const SklearnSvg = () => (
   <svg viewBox="0 4.5 21.5 15" className="alr-svg alr-svg--wide" aria-hidden="true">
@@ -72,147 +50,101 @@ const ConsultingSvg = () => (
   </svg>
 );
 
-const APIDA_PHASES: ApidaRoadmapPhase[] = [
+const roadmapModules: ApidaRoadmapModule[] = [
   {
-    phaseNum: 1,
-    name: 'Data Management & Analytics Foundations',
-    tone: 'blue',
-    milestone: 'Foundations Ready',
-    modules: [
-      {
-        num: '01',
-        title: 'Excel + AI',
-        subtitle: 'Data cleaning • Pivot Tables • Power Query • AI automation',
-        icon: (
-          <div className="alr-icon-pair">
-            <img src="/tools/excel.png" alt="Microsoft Excel" className="alr-img" loading="lazy" />
-            <OpenAILogo />
-          </div>
-        ),
-      },
-      {
-        num: '02',
-        title: 'SQL — Database Programming',
-        subtitle: 'Joins • CTEs • Window Functions • Stored Procedures • Data Modelling',
-        icon: <SqlSvg />,
-      },
-    ],
+    num: '01',
+    title: 'Excel + AI',
+    subtitle: 'Data cleaning • Pivot Tables • Power Query • AI automation',
+    icon: (
+      <div className="alr-icon-pair">
+        <img src="/tools/excel.png" alt="Microsoft Excel" className="alr-img" loading="lazy" />
+        <OpenAILogo />
+      </div>
+    ),
   },
   {
-    phaseNum: 2,
-    name: 'Business Intelligence & Data Visualization',
-    tone: 'indigo',
-    milestone: 'BI Dashboards Ready',
-    modules: [
-      {
-        num: '03',
-        title: 'Power BI / Tableau',
-        subtitle: 'DAX • Power Query • LOD Expressions • Interactive KPI Dashboards',
-        icon: (
-          <div className="alr-icon-pair">
-            <img src="/tools/power-bi.svg" alt="Power BI" className="alr-img" loading="lazy" />
-            <img src="/tools/tableau.svg" alt="Tableau" className="alr-img" loading="lazy" />
-          </div>
-        ),
-      },
-    ],
+    num: '02',
+    title: 'SQL — Database Programming',
+    subtitle: 'Joins • CTEs • Window Functions • Stored Procedures • Data Modelling',
+    icon: <SqlSvg />,
   },
   {
-    phaseNum: 3,
-    name: 'Advanced Analytical & Statistical Programming',
-    tone: 'violet',
-    milestone: 'Statistical Mastery',
-    modules: [
-      {
-        num: '04',
-        title: 'SAS — Base & Advanced Programming',
-        subtitle: 'DATA/PROC Steps • PROC SQL • SAS Macros • Statistical Reporting',
-        icon: <img src="/tools/sas.png" alt="SAS" className="alr-img alr-img--wide" loading="lazy" />,
-      },
-      {
-        num: '05',
-        title: 'Python — Data Analytics & Statistical Programming',
-        subtitle: 'Pandas • NumPy • SciPy • EDA • Hypothesis Testing • Automation',
-        icon: <PythonSvg />,
-      },
-    ],
+    num: '03',
+    title: 'Power BI / Tableau',
+    subtitle: 'DAX • Power Query • LOD Expressions • Interactive KPI Dashboards',
+    icon: (
+      <div className="alr-icon-pair">
+        <img src="/tools/power-bi.svg" alt="Power BI" className="alr-img" loading="lazy" />
+        <img src="/tools/tableau.svg" alt="Tableau" className="alr-img" loading="lazy" />
+      </div>
+    ),
   },
   {
-    phaseNum: 4,
-    name: 'Data Engineering & Automation',
-    tone: 'cyan',
-    milestone: 'AI-Ready Pipelines',
-    modules: [
-      {
-        num: '06',
-        title: 'Data Engineering & AI',
-        subtitle: 'ETL/ELT Pipelines • PySpark • Airflow • Cloud Data Platforms',
-        icon: <DataPipelineSvg />,
-      },
-    ],
+    num: '04',
+    title: 'SAS — Base & Advanced Programming',
+    subtitle: 'DATA/PROC Steps • PROC SQL • SAS Macros • Statistical Reporting',
+    icon: <img src="/tools/sas.png" alt="SAS" className="alr-img alr-img--wide" loading="lazy" />,
   },
   {
-    phaseNum: 5,
-    name: 'Predictive Analytics & Artificial Intelligence',
-    tone: 'purple',
-    milestone: 'Models & Agents Ready',
-    modules: [
-      {
-        num: '07',
-        title: 'Python — Machine Learning & AI (Gen AI & Agentic AI)',
-        subtitle: 'Scikit-learn • XGBoost • LLMs • Prompting • RAG • LangChain • LangGraph',
-        icon: (
-          <div className="alr-icon-pair">
-            <SklearnSvg />
-            <OpenAILogo />
-          </div>
-        ),
-      },
-    ],
+    num: '05',
+    title: 'Python — Data Analytics & Statistical Programming',
+    subtitle: 'Pandas • NumPy • SciPy • EDA • Hypothesis Testing • Automation',
+    icon: <img src="/tools/python-blue-yellow.png" className="alr-img" alt="Python" />,
   },
   {
-    phaseNum: 6,
-    name: 'AI Deployment & Operational Automation',
-    tone: 'orange',
-    milestone: 'Production Deployed',
-    modules: [
-      {
-        num: '08',
-        title: 'MLOps & LLMOps — Operational Automation',
-        subtitle: 'FastAPI • Streamlit • Docker • MLflow • Git • Cloud Monitoring',
-        icon: (
-          <div className="alr-icon-pair alr-icon-pair--triple">
-            <img src="/tools/fastapi.svg" alt="FastAPI" className="alr-img" loading="lazy" />
-            <img src="/tools/docker.svg" alt="Docker" className="alr-img" loading="lazy" />
-            <img src="/tools/aws.svg" alt="AWS Cloud" className="alr-img" loading="lazy" />
-          </div>
-        ),
-      },
-    ],
+    num: '06',
+    title: 'Data Engineering & AI',
+    subtitle: 'ETL/ELT Pipelines • PySpark • Airflow • Cloud Data Platforms',
+    icon: <DataPipelineSvg />,
   },
   {
-    phaseNum: 7,
-    name: 'Business Consulting & Strategic Decision-Making',
-    tone: 'emerald',
-    modules: [
-      {
-        num: '09',
-        title: 'Business Consulting & AI Strategy',
-        subtitle: 'Client Requirements • KPI Frameworks • Data Storytelling • Business ROI',
-        icon: <ConsultingSvg />,
-      },
-    ],
+    num: '07',
+    title: 'Python — Machine Learning & AI (Gen AI & Agentic AI)',
+    subtitle: 'Scikit-learn • XGBoost • LLMs • Prompting • RAG • LangChain • LangGraph',
+    icon: (
+      <div className="alr-icon-pair">
+        <SklearnSvg />
+        <OpenAILogo />
+      </div>
+    ),
+  },
+  {
+    num: '08',
+    title: 'MLOps & LLMOps — Operational Automation',
+    subtitle: 'FastAPI • Streamlit • Docker • MLflow • Git • Cloud Monitoring',
+    icon: (
+      <div className="alr-icon-pair alr-icon-pair--triple">
+        <img src="/tools/fastapi.svg" alt="FastAPI" className="alr-img" loading="lazy" />
+        <img src="/tools/docker.svg" alt="Docker" className="alr-img" loading="lazy" />
+        <img src="/tools/aws.svg" alt="AWS Cloud" className="alr-img" loading="lazy" />
+      </div>
+    ),
+  },
+  {
+    num: '09',
+    title: 'Business Consulting & AI Strategy',
+    subtitle: 'Client Requirements • KPI Frameworks • Data Storytelling • Business ROI',
+    icon: <ConsultingSvg />,
   },
 ];
 
-export const ApidaLearningRoadmap: React.FC = () => {
+const APIDA_PHASES = apidaPhases.map((phase, index) => ({
+  phaseNum: index + 1,
+  name: phase.title,
+  tone: phase.tone,
+  modules: roadmapModules.filter(module => phase.modules.includes(module.num)),
+}));
+
+export const ApidaLearningRoadmap: React.FC<{ sectionId?: string }> = ({ sectionId }) => {
+  const [openPhase, setOpenPhase] = React.useState<number | null>(null);
+  const id = React.useId();
   return (
-    <div className="alr-shell">
+    <section className="alr-shell" id={sectionId} aria-label="APIDA learning path">
       <div className="alr-header">
         <span className="af-eyebrow">Data Analytics &amp; AI — Learning Flowchart</span>
         <h2 className="af-sec-title">
           9 Skill Modules Across{' '}
-          <span className="af-italic af-accent-text">7 Learning Phases.</span>
+          <span className="af-italic af-accent-text">4 Learning Phases.</span>
         </h2>
         <p className="af-sec-lead">
           Data Management • Analytics • Visualization • AI • Deployment • Consulting — sequenced so
@@ -225,10 +157,18 @@ export const ApidaLearningRoadmap: React.FC = () => {
           {APIDA_PHASES.map((phase, pIdx) => (
             <React.Fragment key={phase.phaseNum}>
               <div className={`alr-phase-row alr-tone-${phase.tone}`}>
-                <div className={`alr-phase-badge alr-badge-${phase.tone}`}>
+                <div className={`alr-phase-badge alr-desktop-badge alr-badge-${phase.tone}`}>
                   <span className="alr-phase-pill">Phase {phase.phaseNum}</span>
                   <strong>{phase.name}</strong>
                 </div>
+
+                <button type="button" className={`alr-phase-badge alr-toggle alr-badge-${phase.tone}`}
+                  aria-expanded={openPhase === phase.phaseNum} aria-controls={`${id}-${phase.phaseNum}`}
+                  onClick={() => setOpenPhase(openPhase === phase.phaseNum ? null : phase.phaseNum)}>
+                  <span className="alr-phase-pill">Phase {phase.phaseNum}</span>
+                  <strong>{phase.name}</strong>
+                  <span className="alr-toggle-mark" aria-hidden="true">{openPhase === phase.phaseNum ? '−' : '+'}</span>
+                </button>
 
                 <div className="alr-arrow-h" aria-hidden="true">
                   <svg viewBox="0 0 36 16" fill="none">
@@ -251,7 +191,8 @@ export const ApidaLearningRoadmap: React.FC = () => {
                 </div>
 
                 <div
-                  className={`alr-phase-box alr-box-${phase.tone} ${
+                  id={`${id}-${phase.phaseNum}`}
+                  className={`alr-phase-box ${openPhase === phase.phaseNum ? "is-open" : ""} alr-box-${phase.tone} ${
                     phase.modules.length === 1 ? 'is-single' : 'is-pair'
                   }`}
                 >
@@ -310,9 +251,6 @@ export const ApidaLearningRoadmap: React.FC = () => {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  {phase.milestone && (
-                    <span className={`alr-milestone alr-ms-${phase.tone}`}>{phase.milestone}</span>
-                  )}
                 </div>
               )}
             </React.Fragment>
@@ -327,6 +265,6 @@ export const ApidaLearningRoadmap: React.FC = () => {
           </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

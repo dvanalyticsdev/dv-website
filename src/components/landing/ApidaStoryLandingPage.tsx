@@ -1,3 +1,4 @@
+import { apidaPhases } from '../../data/apidaPhases';
 import { facultyFounders, facultyIntroduction } from '../../data/facultyFounders';
 import { ganeshRath } from '../../data/ganeshRath';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
@@ -203,7 +204,7 @@ const WHO_BACKGROUNDS = [
 interface CurriculumModule {
   num: string;
   name: string;
-  phase: string;
+
   topics: string[];
   tools: string[];
 }
@@ -211,194 +212,139 @@ interface CurriculumModule {
 interface CurriculumPhase {
   id: string;
   badge: string;
-  shortLabel: string;
+
   title: string;
   color: string;
   modules: CurriculumModule[];
 }
 
-const CURRICULUM_PHASES: CurriculumPhase[] = [
+const curriculumModules: CurriculumModule[] = [
   {
-    id: 'phase-1',
-    badge: 'PHASE 1',
-    shortLabel: 'Data & SQL Foundations',
-    title: 'Data Management & Analytics Foundations',
-    color: '#2a52c4',
-    modules: [
-      {
-        num: '01',
-        name: 'Excel + AI',
-        phase: 'Phase 1',
-        topics: [
-          'Data sourcing, cleaning, validation, and transformation',
-          'Advanced formulas, lookup functions, and conditional calculations',
-          'Pivot tables, pivot charts, dynamic reporting, and KPI dashboards',
-          'Power Query, Power Pivot, and statistical exploratory analysis',
-          'AI-assisted formulas and automated business reporting workflows',
-        ],
-        tools: ['Advanced Excel', 'Power Query', 'Pivot Tables', 'AI Automation'],
-      },
-      {
-        num: '02',
-        name: 'SQL — Database Programming',
-        phase: 'Phase 1',
-        topics: [
-          'Relational databases, data types, keys, constraints, and schema design',
-          'Extraction, filtering, sorting, aggregation, and conditional logic',
-          'Joins, subqueries, CTEs, and analytical window functions',
-          'User-defined functions (UDFs), stored procedures, and automation',
-          'Enterprise fact-dimension data modelling and query optimization',
-        ],
-        tools: ['SQL Server', 'PostgreSQL', 'CTEs & Window Functions', 'Stored Procedures'],
-      },
+    num: '01',
+    name: 'Excel + AI',
+
+    topics: [
+      'Data sourcing, cleaning, validation, and transformation',
+      'Advanced formulas, lookup functions, and conditional calculations',
+      'Pivot tables, pivot charts, dynamic reporting, and KPI dashboards',
+      'Power Query, Power Pivot, and statistical exploratory analysis',
+      'AI-assisted formulas and automated business reporting workflows',
     ],
+    tools: ['Advanced Excel', 'Power Query', 'Pivot Tables', 'AI Automation'],
   },
   {
-    id: 'phase-2',
-    badge: 'PHASE 2',
-    shortLabel: 'BI & Visualization',
-    title: 'Business Intelligence & Data Visualization',
-    color: '#0e7490',
-    modules: [
-      {
-        num: '03',
-        name: 'Power BI / Tableau',
-        phase: 'Phase 2',
-        topics: [
-          'Power BI: Data connectivity, Power Query, star-schema data modelling, and relationships',
-          'Power BI: DAX measures, time intelligence, Power BI Service, scheduled refresh, and RLS',
-          'Tableau: Calculated fields, parameters, groups, sets, and LOD expressions',
-          'Tableau: Table calculations, geographic & customer analytics, and executive storytelling',
-          'AI-assisted BI insights and enterprise dashboard publishing',
-        ],
-        tools: ['Power BI', 'Tableau', 'DAX', 'Power Query', 'LOD Expressions'],
-      },
+    num: '02',
+    name: 'SQL — Database Programming',
+
+    topics: [
+      'Relational databases, data types, keys, constraints, and schema design',
+      'Extraction, filtering, sorting, aggregation, and conditional logic',
+      'Joins, subqueries, CTEs, and analytical window functions',
+      'User-defined functions (UDFs), stored procedures, and automation',
+      'Enterprise fact-dimension data modelling and query optimization',
     ],
+    tools: ['SQL Server', 'PostgreSQL', 'CTEs & Window Functions', 'Stored Procedures'],
   },
   {
-    id: 'phase-3',
-    badge: 'PHASE 3',
-    shortLabel: 'SAS & Python Analytics',
-    title: 'Advanced Analytical & Statistical Programming',
-    color: '#0f766e',
-    modules: [
-      {
-        num: '04',
-        name: 'SAS — Base & Advanced Programming',
-        phase: 'Phase 3',
-        topics: [
-          'DATA and PROC steps: importing, cleaning, and data transformation',
-          'SAS functions, conditional programming, merging, and appending',
-          'PROC SQL for industrial querying and dataset integration',
-          'Arrays, loops, and reusable SAS Macros for business process automation',
-          'Statistical reporting for Banking, Insurance, and Healthcare domains',
-        ],
-        tools: ['Base SAS', 'Advanced SAS', 'PROC SQL', 'SAS Macros'],
-      },
-      {
-        num: '05',
-        name: 'Python — Data Analytics & Statistical Programming',
-        phase: 'Phase 3',
-        topics: [
-          'Python programming fundamentals, data structures, and user-defined functions',
-          'Data wrangling with NumPy and Pandas; missing values and feature transformation',
-          'Exploratory Data Analysis (EDA), aggregation, and database connectivity',
-          'Visualizations with Matplotlib, Seaborn, and interactive Plotly charts',
-          'Inferential statistics, hypothesis testing, automated reporting, and API integration',
-        ],
-        tools: ['Python', 'Pandas', 'NumPy', 'SciPy', 'Matplotlib & Seaborn'],
-      },
+    num: '03',
+    name: 'Power BI / Tableau',
+
+    topics: [
+      'Power BI: Data connectivity, Power Query, star-schema data modelling, and relationships',
+      'Power BI: DAX measures, time intelligence, Power BI Service, scheduled refresh, and RLS',
+      'Tableau: Calculated fields, parameters, groups, sets, and LOD expressions',
+      'Tableau: Table calculations, geographic & customer analytics, and executive storytelling',
+      'AI-assisted BI insights and enterprise dashboard publishing',
     ],
+    tools: ['Power BI', 'Tableau', 'DAX', 'Power Query', 'LOD Expressions'],
   },
   {
-    id: 'phase-4',
-    badge: 'PHASE 4',
-    shortLabel: 'Data Engineering & AI',
-    title: 'Data Engineering & Automation',
-    color: '#b45309',
-    modules: [
-      {
-        num: '06',
-        name: 'Data Engineering & AI',
-        phase: 'Phase 4',
-        topics: [
-          'Enterprise data architecture: structured and unstructured data sourcing',
-          'Automated ETL and ELT pipeline design and orchestration with Airflow',
-          'Distributed data processing at scale with PySpark',
-          'Data warehouses, data lakes, and cloud data platform integration',
-          'Data quality validation, automation, and AI-ready dataset engineering',
-        ],
-        tools: ['ETL / ELT', 'PySpark', 'Airflow', 'Cloud Data Platforms'],
-      },
+    num: '04',
+    name: 'SAS — Base & Advanced Programming',
+
+    topics: [
+      'DATA and PROC steps: importing, cleaning, and data transformation',
+      'SAS functions, conditional programming, merging, and appending',
+      'PROC SQL for industrial querying and dataset integration',
+      'Arrays, loops, and reusable SAS Macros for business process automation',
+      'Statistical reporting for Banking, Insurance, and Healthcare domains',
     ],
+    tools: ['Base SAS', 'Advanced SAS', 'PROC SQL', 'SAS Macros'],
   },
   {
-    id: 'phase-5',
-    badge: 'PHASE 5',
-    shortLabel: 'ML, Gen AI & Agentic AI',
-    title: 'Predictive Analytics & Artificial Intelligence',
-    color: '#7c3aed',
-    modules: [
-      {
-        num: '07',
-        name: 'Python — Machine Learning, Generative AI & Agentic AI',
-        phase: 'Phase 5',
-        topics: [
-          'Predictive analytics lifecycle, feature engineering, linear & logistic regression, forecasting',
-          'Decision trees, Random Forest, XGBoost ensembles, clustering, and customer segmentation',
-          'Generative AI: Large Language Models (LLMs), prompt engineering, LLM APIs, and AI-powered SQL',
-          'Embeddings, vector databases, Retrieval-Augmented Generation (RAG), and document analysis',
-          'Agentic AI: LangChain & LangGraph, single/multi-agent workflows, tool & DB integration, evaluation, security, and human-in-the-loop approvals',
-        ],
-        tools: ['Scikit-learn', 'XGBoost', 'LLMs & RAG', 'LangChain', 'LangGraph'],
-      },
+    num: '05',
+    name: 'Python — Data Analytics & Statistical Programming',
+
+    topics: [
+      'Python programming fundamentals, data structures, and user-defined functions',
+      'Data wrangling with NumPy and Pandas; missing values and feature transformation',
+      'Exploratory Data Analysis (EDA), aggregation, and database connectivity',
+      'Visualizations with Matplotlib, Seaborn, and interactive Plotly charts',
+      'Inferential statistics, hypothesis testing, automated reporting, and API integration',
     ],
+    tools: ['Python', 'Pandas', 'NumPy', 'SciPy', 'Matplotlib & Seaborn'],
   },
   {
-    id: 'phase-6',
-    badge: 'PHASE 6',
-    shortLabel: 'MLOps & LLMOps',
-    title: 'AI Deployment & Operational Automation',
-    color: '#c2410c',
-    modules: [
-      {
-        num: '08',
-        name: 'MLOps & LLMOps — Machine Learning Operations',
-        phase: 'Phase 6',
-        topics: [
-          'Deployment fundamentals, version control with Git & GitHub, and experiment tracking with MLflow',
-          'Building interactive analytics & AI web apps with Streamlit and REST APIs with FastAPI',
-          'Containerizing models and AI services with Docker for reproducible deployment',
-          'Cloud deployment workflows and automated model execution pipelines',
-          'LLMOps & model monitoring: drift tracking, latency, token cost, and reliability guardrails',
-        ],
-        tools: ['FastAPI', 'Streamlit', 'Docker', 'MLflow', 'Git', 'Cloud Deployment'],
-      },
+    num: '06',
+    name: 'Data Engineering & AI',
+
+    topics: [
+      'Enterprise data architecture: structured and unstructured data sourcing',
+      'Automated ETL and ELT pipeline design and orchestration with Airflow',
+      'Distributed data processing at scale with PySpark',
+      'Data warehouses, data lakes, and cloud data platform integration',
+      'Data quality validation, automation, and AI-ready dataset engineering',
     ],
+    tools: ['ETL / ELT', 'PySpark', 'Airflow', 'Cloud Data Platforms'],
   },
   {
-    id: 'phase-7',
-    badge: 'PHASE 7',
-    shortLabel: 'Business Consulting',
-    title: 'Business Consulting & Strategic Decision-Making',
-    color: '#047857',
-    modules: [
-      {
-        num: '09',
-        name: 'Business Consulting & AI Strategy',
-        phase: 'Phase 7',
-        topics: [
-          'Client discovery, problem framing, and business requirement gathering',
-          'KPI definition, analytical framework design, and industry opportunity analysis',
-          'Translating predictive models and AI automation into actionable business strategies',
-          'Executive data storytelling, stakeholder presentations, and strategic recommendations',
-          'Measuring business impact, adoption metrics, and return on investment (ROI)',
-        ],
-        tools: ['Business Requirements', 'KPI Frameworks', 'Data Storytelling', 'ROI Analysis'],
-      },
+    num: '07',
+    name: 'Python — Machine Learning, Generative AI & Agentic AI',
+
+    topics: [
+      'Predictive analytics lifecycle, feature engineering, linear & logistic regression, forecasting',
+      'Decision trees, Random Forest, XGBoost ensembles, clustering, and customer segmentation',
+      'Generative AI: Large Language Models (LLMs), prompt engineering, LLM APIs, and AI-powered SQL',
+      'Embeddings, vector databases, Retrieval-Augmented Generation (RAG), and document analysis',
+      'Agentic AI: LangChain & LangGraph, single/multi-agent workflows, tool & DB integration, evaluation, security, and human-in-the-loop approvals',
     ],
+    tools: ['Scikit-learn', 'XGBoost', 'LLMs & RAG', 'LangChain', 'LangGraph'],
+  },
+  {
+    num: '08',
+    name: 'MLOps & LLMOps — Machine Learning Operations',
+
+    topics: [
+      'Deployment fundamentals, version control with Git & GitHub, and experiment tracking with MLflow',
+      'Building interactive analytics & AI web apps with Streamlit and REST APIs with FastAPI',
+      'Containerizing models and AI services with Docker for reproducible deployment',
+      'Cloud deployment workflows and automated model execution pipelines',
+      'LLMOps & model monitoring: drift tracking, latency, token cost, and reliability guardrails',
+    ],
+    tools: ['FastAPI', 'Streamlit', 'Docker', 'MLflow', 'Git', 'Cloud Deployment'],
+  },
+  {
+    num: '09',
+    name: 'Business Consulting & AI Strategy',
+
+    topics: [
+      'Client discovery, problem framing, and business requirement gathering',
+      'KPI definition, analytical framework design, and industry opportunity analysis',
+      'Translating predictive models and AI automation into actionable business strategies',
+      'Executive data storytelling, stakeholder presentations, and strategic recommendations',
+      'Measuring business impact, adoption metrics, and return on investment (ROI)',
+    ],
+    tools: ['Business Requirements', 'KPI Frameworks', 'Data Storytelling', 'ROI Analysis'],
   },
 ];
+
+const CURRICULUM_PHASES: CurriculumPhase[] = apidaPhases.map((phase, index) => ({
+  id: `phase-${index + 1}`,
+  badge: `PHASE ${index + 1}`,
+  title: phase.title,
+  color: phase.color,
+  modules: curriculumModules.filter(module => phase.modules.includes(module.num)),
+}));
 
 const EXECUTION_LIFECYCLE = [
   { num: '01', title: 'Business Problem Identification', desc: 'Understand business objectives, challenges and client requirements.' },
@@ -600,7 +546,7 @@ const FAQS_LIST = [
   },
   {
     q: 'What is the duration of the APIDA program?',
-    a: `The program duration is ${APIDA_DURATION}, covering structured technical training across 9 skill modules and 7 learning phases, real-world industry projects, and career preparation.`,
+    a: `The program duration is ${APIDA_DURATION}, covering structured technical training across 9 skill modules and 4 learning phases, real-world industry projects, and career preparation.`,
   },
   {
     q: 'Can freshers join APIDA?',
@@ -620,7 +566,7 @@ const FAQS_LIST = [
   },
   {
     q: 'Will I learn Machine Learning in APIDA?',
-    a: 'Yes. Phase 5 covers the full predictive analytics lifecycle including regression, classification, clustering, forecasting, ensemble models (XGBoost/Random Forest), and model evaluation.',
+    a: 'Yes. Phase 3 covers the full predictive analytics lifecycle including regression, classification, clustering, forecasting, ensemble models (XGBoost/Random Forest), and model evaluation.',
   },
   {
     q: 'What is the difference between Generative AI and Agentic AI?',
@@ -636,7 +582,7 @@ const FAQS_LIST = [
   },
   {
     q: 'Will I learn deployment and MLOps / LLMOps?',
-    a: 'Yes. Phase 6 teaches FastAPI, Streamlit, Docker, MLflow, Git, cloud deployment fundamentals, and model/LLM monitoring for performance, cost, and reliability.',
+    a: 'Yes. Phase 3 teaches FastAPI, Streamlit, Docker, MLflow, Git, cloud deployment fundamentals, and model/LLM monitoring for performance, cost, and reliability.',
   },
   {
     q: 'Are both online and offline classes available?',
@@ -1419,7 +1365,7 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
         </section>
 
         {/* ===================================================================
-            3. APIDA LEARNING PATH (MAIN WEBSITE DA-AI 9-MODULE / 7-PHASE ROADMAP)
+            3. APIDA LEARNING PATH (MAIN WEBSITE DA-AI 9-MODULE / 4-PHASE ROADMAP)
            =================================================================== */}
         <div className="af-roadmap-plate" id="learning-path">
           <CourseRoadmapFlowchart course="apida" showDetailCards={false} />
@@ -1486,13 +1432,13 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
         </section>
 
         {/* ===================================================================
-            6. DETAILED COURSE CURRICULUM (7 PHASES, 9 MODULES) + TECH STACK
+            6. DETAILED COURSE CURRICULUM (4 PHASES, 9 MODULES) + TECH STACK
            =================================================================== */}
         <section className="af-sec-obsidian" id="curriculum">
           <div className="af-wrap">
             <span className="af-eyebrow">Detailed Course Curriculum</span>
             <h2 className="af-sec-title">
-              9 Skill Modules. <span className="af-italic af-accent-text">7 Progressive Phases.</span>
+              9 Skill Modules. <span className="af-italic af-accent-text">4 Progressive Phases.</span>
             </h2>
             <p className="af-sec-lead">
               Data Engineering &amp; AI is positioned before Machine Learning, followed by MLOps
@@ -1525,7 +1471,7 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
                       {phase.badge} • {phase.modules.length}{' '}
                       {phase.modules.length === 1 ? 'MODULE' : 'MODULES'}
                     </span>
-                    <span className="af-phase-nav-title">{phase.shortLabel}</span>
+                    <span className="af-phase-nav-title">{phase.title}</span>
                   </button>
                 ))}
               </aside>

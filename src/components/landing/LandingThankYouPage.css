@@ -871,46 +871,51 @@
 }
 
 @media (max-width: 600px) {
+  .lp-ty-wrap,
   .lp-ty-header-inner {
-    min-height: 62px;
+    padding-inline: clamp(16px, 5vw, 24px);
   }
 
-  .lp-ty-logo {
-    height: 34px;
-  }
+  .lp-ty-header-inner { min-height: 60px; gap: 10px; }
+  .lp-ty-logo { height: 32px; }
+  .lp-ty-back-btn { min-height: 44px; padding: 8px 12px; font-size: .85rem; }
 
-  .lp-ty-helpline-pill span {
-    display: none;
-  }
-
-  .lp-ty-back-btn {
-    padding: 8px 12px;
-    font-size: 0.82rem;
-  }
+  .lp-ty-main-band { padding-block: 30px 32px; }
+  .lp-ty-hero-head { align-items: flex-start; text-align: left; gap: 12px; }
+  .lp-ty-title { font-size: clamp(1.8rem, 7.2vw, 2.35rem); line-height: 1.12; }
+  .lp-ty-title-accent { display: block; color: #ff9069; }
+  .lp-ty-lead { font-size: 1rem; line-height: 1.55; }
 
   .lp-ty-showcase-grid {
-    padding: 20px 16px;
-    border-radius: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+    gap: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
   }
 
+  .lp-ty-highlights-list { margin: 0; gap: 0; }
   .lp-ty-highlights-item {
-    padding: 12px 14px;
+    padding: 12px 0;
+    gap: 12px;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 0;
+    background: transparent;
   }
-
-  .lp-ty-image-frame {
-    border-radius: 40px 0px 40px 0px;
-  }
-
-  .lp-ty-brochure-banner {
-    padding: 18px 16px;
-  }
-
-  .lp-ty-footer-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .lp-ty-footer-links {
-    justify-content: center;
-  }
+  .lp-ty-highlights-item:hover { transform: none; }
+  .lp-ty-highlight-text { min-width: 0; font-size: 1rem; line-height: 1.45; }
+  .lp-ty-highlight-text strong { display: block; }
+  .lp-ty-image-frame { border-radius: 16px; border-width: 1px; box-shadow: none; }
+  .lp-ty-classroom-img { aspect-ratio: 16 / 10; }
+  .lp-ty-brochure-cta-wrap { margin-top: 20px; }
+  .lp-ty-brochure-banner { padding: 14px; }
+  .lp-ty-brochure-banner-title { font-size: 1.2rem; }
+  .lp-ty-rep-note { margin-top: 12px; font-size: 1rem; }
+  .lp-ty-contact-row { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+  .lp-ty-contact-link-highlight { display: block; overflow-wrap: anywhere; }
+  .lp-ty-phone-link { display: flex; align-items: center; min-height: 44px; }
+  .lp-ty-social-icon { width: 44px; height: 44px; }
 }

@@ -1,3 +1,5 @@
+import { fdeLanding } from '../../data/fdeLanding';
+import { apidaPhases } from '../../data/apidaPhases';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { RoadmapNodeIcon, type RoadmapGlyphType } from './RoadmapNodeIcons';
 import './CourseRoadmapFlowchart.css';
@@ -149,15 +151,15 @@ const APIDS_CONFIG: CourseRoadmapConfig = {
 };
 
 // ============================================================================
-// COURSE CONFIG 2: APIDA — Data Analytics & AI Program (9 Modules, 7 Phases)
+// COURSE CONFIG 2: APIDA — Data Analytics & AI Program (9 Modules, 4 Phases)
 // Clean 2 rows × 5 columns serpentine layout
 // ============================================================================
 const APIDA_CONFIG: CourseRoadmapConfig = {
   idPrefix: 'apida-rm',
   eyebrow: 'END-TO-END LEARNING ROADMAP',
   heading: 'Data Analytics & AI Program (DA-AI)',
-  subheading: 'From Data Management & Business Intelligence to Predictive Analytics, AI Deployment and Business Consulting — 9 Skill Modules across 7 Learning Phases.',
-  ariaLabel: 'Roadmap flow of the 9 Data Analytics and AI modules across 7 learning phases',
+  subheading: 'From Data Management & Business Intelligence to Predictive Analytics, AI Deployment and Business Consulting — 9 Skill Modules across 4 Learning Phases.',
+  ariaLabel: 'Roadmap flow of the 9 Data Analytics and AI modules across 4 learning phases',
   viewBoxWidth: 1500,
   viewBoxHeight: 970,
   staggerSeconds: 0.18,
@@ -165,39 +167,43 @@ const APIDA_CONFIG: CourseRoadmapConfig = {
   routePath:
     'M190 164L262 166L398 166L470 164L542 166L678 166L750 164L822 166L958 166L1030 164L1102 166L1238 166L1310 164L1310 310L1310 518L1310 564L1238 566L1102 566L1030 564L958 566L822 566L750 564L678 566L542 566L470 564L398 566L262 566L190 564',
   phases: [
-    { x: 80, y: 60, width: 500, height: 300, color: '#2a52c4', label: 'PHASE 1 · Data Foundations', labelX: 104, labelY: 344, labelAnchor: 'start' },
-    { x: 610, y: 60, width: 280, height: 300, color: '#0f766e', label: 'PHASE 2 · BI & Viz', labelX: 750, labelY: 344, labelAnchor: 'middle' },
-    { x: 920, y: 60, width: 500, height: 300, color: '#047857', label: 'PHASE 3 · Analytical Programming', labelX: 1396, labelY: 344, labelAnchor: 'end' },
-    { x: 1180, y: 460, width: 260, height: 300, color: '#c2410c', label: 'PHASE 4 · Data Eng', labelX: 1310, labelY: 744, labelAnchor: 'middle' },
-    { x: 900, y: 460, width: 260, height: 300, color: '#7c3aed', label: 'PHASE 5 · Predictive AI', labelX: 1030, labelY: 744, labelAnchor: 'middle' },
-    { x: 620, y: 460, width: 260, height: 300, color: '#be123c', label: 'PHASE 6 · AI Deployment', labelX: 750, labelY: 744, labelAnchor: 'middle' },
-    { x: 340, y: 460, width: 260, height: 300, color: '#1d4ed8', label: 'PHASE 7 · Consulting', labelX: 470, labelY: 744, labelAnchor: 'middle' },
-  ],
+    { x: 55, y: 65, width: 540 },
+    { x: 620, y: 65, width: 825 },
+    { x: 620, y: 465, width: 825 },
+    { x: 335, y: 465, width: 265 },
+  ].map((box, index) => ({
+    ...box,
+    height: 290,
+    color: apidaPhases[index].color,
+    label: apidaPhases[index].title,
+    labelX: box.x + 18,
+    labelY: box.y,
+  })),
   connectors: [
     { d: 'M262 166L398 166', color: '#2a52c4' },
     { d: 'M542 166L678 166', color: '#2a52c4' },
     { d: 'M822 166L958 166', color: '#0f766e' },
     { d: 'M1102 166L1238 166', color: '#047857' },
-    { d: 'M1310 310L1310 518', color: '#047857', label: 'analytics ready', labelX: 1326, labelY: 420, labelAnchor: 'start' },
+    { d: 'M1310 310L1310 518', color: '#047857', label: 'analytics ready', labelX: 1326, labelY: 405, labelAnchor: 'start' },
     { d: 'M1238 566L1102 566', color: '#c2410c' },
     { d: 'M958 566L822 566', color: '#7c3aed', label: 'models built', labelX: 890, labelY: 552, labelAnchor: 'middle' },
     { d: 'M678 566L542 566', color: '#be123c' },
     { d: 'M398 566L262 566', color: '#1d4ed8', label: 'ready for work', labelX: 330, labelY: 552, labelAnchor: 'middle' },
   ],
   nodes: [
-    { index: 1, badge: '01', x: 190, y: 156, palette: 'blue', glyph: 'excel', titleLines: ['Excel + AI'], subtitle: 'cleaning + AI automation', phaseLabel: 'Phase 1 · Data Management & Analytics Foundations', fullTitle: 'Excel + AI', description: 'Foundation in data management, data cleaning, data analysis, visualization, statistical analysis, business reporting and AI-powered automation.' },
-    { index: 2, badge: '02', x: 470, y: 156, palette: 'blue', glyph: 'sql', titleLines: ['SQL'], subtitle: 'database programming', phaseLabel: 'Phase 1 · Data Management & Analytics Foundations', fullTitle: 'SQL — Database Programming', description: 'Database management, data access, extraction, transformation, data modelling, analytical programming, query optimization and business reporting.' },
-    { index: 3, badge: '03', x: 750, y: 156, palette: 'teal', glyph: 'bi', titleLines: ['Power BI /', 'Tableau'], subtitle: 'KPI dashboards + BI', phaseLabel: 'Phase 2 · Business Intelligence & Visualization', fullTitle: 'Power BI / Tableau', description: 'Advanced data visualization, data modelling, calculated measures, interactive dashboard development, KPI monitoring and business intelligence reporting.' },
-    { index: 4, badge: '04', x: 1030, y: 156, palette: 'emerald', glyph: 'sas', titleLines: ['SAS'], subtitle: 'Base & Advanced', phaseLabel: 'Phase 3 · Analytical & Statistical Programming', fullTitle: 'SAS — Base & Advanced Programming', description: 'Base to advanced data management, statistical programming, data transformation, analytical reporting and business process automation using SAS macros.' },
-    { index: 5, badge: '05', x: 1310, y: 156, palette: 'emerald', glyph: 'python', titleLines: ['Python'], subtitle: 'EDA + statistics', phaseLabel: 'Phase 3 · Analytical & Statistical Programming', fullTitle: 'Python — Data Analytics & Statistical Programming', description: 'Database connectivity, data management, exploratory data analysis, statistical analysis, data visualization, user-defined functions and analytical process automation.' },
-    { index: 6, badge: '06', x: 1310, y: 556, palette: 'orange', glyph: 'dataeng', titleLines: ['Data Engineering', '& AI'], subtitle: 'ETL/ELT pipelines', phaseLabel: 'Phase 4 · Data Engineering & Automation', fullTitle: 'Data Engineering & AI', description: 'Build automated data pipelines, ETL/ELT processes, integrate multiple data sources, optimize data processing and develop AI-ready datasets for enterprise analytics.' },
-    { index: 7, badge: '07', x: 1030, y: 556, palette: 'violet', glyph: 'ml', titleLines: ['Python — ML', '& AI'], subtitle: 'predict + segment', phaseLabel: 'Phase 5 · Predictive Analytics & AI', fullTitle: 'Python — Machine Learning & AI', description: 'Build, validate and optimize machine learning models to predict business outcomes, forecast trends, segment customers, identify risks and recommend strategic business actions.' },
-    { index: 8, badge: '08', x: 750, y: 556, palette: 'rose', glyph: 'mlops', titleLines: ['MLOps'], subtitle: 'APIs + cloud deploy', phaseLabel: 'Phase 6 · AI Deployment & Automation', fullTitle: 'MLOps — Machine Learning Operations', description: 'Deploy predictive models using APIs and cloud platforms, automate model execution, track model versions, monitor performance and implement continuous model improvement.' },
-    { index: 9, badge: '09', x: 470, y: 556, palette: 'indigo', glyph: 'consult', titleLines: ['Business Consulting', '& AI Strategy'], subtitle: 'KPIs + ROI strategy', phaseLabel: 'Phase 7 · Business Consulting & Strategy', fullTitle: 'Business Consulting & AI Strategy', description: 'Understand client requirements, identify business challenges, define KPIs, translate business problems into analytical solutions, present strategic recommendations and measure business impact and ROI.' },
+    { index: 1, badge: '01', x: 190, y: 156, palette: 'blue', glyph: 'excel', titleLines: ['Excel + AI'], subtitle: 'cleaning + AI automation', phaseLabel: apidaPhases[0].title, fullTitle: 'Excel + AI', description: 'Foundation in data management, data cleaning, data analysis, visualization, statistical analysis, business reporting and AI-powered automation.' },
+    { index: 2, badge: '02', x: 470, y: 156, palette: 'blue', glyph: 'sql', titleLines: ['SQL'], subtitle: 'database programming', phaseLabel: apidaPhases[0].title, fullTitle: 'SQL — Database Programming', description: 'Database management, data access, extraction, transformation, data modelling, analytical programming, query optimization and business reporting.' },
+    { index: 3, badge: '03', x: 750, y: 156, palette: 'teal', glyph: 'bi', titleLines: ['Power BI /', 'Tableau'], subtitle: 'KPI dashboards + BI', phaseLabel: apidaPhases[1].title, fullTitle: 'Power BI / Tableau', description: 'Advanced data visualization, data modelling, calculated measures, interactive dashboard development, KPI monitoring and business intelligence reporting.' },
+    { index: 4, badge: '04', x: 1030, y: 156, palette: 'emerald', glyph: 'sas', titleLines: ['SAS'], subtitle: 'Base & Advanced', phaseLabel: apidaPhases[1].title, fullTitle: 'SAS — Base & Advanced Programming', description: 'Base to advanced data management, statistical programming, data transformation, analytical reporting and business process automation using SAS macros.' },
+    { index: 5, badge: '05', x: 1310, y: 156, palette: 'emerald', glyph: 'python', titleLines: ['Python'], subtitle: 'EDA + statistics', phaseLabel: apidaPhases[1].title, fullTitle: 'Python — Data Analytics & Statistical Programming', description: 'Database connectivity, data management, exploratory data analysis, statistical analysis, data visualization, user-defined functions and analytical process automation.' },
+    { index: 6, badge: '06', x: 1310, y: 556, palette: 'orange', glyph: 'dataeng', titleLines: ['Data Engineering', '& AI'], subtitle: 'ETL/ELT pipelines', phaseLabel: apidaPhases[2].title, fullTitle: 'Data Engineering & AI', description: 'Build automated data pipelines, ETL/ELT processes, integrate multiple data sources, optimize data processing and develop AI-ready datasets for enterprise analytics.' },
+    { index: 7, badge: '07', x: 1030, y: 556, palette: 'violet', glyph: 'ml', titleLines: ['Python — ML', '& AI'], subtitle: 'predict + segment', phaseLabel: apidaPhases[2].title, fullTitle: 'Python — Machine Learning & AI', description: 'Build, validate and optimize machine learning models to predict business outcomes, forecast trends, segment customers, identify risks and recommend strategic business actions.' },
+    { index: 8, badge: '08', x: 750, y: 556, palette: 'rose', glyph: 'mlops', titleLines: ['MLOps'], subtitle: 'APIs + cloud deploy', phaseLabel: apidaPhases[2].title, fullTitle: 'MLOps — Machine Learning Operations', description: 'Deploy predictive models using APIs and cloud platforms, automate model execution, track model versions, monitor performance and implement continuous model improvement.' },
+    { index: 9, badge: '09', x: 470, y: 556, palette: 'indigo', glyph: 'consult', titleLines: ['Business Consulting', '& AI Strategy'], subtitle: 'KPIs + ROI strategy', phaseLabel: apidaPhases[3].title, fullTitle: 'Business Consulting & AI Strategy', description: 'Understand client requirements, identify business challenges, define KPIs, translate business problems into analytical solutions, present strategic recommendations and measure business impact and ROI.' },
     { index: 10, x: 190, y: 556, palette: 'gold', glyph: 'star', titleLines: ['Industry-Ready', 'Professional'], subtitle: 'Manage to Consult' },
   ],
   callouts: [
-    { x: 70, y: 825, width: 440, height: 108, lines: ['9 industry skill modules sequenced', 'across 7 progressive phases from', 'foundations to AI deployment.'] },
+    { x: 70, y: 825, width: 440, height: 108, lines: ['9 industry skill modules sequenced', 'across 4 progressive phases from', 'foundations to AI deployment.'] },
     { x: 520, y: 825, width: 440, height: 108, lines: ['Beyond Reporting & Visualization.', 'Driving Business Decisions with AI.', 'Manage. Analyze. Predict. Deploy.'] },
     { x: 970, y: 825, width: 440, height: 108, lines: ['End result: an industry-ready Data', 'Analytics & AI professional ready to', 'engineer pipelines, predict & consult.'] },
   ],
@@ -205,15 +211,21 @@ const APIDA_CONFIG: CourseRoadmapConfig = {
 };
 
 // ============================================================================
-// COURSE CONFIG 3: FDE — AI Forward Deployment Engineering (25 Modules, 7 Phases)
+// COURSE CONFIG 3: FDE — AI Forward Deployment Engineering (25 Modules, 6 Phases)
 // Clean 5-row serpentine on 6-column grid so EVERY phase is a single clean box
 // ============================================================================
+const fdePhases = fdeLanding.phases.map(phase => ({
+  title: phase.title,
+  color: phase.color,
+  modules: phase.modules.map(module => module.num),
+}));
+
 const FDE_CONFIG: CourseRoadmapConfig = {
   idPrefix: 'fde-rm',
   eyebrow: 'END-TO-END LEARNING ROADMAP',
   heading: 'AI Forward Deployment Engineering (AI-FDE)',
-  subheading: 'From Data & Software Engineering to Enterprise AI Deployment and Business Consulting — 25 Skill Modules across 7 Learning Phases.',
-  ariaLabel: 'Roadmap flow of the 25 AI Forward Deployment Engineering modules across 7 learning phases',
+  subheading: 'From Data & Software Engineering to Enterprise AI Deployment and Business Consulting — 25 Skill Modules across 6 Learning Phases.',
+  ariaLabel: 'Roadmap flow of the 25 AI Forward Deployment Engineering modules across 6 learning phases',
   viewBoxWidth: 1720,
   viewBoxHeight: 2170,
   staggerSeconds: 0.09,
@@ -221,14 +233,20 @@ const FDE_CONFIG: CourseRoadmapConfig = {
   routePath:
     'M160 164L232 166L368 166L440 164L512 166L648 166L720 164L792 166L928 166L1000 164L1072 166L1208 166L1280 164L1352 166L1488 166L1560 164L1560 310L1560 518L1560 564L1488 566L1352 566L1280 564L1208 566L1072 566L1000 564L928 566L792 566L720 564L648 566L512 566L440 564L368 566L232 566L160 564L160 710L160 918L160 964L232 966L368 966L440 964L512 966L648 966L720 964L792 966L928 966L1000 964L1072 966L1280 966L1280 1318L1280 1364L1208 1366L1072 1366L1000 1364L928 1366L792 1366L720 1364L648 1366L512 1366L440 1364L368 1366L232 1366L160 1364L160 1510L160 1718L160 1764L232 1766L368 1766L440 1764L512 1766L648 1766L720 1764L792 1766L928 1766L1000 1764L1072 1766L1208 1766L1280 1764',
   phases: [
-    { x: 50, y: 60, width: 1060, height: 300, color: '#2a52c4', label: 'PHASE 1 · Data & Programming Foundations', labelX: 80, labelY: 344, labelAnchor: 'start' },
-    { x: 1150, y: 60, width: 520, height: 300, color: '#0f766e', label: 'PHASE 2 · Data Eng & Cloud', labelX: 1646, labelY: 344, labelAnchor: 'end' },
-    { x: 50, y: 460, width: 1620, height: 300, color: '#047857', label: 'PHASE 3 · Machine Learning & AI Engineering', labelX: 1646, labelY: 744, labelAnchor: 'end' },
-    { x: 50, y: 860, width: 1060, height: 300, color: '#c2410c', label: 'PHASE 4 · Full-Stack AI Application Engineering', labelX: 80, labelY: 1144, labelAnchor: 'start' },
-    { x: 50, y: 1260, width: 1340, height: 300, color: '#7c3aed', label: 'PHASE 5 · AI Deployment & Operations Engineering', labelX: 1366, labelY: 1544, labelAnchor: 'end' },
-    { x: 50, y: 1660, width: 780, height: 300, color: '#be123c', label: 'PHASE 6 · Forward Deployment & Business Consulting', labelX: 80, labelY: 1944, labelAnchor: 'start' },
-    { x: 870, y: 1660, width: 260, height: 300, color: '#1d4ed8', label: 'PHASE 7 · Capstone', labelX: 1000, labelY: 1944, labelAnchor: 'middle' },
-  ],
+    { x: 50, y: 60, width: 1060 },
+    { x: 1150, y: 60, width: 520 },
+    { x: 50, y: 460, width: 1620 },
+    { x: 50, y: 860, width: 1060 },
+    { x: 50, y: 1260, width: 1340 },
+    { x: 50, y: 1660, width: 1080 },
+  ].map((box, index) => ({
+    ...box,
+    height: 300,
+    color: fdePhases[index].color,
+    label: fdePhases[index].title,
+    labelX: box.x + (index === 3 || index === 5 ? 180 : 18),
+    labelY: box.y,
+  })),
   connectors: [
     // Row 1: 01 -> 06
     { d: 'M232 166L368 166', color: '#2a52c4' },
@@ -263,41 +281,41 @@ const FDE_CONFIG: CourseRoadmapConfig = {
   ],
   nodes: [
     // Phase 1
-    { index: 1, badge: '01', x: 160, y: 156, palette: 'blue', glyph: 'sql', titleLines: ['SQL & Database'], subtitle: 'architecture + queries', phaseLabel: 'Phase 1 · Data & Programming Foundations', fullTitle: 'SQL & Database Programming', description: 'Database architecture, data access, management, transformation, analysis, query optimization and data presentation.' },
-    { index: 2, badge: '02', x: 440, y: 156, palette: 'blue', glyph: 'python', titleLines: ['Python'], subtitle: 'OOP + stats + DSA', phaseLabel: 'Phase 1 · Data & Programming Foundations', fullTitle: 'Python Programming', description: 'Database connectivity, data manipulation, statistical analysis, object-oriented programming, data structures and algorithms (DSA).' },
-    { index: 3, badge: '03', x: 720, y: 156, palette: 'blue', glyph: 'math', titleLines: ['Statistics &', 'Math'], subtitle: 'inference + linear algebra', phaseLabel: 'Phase 1 · Data & Programming Foundations', fullTitle: 'Statistics & Mathematical Foundations', description: 'Probability, statistical inference, hypothesis testing, linear algebra, calculus and optimization for AI model development.' },
-    { index: 4, badge: '04', x: 1000, y: 156, palette: 'blue', glyph: 'git', titleLines: ['Software Eng,', 'Git & Linux'], subtitle: 'testing + collaboration', phaseLabel: 'Phase 1 · Data & Programming Foundations', fullTitle: 'Software Engineering, Git & Linux', description: 'Version control, GitHub, Linux commands, modular programming, debugging, testing and collaborative software development.' },
+    { index: 1, badge: '01', x: 160, y: 156, palette: 'blue', glyph: 'sql', titleLines: ['SQL & Database'], subtitle: 'architecture + queries', phaseLabel: fdePhases[0].title, fullTitle: 'SQL & Database Programming', description: 'Database architecture, data access, management, transformation, analysis, query optimization and data presentation.' },
+    { index: 2, badge: '02', x: 440, y: 156, palette: 'blue', glyph: 'python', titleLines: ['Python'], subtitle: 'OOP + stats + DSA', phaseLabel: fdePhases[0].title, fullTitle: 'Python Programming', description: 'Database connectivity, data manipulation, statistical analysis, object-oriented programming, data structures and algorithms (DSA).' },
+    { index: 3, badge: '03', x: 720, y: 156, palette: 'blue', glyph: 'math', titleLines: ['Statistics &', 'Math'], subtitle: 'inference + linear algebra', phaseLabel: fdePhases[0].title, fullTitle: 'Statistics & Mathematical Foundations', description: 'Probability, statistical inference, hypothesis testing, linear algebra, calculus and optimization for AI model development.' },
+    { index: 4, badge: '04', x: 1000, y: 156, palette: 'blue', glyph: 'git', titleLines: ['Software Eng,', 'Git & Linux'], subtitle: 'testing + collaboration', phaseLabel: fdePhases[0].title, fullTitle: 'Software Engineering, Git & Linux', description: 'Version control, GitHub, Linux commands, modular programming, debugging, testing and collaborative software development.' },
     // Phase 2
-    { index: 5, badge: '05', x: 1280, y: 156, palette: 'teal', glyph: 'dataeng', titleLines: ['Data Engineering', '& AI'], subtitle: 'Spark, Airflow, Kafka', phaseLabel: 'Phase 2 · Data Engineering & Architecture', fullTitle: 'Data Engineering & AI', description: 'Build automated ETL/ELT pipelines, data ingestion frameworks, batch and real-time processing using tools such as Spark, Airflow and Kafka.' },
-    { index: 6, badge: '06', x: 1560, y: 156, palette: 'teal', glyph: 'cloud', titleLines: ['Cloud & Data', 'Platforms'], subtitle: 'AWS, Azure, GCP', phaseLabel: 'Phase 2 · Data Engineering & Architecture', fullTitle: 'Cloud Computing & Data Platforms', description: 'Work with AWS, Azure or GCP, cloud storage, compute services, data warehouses, data lakes and scalable AI infrastructure.' },
+    { index: 5, badge: '05', x: 1280, y: 156, palette: 'teal', glyph: 'dataeng', titleLines: ['Data Engineering', '& AI'], subtitle: 'Spark, Airflow, Kafka', phaseLabel: fdePhases[1].title, fullTitle: 'Data Engineering & AI', description: 'Build automated ETL/ELT pipelines, data ingestion frameworks, batch and real-time processing using tools such as Spark, Airflow and Kafka.' },
+    { index: 6, badge: '06', x: 1560, y: 156, palette: 'teal', glyph: 'cloud', titleLines: ['Cloud & Data', 'Platforms'], subtitle: 'AWS, Azure, GCP', phaseLabel: fdePhases[1].title, fullTitle: 'Cloud Computing & Data Platforms', description: 'Work with AWS, Azure or GCP, cloud storage, compute services, data warehouses, data lakes and scalable AI infrastructure.' },
     // Phase 3 (R -> L)
-    { index: 7, badge: '07', x: 1560, y: 556, palette: 'emerald', glyph: 'ml', titleLines: ['Machine', 'Learning'], subtitle: 'supervised + risks', phaseLabel: 'Phase 3 · Machine Learning & AI Engineering', fullTitle: 'Python — Machine Learning', description: 'Build supervised and unsupervised learning models to predict business outcomes, identify risks and recommend strategic actions.' },
-    { index: 8, badge: '08', x: 1280, y: 556, palette: 'emerald', glyph: 'dl', titleLines: ['Deep Learning'], subtitle: 'CNNs, RNNs, Transformers', phaseLabel: 'Phase 3 · Machine Learning & AI Engineering', fullTitle: 'Python — Deep Learning', description: 'Develop neural networks, CNNs, RNNs, LSTMs and transformer architectures for complex AI applications.' },
-    { index: 9, badge: '09', x: 1000, y: 556, palette: 'emerald', glyph: 'nlp', titleLines: ['NLP'], subtitle: 'text + semantics', phaseLabel: 'Phase 3 · Machine Learning & AI Engineering', fullTitle: 'Natural Language Processing (NLP)', description: 'Process unstructured text, perform sentiment analysis, text classification, information extraction and semantic understanding.' },
-    { index: 10, badge: '10', x: 720, y: 556, palette: 'emerald', glyph: 'llm', titleLines: ['LLMs'], subtitle: 'prompts + fine-tuning', phaseLabel: 'Phase 3 · Machine Learning & AI Engineering', fullTitle: 'Large Language Models (LLM)', description: 'Understand transformer-based models, tokenization, embeddings, inference, prompt engineering and model fine-tuning.' },
-    { index: 11, badge: '11', x: 440, y: 556, palette: 'emerald', glyph: 'rag', titleLines: ['GenAI & RAG'], subtitle: 'vector DBs + search', phaseLabel: 'Phase 3 · Machine Learning & AI Engineering', fullTitle: 'Generative AI & RAG Engineering', description: 'Build enterprise knowledge assistants using vector databases, document processing, semantic search and Retrieval-Augmented Generation.' },
-    { index: 12, badge: '12', x: 160, y: 556, palette: 'emerald', glyph: 'agent', titleLines: ['Agentic AI'], subtitle: 'multi-agent + tools', phaseLabel: 'Phase 3 · Machine Learning & AI Engineering', fullTitle: 'Agentic AI Engineering', description: 'Develop intelligent agents and multi-agent systems with reasoning, memory, planning, tool calling, human oversight and workflow orchestration.' },
+    { index: 7, badge: '07', x: 1560, y: 556, palette: 'emerald', glyph: 'ml', titleLines: ['Machine', 'Learning'], subtitle: 'supervised + risks', phaseLabel: fdePhases[2].title, fullTitle: 'Python — Machine Learning', description: 'Build supervised and unsupervised learning models to predict business outcomes, identify risks and recommend strategic actions.' },
+    { index: 8, badge: '08', x: 1280, y: 556, palette: 'emerald', glyph: 'dl', titleLines: ['Deep Learning'], subtitle: 'CNNs, RNNs, Transformers', phaseLabel: fdePhases[2].title, fullTitle: 'Python — Deep Learning', description: 'Develop neural networks, CNNs, RNNs, LSTMs and transformer architectures for complex AI applications.' },
+    { index: 9, badge: '09', x: 1000, y: 556, palette: 'emerald', glyph: 'nlp', titleLines: ['NLP'], subtitle: 'text + semantics', phaseLabel: fdePhases[2].title, fullTitle: 'Natural Language Processing (NLP)', description: 'Process unstructured text, perform sentiment analysis, text classification, information extraction and semantic understanding.' },
+    { index: 10, badge: '10', x: 720, y: 556, palette: 'emerald', glyph: 'llm', titleLines: ['LLMs'], subtitle: 'prompts + fine-tuning', phaseLabel: fdePhases[2].title, fullTitle: 'Large Language Models (LLM)', description: 'Understand transformer-based models, tokenization, embeddings, inference, prompt engineering and model fine-tuning.' },
+    { index: 11, badge: '11', x: 440, y: 556, palette: 'emerald', glyph: 'rag', titleLines: ['GenAI & RAG'], subtitle: 'vector DBs + search', phaseLabel: fdePhases[2].title, fullTitle: 'Generative AI & RAG Engineering', description: 'Build enterprise knowledge assistants using vector databases, document processing, semantic search and Retrieval-Augmented Generation.' },
+    { index: 12, badge: '12', x: 160, y: 556, palette: 'emerald', glyph: 'agent', titleLines: ['Agentic AI'], subtitle: 'multi-agent + tools', phaseLabel: fdePhases[2].title, fullTitle: 'Agentic AI Engineering', description: 'Develop intelligent agents and multi-agent systems with reasoning, memory, planning, tool calling, human oversight and workflow orchestration.' },
     // Phase 4 (L -> R)
-    { index: 13, badge: '13', x: 160, y: 956, palette: 'orange', glyph: 'arch', titleLines: ['System Design', '& Architecture'], subtitle: 'microservices + scale', phaseLabel: 'Phase 4 · Full-Stack AI Application Engineering', fullTitle: 'System Design & Solution Architecture', description: 'Design scalable, secure and reliable enterprise systems, microservices, distributed architectures, databases and AI application workflows.' },
-    { index: 14, badge: '14', x: 440, y: 956, palette: 'orange', glyph: 'api', titleLines: ['Backend & API', 'Engineering'], subtitle: 'FastAPI, Flask, Django', phaseLabel: 'Phase 4 · Full-Stack AI Application Engineering', fullTitle: 'Backend Development & API Engineering', description: 'Develop backend services, REST APIs, authentication and business logic using FastAPI, Flask or Django.' },
-    { index: 15, badge: '15', x: 720, y: 956, palette: 'orange', glyph: 'frontend', titleLines: ['Frontend &', 'UI/UX'], subtitle: 'React + Streamlit', phaseLabel: 'Phase 4 · Full-Stack AI Application Engineering', fullTitle: 'Frontend Development & UI/UX', description: 'Build interactive web applications, AI chat interfaces and dashboards using HTML, CSS, JavaScript, React or Streamlit.' },
-    { index: 16, badge: '16', x: 1000, y: 956, palette: 'orange', glyph: 'integrate', titleLines: ['Enterprise', 'Integration'], subtitle: 'CRM, ERP, MCP', phaseLabel: 'Phase 4 · Full-Stack AI Application Engineering', fullTitle: 'Enterprise System Integration', description: 'Integrate AI applications with CRM, ERP, databases, third-party APIs and existing enterprise workflows using connectors, webhooks and protocols such as MCP.' },
+    { index: 13, badge: '13', x: 160, y: 956, palette: 'orange', glyph: 'arch', titleLines: ['System Design', '& Architecture'], subtitle: 'microservices + scale', phaseLabel: fdePhases[3].title, fullTitle: 'System Design & Solution Architecture', description: 'Design scalable, secure and reliable enterprise systems, microservices, distributed architectures, databases and AI application workflows.' },
+    { index: 14, badge: '14', x: 440, y: 956, palette: 'orange', glyph: 'api', titleLines: ['Backend & API', 'Engineering'], subtitle: 'FastAPI, Flask, Django', phaseLabel: fdePhases[3].title, fullTitle: 'Backend Development & API Engineering', description: 'Develop backend services, REST APIs, authentication and business logic using FastAPI, Flask or Django.' },
+    { index: 15, badge: '15', x: 720, y: 956, palette: 'orange', glyph: 'frontend', titleLines: ['Frontend &', 'UI/UX'], subtitle: 'React + Streamlit', phaseLabel: fdePhases[3].title, fullTitle: 'Frontend Development & UI/UX', description: 'Build interactive web applications, AI chat interfaces and dashboards using HTML, CSS, JavaScript, React or Streamlit.' },
+    { index: 16, badge: '16', x: 1000, y: 956, palette: 'orange', glyph: 'integrate', titleLines: ['Enterprise', 'Integration'], subtitle: 'CRM, ERP, MCP', phaseLabel: fdePhases[3].title, fullTitle: 'Enterprise System Integration', description: 'Integrate AI applications with CRM, ERP, databases, third-party APIs and existing enterprise workflows using connectors, webhooks and protocols such as MCP.' },
     // Phase 5 (R -> L)
-    { index: 17, badge: '17', x: 1280, y: 1356, palette: 'violet', glyph: 'devops', titleLines: ['DevOps & Cloud'], subtitle: 'Docker, K8s, CI/CD', phaseLabel: 'Phase 5 · AI Deployment & Operations Engineering', fullTitle: 'DevOps & Cloud Deployment', description: 'Implement Docker, Kubernetes, CI/CD pipelines, infrastructure automation, cloud deployment and application scaling.' },
-    { index: 18, badge: '18', x: 1000, y: 1356, palette: 'violet', glyph: 'mlops', titleLines: ['MLOps'], subtitle: 'tracking + drift', phaseLabel: 'Phase 5 · AI Deployment & Operations Engineering', fullTitle: 'MLOps — Machine Learning Operations', description: 'Automate model training, experiment tracking, model versioning, deployment, performance monitoring, drift detection and retraining.' },
-    { index: 19, badge: '19', x: 720, y: 1356, palette: 'violet', glyph: 'llmops', titleLines: ['LLMOps &', 'AgentOps'], subtitle: 'tracing + cost opt', phaseLabel: 'Phase 5 · AI Deployment & Operations Engineering', fullTitle: 'LLMOps & AgentOps', description: 'Deploy, evaluate and monitor Generative AI and Agentic AI applications, including prompt versioning, agent tracing, latency and inference cost optimization.' },
-    { index: 20, badge: '20', x: 440, y: 1356, palette: 'violet', glyph: 'security', titleLines: ['AI Security &', 'Governance'], subtitle: 'guardrails + privacy', phaseLabel: 'Phase 5 · AI Deployment & Operations Engineering', fullTitle: 'AI Security, Governance & Responsible AI', description: 'Implement data privacy, access controls, guardrails, prompt injection protection, auditability, compliance and responsible AI practices.' },
-    { index: 21, badge: '21', x: 160, y: 1356, palette: 'violet', glyph: 'eval', titleLines: ['AI Evaluation &', 'Optimization'], subtitle: 'accuracy + latency', phaseLabel: 'Phase 5 · AI Deployment & Operations Engineering', fullTitle: 'AI Evaluation & Performance Optimization', description: 'Evaluate model accuracy, hallucinations, retrieval quality, agent reliability, system scalability, response latency and operational costs.' },
+    { index: 17, badge: '17', x: 1280, y: 1356, palette: 'violet', glyph: 'devops', titleLines: ['DevOps & Cloud'], subtitle: 'Docker, K8s, CI/CD', phaseLabel: fdePhases[4].title, fullTitle: 'DevOps & Cloud Deployment', description: 'Implement Docker, Kubernetes, CI/CD pipelines, infrastructure automation, cloud deployment and application scaling.' },
+    { index: 18, badge: '18', x: 1000, y: 1356, palette: 'violet', glyph: 'mlops', titleLines: ['MLOps'], subtitle: 'tracking + drift', phaseLabel: fdePhases[4].title, fullTitle: 'MLOps — Machine Learning Operations', description: 'Automate model training, experiment tracking, model versioning, deployment, performance monitoring, drift detection and retraining.' },
+    { index: 19, badge: '19', x: 720, y: 1356, palette: 'violet', glyph: 'llmops', titleLines: ['LLMOps &', 'AgentOps'], subtitle: 'tracing + cost opt', phaseLabel: fdePhases[4].title, fullTitle: 'LLMOps & AgentOps', description: 'Deploy, evaluate and monitor Generative AI and Agentic AI applications, including prompt versioning, agent tracing, latency and inference cost optimization.' },
+    { index: 20, badge: '20', x: 440, y: 1356, palette: 'violet', glyph: 'security', titleLines: ['AI Security &', 'Governance'], subtitle: 'guardrails + privacy', phaseLabel: fdePhases[4].title, fullTitle: 'AI Security, Governance & Responsible AI', description: 'Implement data privacy, access controls, guardrails, prompt injection protection, auditability, compliance and responsible AI practices.' },
+    { index: 21, badge: '21', x: 160, y: 1356, palette: 'violet', glyph: 'eval', titleLines: ['AI Evaluation &', 'Optimization'], subtitle: 'accuracy + latency', phaseLabel: fdePhases[4].title, fullTitle: 'AI Evaluation & Performance Optimization', description: 'Evaluate model accuracy, hallucinations, retrieval quality, agent reliability, system scalability, response latency and operational costs.' },
     // Phase 6 (L -> R)
-    { index: 22, badge: '22', x: 160, y: 1756, palette: 'rose', glyph: 'consult', titleLines: ['Business', 'Consulting'], subtitle: 'discovery + KPIs', phaseLabel: 'Phase 6 · Forward Deployment & Consulting', fullTitle: 'Business Consulting & Requirement Engineering', description: 'Conduct client discovery, understand business processes, identify pain points, define requirements, prioritize AI use cases and establish success metrics.' },
-    { index: 23, badge: '23', x: 440, y: 1756, palette: 'rose', glyph: 'prototype', titleLines: ['AI Solution &', 'Prototyping'], subtitle: 'POCs + MVPs', phaseLabel: 'Phase 6 · Forward Deployment & Consulting', fullTitle: 'AI Solution Consulting & Rapid Prototyping', description: 'Translate client requirements into technical architectures, proof of concepts, minimum viable products and customized AI solutions.' },
-    { index: 24, badge: '24', x: 720, y: 1756, palette: 'rose', glyph: 'transform', titleLines: ['Enterprise', 'Implementation'], subtitle: 'UAT + change + ROI', phaseLabel: 'Phase 6 · Forward Deployment & Consulting', fullTitle: 'Enterprise Implementation & Business Transformation', description: 'Manage client-specific deployment, stakeholder communication, user acceptance testing, adoption, change management and business ROI measurement.' },
-    // Phase 7 + Finale
-    { index: 25, badge: '25', x: 1000, y: 1756, palette: 'indigo', glyph: 'capstone', titleLines: ['Industry', 'Capstone'], subtitle: 'end-to-end client build', phaseLabel: 'Phase 7 · Real-World Enterprise Implementation', fullTitle: 'End-to-End Industry Capstone Project', description: 'Work on a simulated or real client problem covering requirement gathering, data engineering, AI development, full-stack application design, deployment, monitoring and final business presentation.' },
+    { index: 22, badge: '22', x: 160, y: 1756, palette: 'rose', glyph: 'consult', titleLines: ['Business', 'Consulting'], subtitle: 'discovery + KPIs', phaseLabel: fdePhases[5].title, fullTitle: 'Business Consulting & Requirement Engineering', description: 'Conduct client discovery, understand business processes, identify pain points, define requirements, prioritize AI use cases and establish success metrics.' },
+    { index: 23, badge: '23', x: 440, y: 1756, palette: 'rose', glyph: 'prototype', titleLines: ['AI Solution &', 'Prototyping'], subtitle: 'POCs + MVPs', phaseLabel: fdePhases[5].title, fullTitle: 'AI Solution Consulting & Rapid Prototyping', description: 'Translate client requirements into technical architectures, proof of concepts, minimum viable products and customized AI solutions.' },
+    { index: 24, badge: '24', x: 720, y: 1756, palette: 'rose', glyph: 'transform', titleLines: ['Enterprise', 'Implementation'], subtitle: 'UAT + change + ROI', phaseLabel: fdePhases[5].title, fullTitle: 'Enterprise Implementation & Business Transformation', description: 'Manage client-specific deployment, stakeholder communication, user acceptance testing, adoption, change management and business ROI measurement.' },
+    // Consulting capstone and program outcome
+    { index: 25, badge: '25', x: 1000, y: 1756, palette: 'indigo', glyph: 'capstone', titleLines: ['Industry', 'Capstone'], subtitle: 'end-to-end client build', phaseLabel: fdePhases[5].title, fullTitle: 'End-to-End Industry Capstone Project', description: 'Work on a simulated or real client problem covering requirement gathering, data engineering, AI development, full-stack application design, deployment, monitoring and final business presentation.' },
     { index: 26, x: 1280, y: 1756, palette: 'gold', glyph: 'star', titleLines: ['Industry-Ready', 'AI-FDE'], subtitle: 'Understand to Consult' },
   ],
   callouts: [
-    { x: 50, y: 2025, width: 520, height: 108, lines: ['25 full-stack skill modules structured across', '7 enterprise phases — Data + Software + AI', '+ Deployment + Client Consulting.'] },
+    { x: 50, y: 2025, width: 520, height: 108, lines: ['25 full-stack skill modules structured across', '6 enterprise phases — Data + Software + AI', '+ Deployment + Client Consulting.'] },
     { x: 600, y: 2025, width: 520, height: 108, lines: ['Beyond Building AI Models.', 'Delivering Enterprise AI Solutions.', 'Learn. Engineer. Build. Deploy. Transform.'] },
     { x: 1150, y: 2025, width: 520, height: 108, lines: ['End result: an industry-ready AI Forward', 'Deployment Engineer who can understand,', 'architect, build, integrate, deploy & consult.'] },
   ],
@@ -360,12 +378,13 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
     };
   }, []);
 
+  const phases = course === 'fde' ? fdePhases : course === 'apida' ? apidaPhases : undefined;
   const markerId = `${config.idPrefix}-ah-${uniqueId}`;
   const routeId = `${config.idPrefix}-route-${uniqueId}`;
   const moduleNodes = config.nodes.filter((n) => Boolean(n.badge));
 
   return (
-    <section className="dv-roadmap-section" id={sectionId || undefined} aria-label={config.heading}>
+    <section className={`dv-roadmap-section ${phases ? 'numbered-phase-flow' : ''}`} id={sectionId || undefined} aria-label={config.heading}>
       <div className="wrap dv-roadmap-wrap">
         <div className="dv-roadmap-header">
           <div className="dv-roadmap-eyebrow">{config.eyebrow}</div>
@@ -420,6 +439,14 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
                     strokeWidth="3"
                     strokeDasharray="14 10"
                   />
+                  {phases ? (
+                    <g transform={`translate(${phase.labelX} ${phase.labelY - 22})`}>
+                      <rect width={Math.min(phase.width - 36, phase.label.length * 10 + 32)} height="43" rx="12" fill={phase.color} />
+                      <rect x="10" y="-14" width="74" height="24" rx="12" fill="#c43c0d" />
+                      <text x="47" y="3" textAnchor="middle" fill="white" fontSize="14" fontWeight="800">Phase {idx + 1}</text>
+                      <text x="14" y="31" fill="white" fontSize="18" fontWeight="750">{phase.label}</text>
+                    </g>
+                  ) : (
                   <text
                     x={phase.labelX}
                     y={phase.labelY}
@@ -430,6 +457,7 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
                   >
                     {stripPhaseNumber(phase.label)}
                   </text>
+                  )}
                 </g>
               ))}
 
@@ -570,6 +598,28 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
           </div>
         </div>
 
+        {phases && (
+          <div className="phase-flow-mobile">
+            {phases.map((phase, index) => (
+              <details key={phase.title} style={{ '--phase-color': phase.color } as React.CSSProperties}>
+                <summary><span>Phase {index + 1}</span>{phase.title}</summary>
+                <ol start={Number(phase.modules[0])}>
+                  {moduleNodes.filter(node => phase.modules.includes(node.badge!)).map(node => (
+                    <li key={node.index}>
+                      <svg viewBox="-70 -55 140 110" width="74" height="58" aria-hidden="true">
+                        <RoadmapNodeIcon glyph={node.glyph} />
+                      </svg>
+                      <strong>{node.titleLines.join(' ')}</strong>
+                      <small>{node.subtitle}</small>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            ))}
+            <p>{config.nodes[config.nodes.length - 1].titleLines.join(' ')}</p>
+          </div>
+        )}
+
         {/* Detailed Module Breakdown Cards (Matches reference .dg / .dc) */}
         {showDetailCards && (
           <div className="dv-roadmap-detail-block">
@@ -638,7 +688,8 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
   const phaseIndexMap = new Map<string, number>();
 
   moduleNodes.forEach((node) => {
-    const rawLabel = node.phaseLabel || 'Core Phase';
+    const apidaIndex = course === 'apida' ? apidaPhases.findIndex(phase => phase.modules.includes(node.badge!)) : -1;
+    const rawLabel = apidaIndex >= 0 ? `Phase ${apidaIndex + 1} · ${apidaPhases[apidaIndex].title}` : node.phaseLabel || 'Core Phase';
     const existingIdx = phaseIndexMap.get(rawLabel);
 
     if (existingIdx !== undefined) {
@@ -653,14 +704,14 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
     phaseIndexMap.set(rawLabel, phaseIdx);
     const pal = PALETTES[node.palette];
     const parts = rawLabel.split('·').map((part) => part.trim());
-    const phaseTag = parts[0] || `Phase ${phaseIdx + 1}`;
+    const phaseTag = parts.length > 1 ? parts[0] : `Phase ${phaseIdx + 1}`;
     const phaseTitle = parts[1] || rawLabel;
 
     phaseGroups.push({
       phaseNumber: String(phaseIdx + 1).padStart(2, '0'),
       phaseTag,
       phaseTitle,
-      accent: pal.accent,
+      accent: apidaIndex >= 0 ? apidaPhases[apidaIndex].color : pal.accent,
       skills: [
         {
           title: node.fullTitle || node.titleLines.join(' '),
@@ -684,13 +735,13 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
       eyebrow: 'Learning Roadmap',
       heading: 'Data Analytics and AI Curriculum',
       description:
-        'From Data Management and Business Intelligence to Predictive Analytics, AI Deployment and Business Consulting. The APIDA curriculum includes 9 modules across seven phases.',
+        'From Data Management and Business Intelligence to Predictive Analytics, AI Deployment and Business Consulting. The APIDA curriculum includes 9 modules across four phases.',
     },
     fde: {
       eyebrow: 'Learning Roadmap',
       heading: 'AI Forward Deployment Engineering Curriculum',
       description:
-        'From Data and Software Engineering to Enterprise AI Deployment and Business Consulting. The FDE curriculum includes 25 modules across seven phases.',
+        'From Data and Software Engineering to Enterprise AI Deployment and Business Consulting. The FDE curriculum includes 25 modules across six phases.',
     },
   };
 

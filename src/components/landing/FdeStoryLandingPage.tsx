@@ -15,7 +15,7 @@ const faqs = [
   { q: 'What does an AI Forward Deployment Engineer do?', a: 'An FDE works with client teams to define a problem, build and integrate an AI application, deploy it, and measure how it changes the business workflow.' },
   { q: 'How long is the program and how are classes delivered?', a: 'The program runs for 5–6 months, with live online and offline classes and hands-on project work.' },
   { q: 'Who can join?', a: 'The program is open to graduates and working professionals. Basic technical knowledge and logical reasoning are helpful. SQL, Python and statistics come first.' },
-  { q: 'How is the curriculum organized?', a: 'Seven phases cover 25 modules, from data and programming foundations through AI application engineering, deployment, consulting and a client capstone.' },
+  { q: 'How is the curriculum organized?', a: 'Six phases cover 25 modules, from data and programming foundations through AI application engineering, deployment, consulting and a client capstone.' },
   { q: 'Which tools will I use?', a: 'You will work across databases, AI frameworks, application development and deployment. The recommended stack includes alternatives in each category. Projects use a selected framework and cloud platform.' },
   { q: 'What will I deliver in the capstone?', a: 'You will take a real or simulated client problem from requirements to a deployed application, document its performance and present its business value.' },
   { q: 'What career support is included?', a: 'Support includes individual mentorship, CV and LinkedIn preparation, a GitHub project portfolio, interview preparation and placement assistance.' },
