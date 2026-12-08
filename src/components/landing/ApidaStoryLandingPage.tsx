@@ -119,13 +119,10 @@ const PHONE_DISPLAY = '+91 8095 881 188';
 const PHONE_HREF = 'tel:+918095881188';
 
 const QUALIFICATION_OPTIONS: SelectOption[] = [
-  'BTech / BE',
-  'BSc / BCA',
-  'BCom / BBA / BA',
-  'MTech / ME',
-  'MSc / MCA',
-  'MBA / PGDM',
-  'PhD / Research Scholar',
+  'Diploma',
+  'Graduate',
+  'Postgraduate',
+  'Doctorate',
   'Other',
 ].map((v) => ({ value: v, label: v }));
 
@@ -941,15 +938,11 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
     setSubmitError(null);
 
     try {
-      const response = await fetch('https://dv-analytics-crm.vercel.app/api/website-lead', {
+      const response = await fetch('https://crm.dvanalyticsmds.in/api/webhook/elementor-lead', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: payload.toString(),
+        body: payload,
       });
-      const result = await response.json().catch(() => null);
-      if (!response.ok || (result && result.success === false)) {
-        throw new Error(result?.message || 'Unable to submit your application right now.');
-      }
+      if (!response.ok) throw new Error('CRM submission failed');
 
       recordLeadSubmission({
         name: normalizedName,
