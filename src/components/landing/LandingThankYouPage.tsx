@@ -59,7 +59,7 @@ const COURSE_CONFIG_BY_ID: Record<LandingCourseId, CourseThankYouConfig> = {
     title: 'Advanced Program in Industrial Data Analytics & AI (APIDA)',
     brochurePath: '/apida-brochure.pdf',
     landingPageId: 'lp-apida',
-    landingPagePath: '/lp/apida/',
+    landingPagePath: '/data-analytics-gen-ai-agentic-ai-course/',
     conversionSendTo: 'AW-11191882203/9y7ICPOgja0dENuj2tgp',
   },
   apids: {
@@ -68,7 +68,7 @@ const COURSE_CONFIG_BY_ID: Record<LandingCourseId, CourseThankYouConfig> = {
     title: 'Advanced Program in Industrial Data Science with AI Deployment (APIDS)',
     brochurePath: '/APIDS-Brochure.pdf',
     landingPageId: 'lp-apids',
-    landingPagePath: '/lp/apids/',
+    landingPagePath: '/data-science-ai-deployment-engineering-course/',
     conversionSendTo: 'AW-11191882203/798-CNSjjq0dENuj2tgp',
   },
   fde: {
@@ -77,7 +77,7 @@ const COURSE_CONFIG_BY_ID: Record<LandingCourseId, CourseThankYouConfig> = {
     title: 'Master Program in AI Forward Deployment Engineer (FDE)',
     brochurePath: '/ai-forward-deployment-engineer-brochure.pdf',
     landingPageId: 'lp-fde',
-    landingPagePath: '/lp/fde/',
+    landingPagePath: '/ai-forward-deployment-engineering-course/',
     conversionSendTo: 'AW-11191882203/ufKuCOaGj60dENuj2tgp',
   },
 };

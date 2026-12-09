@@ -375,9 +375,9 @@ export const TrackingDashboard: React.FC<TrackingDashboardProps> = ({ onNavigate
   // 2. Page-wise Breakdown with Sub-Tabs: 'landing' vs 'main-site'
   const pageBreakdown = useMemo(() => {
     const CORE_LANDING_PAGES = [
-      { path: '/lp/apids', label: 'APIDS Story Landing Page' },
-      { path: '/lp/apida', label: 'APIDA Story Landing Page' },
-      { path: '/lp/fde', label: 'FDE Story Landing Page' },
+      { path: '/data-science-ai-deployment-engineering-course/', label: 'APIDS Story Landing Page' },
+      { path: '/data-analytics-gen-ai-agentic-ai-course/', label: 'APIDA Story Landing Page' },
+      { path: '/ai-forward-deployment-engineering-course/', label: 'FDE Story Landing Page' },
     ];
 
     const CORE_MAIN_PAGES = [

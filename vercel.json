@@ -51,6 +51,27 @@
       }
     },
     {
+      "src": "^/lp/apids/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/data-science-ai-deployment-engineering-course/"
+      }
+    },
+    {
+      "src": "^/lp/apida/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/data-analytics-gen-ai-agentic-ai-course/"
+      }
+    },
+    {
+      "src": "^/lp/fde/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/ai-forward-deployment-engineering-course/"
+      }
+    },
+    {
       "src": "^/data-science-course-in-bangalore/?$",
       "status": 301,
       "headers": {

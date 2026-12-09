@@ -106,6 +106,9 @@ export const getPageFromPath = (pathname: string): string => {
   if (normalizedPath === '/upcoming-batches') return 'upcoming-batches';
   if (normalizedPath === '/apply-job' || normalizedPath === '/jobs' || normalizedPath === '/careers') return 'apply-job';
   if (normalizedPath === '/workshop/fde' || normalizedPath === '/workshop/fde/') return 'workshop-fde';
+  if (normalizedPath === '/data-science-ai-deployment-engineering-course') return 'lp-apids';
+  if (normalizedPath === '/data-analytics-gen-ai-agentic-ai-course') return 'lp-apida';
+  if (normalizedPath === '/ai-forward-deployment-engineering-course') return 'lp-fde';
   if (normalizedPath === '/lp/apids' || normalizedPath === '/lp/apids/') return 'lp-apids';
   if (normalizedPath === '/lp/apida' || normalizedPath === '/lp/apida/') return 'lp-apida';
   if (normalizedPath === '/lp/fde' || normalizedPath === '/lp/fde/') return 'lp-fde';
@@ -135,9 +138,9 @@ export const getPathFromPage = (pageId: string) => {
   if (pageId === 'upcoming-batches') return '/upcoming-batches/';
   if (pageId === 'apply-job') return '/apply-job/';
   if (pageId === 'workshop-fde') return '/workshop/fde/';
-  if (pageId === 'lp-apids') return '/lp/apids/';
-  if (pageId === 'lp-apida') return '/lp/apida/';
-  if (pageId === 'lp-fde') return '/lp/fde/';
+  if (pageId === 'lp-apids') return '/data-science-ai-deployment-engineering-course/';
+  if (pageId === 'lp-apida') return '/data-analytics-gen-ai-agentic-ai-course/';
+  if (pageId === 'lp-fde') return '/ai-forward-deployment-engineering-course/';
   if (pageId === 'inbound-apids') return '/inbound/apids/';
   if (pageId === 'inbound-apida') return '/inbound/apida/';
   if (pageId === 'lp-apida-thank-you') return '/lp/apida/thank-you/';
