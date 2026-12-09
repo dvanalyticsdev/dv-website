@@ -3,8 +3,8 @@ export const fdeLanding = {
     {
       "id": "phase-1",
       "tag": "PHASE 1",
-      "shortLabel": "Data & Programming Foundations",
-      "title": "Data & Programming Foundations",
+      "shortLabel": "Data Management and Statistics",
+      "title": "Data Management and Statistics",
       "color": "#416bc9",
       "modules": [
         {
@@ -59,8 +59,8 @@ export const fdeLanding = {
     {
       "id": "phase-2",
       "tag": "PHASE 2",
-      "shortLabel": "Data Engineering & Architecture",
-      "title": "Data Engineering & Architecture",
+      "shortLabel": "Data Engineering and Cloud Computing",
+      "title": "Data Engineering and Cloud Computing",
       "color": "#7055bc",
       "modules": [
         {
@@ -93,8 +93,8 @@ export const fdeLanding = {
     {
       "id": "phase-3",
       "tag": "PHASE 3",
-      "shortLabel": "Machine Learning & AI Engineering",
-      "title": "Machine Learning & AI Engineering",
+      "shortLabel": "Machine Learning, LLMs and AI Agent Building",
+      "title": "Machine Learning, LLMs and AI Agent Building",
       "color": "#247d80",
       "modules": [
         {
@@ -175,8 +175,8 @@ export const fdeLanding = {
     {
       "id": "phase-4",
       "tag": "PHASE 4",
-      "shortLabel": "Full-Stack AI Application Engineering",
-      "title": "Full-Stack AI Application Engineering",
+      "shortLabel": "Software Engineering",
+      "title": "Software Engineering",
       "color": "#287654",
       "modules": [
         {
@@ -230,8 +230,8 @@ export const fdeLanding = {
     {
       "id": "phase-5",
       "tag": "PHASE 5",
-      "shortLabel": "AI Deployment & Operations Engineering",
-      "title": "AI Deployment & Operations Engineering",
+      "shortLabel": "AI Deployment",
+      "title": "AI Deployment",
       "color": "#c06732",
       "modules": [
         {
@@ -296,8 +296,8 @@ export const fdeLanding = {
     {
       "id": "phase-6",
       "tag": "PHASE 6",
-      "shortLabel": "Forward Deployment & Business Consulting",
-      "title": "Forward Deployment & Business Consulting",
+      "shortLabel": "Business and End-to-End AI Consulting",
+      "title": "Business and End-to-End AI Consulting",
       "color": "#9c4e79",
       "modules": [
         {
@@ -332,16 +332,7 @@ export const fdeLanding = {
           "topics": [
             "Manage client-specific deployment, stakeholder communication, user acceptance testing, adoption, change management and business ROI measurement."
           ]
-        }
-      ]
-    },
-    {
-      "id": "phase-7",
-      "tag": "PHASE 7",
-      "shortLabel": "Real-World Enterprise Implementation",
-      "title": "Real-World Enterprise Implementation",
-      "color": "#345891",
-      "modules": [
+        },
         {
           "num": "25",
           "title": "End-to-End Industry Capstone Project",

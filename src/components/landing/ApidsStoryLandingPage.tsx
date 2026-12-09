@@ -1294,7 +1294,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                 </div>
                 <div className="af-hero-spec">
                   <span className="af-hero-spec-label">Practical</span>
-                  <span className="af-hero-spec-val">{moduleCount} Modules • {fde ? '7 Phases' : '10 Projects'}</span>
+                  <span className="af-hero-spec-val">{moduleCount} Modules • {fde ? `${fde.phases.length} Phases` : '10 Projects'}</span>
                 </div>
                 <div className="af-hero-spec">
                   <span className="af-hero-spec-label">Career</span>

@@ -61,20 +61,14 @@ const unknownRouteStorageKey = 'dv_unknown_route_redirect';
 
 function HomeHeroHeadings() {
   const mobile = useMediaQuery('(max-width: 768px)');
-  const graduateHeading = 'ANY GRADUATE CAN BE A DATA SCIENTIST';
-  const programHeading = (
-    <>
-      <span>DATA SCIENCE, DATA ANALYTICS &amp; AI</span>{' '}
-      <span>{mobile && 'FORWARD '}DEPLOYMENT ENGINEERING</span>
-    </>
-  );
-
   return (
     <>
       <h1 className="hero-heading-accent hero-front-page-heading hero-desktop-heading">
-        {mobile ? graduateHeading : programHeading}
+        <span>“ANY GRADUATE CAN BE</span>{' '}<span>A DATA SCIENTIST”</span>
       </h1>
-      <h2 className="hero-desktop-subtitle">{mobile ? programHeading : graduateHeading}</h2>
+      <h2 className="hero-desktop-subtitle">
+        DATA SCIENCE, DATA ANALYTICS &amp; AI {mobile && 'FORWARD '}DEPLOYMENT ENGINEERING
+      </h2>
     </>
   );
 }

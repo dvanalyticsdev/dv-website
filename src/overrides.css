@@ -13,6 +13,21 @@
 }
 
 /* Desktop Hero Headings Override */
+@media (min-width: 769px) {
+  .home-intro .hero-desktop-heading-group {
+    container-type: inline-size;
+  }
+
+  .home-intro .hero-desktop-heading {
+    font-size: min(7.7cqw, 3.75rem) !important;
+    line-height: 1.05;
+  }
+
+  .home-intro .hero-desktop-subtitle {
+    text-wrap: balance;
+  }
+}
+
 .hero-heading-become {
   font-size: 2.1rem !important;
 }

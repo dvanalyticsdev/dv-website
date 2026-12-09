@@ -24,12 +24,12 @@ const COURSE_META: Record<
     ariaLabel: 'Data Science and AI Deployment Program Learning Path',
   },
   apida: {
-    badge: '9 Modules • 7 Phases',
+    badge: '9 Modules • 4 Phases',
     hint: 'Explore the complete Data Analytics & AI learning roadmap',
     ariaLabel: 'Data Analytics and AI Program Learning Path',
   },
   fde: {
-    badge: '25 Modules • 7 Phases',
+    badge: '25 Modules • 6 Phases',
     hint: 'Explore the complete AI Forward Deployment Engineering learning roadmap',
     ariaLabel: 'AI Forward Deployment Engineering Learning Path',
   },

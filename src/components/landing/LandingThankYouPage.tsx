@@ -207,7 +207,7 @@ export const LandingThankYouPage: React.FC<LandingThankYouPageProps> = ({ course
                     </span>
                     <div className="lp-ty-highlight-text">
                       <strong>Training: </strong>
-                      Classroom/Online/Corporate/Crash Courses
+                      Classroom/<wbr />Online/<wbr />Corporate/<wbr />Crash Courses
                     </div>
                   </li>
 

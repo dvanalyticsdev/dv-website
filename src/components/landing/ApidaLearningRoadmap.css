@@ -336,3 +336,33 @@
     animation: none;
   }
 }
+.alr-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin-inline: auto;
+  color: #102445;
+}
+
+.af-roadmap-plate .alr-shell { padding-block: 0; }
+.alr-header h2 { margin-block: 6px 10px; font-size: clamp(1.55rem, 3vw, 2.65rem); line-height: 1.15; }
+.alr-header p { max-width: 75ch; line-height: 1.55; }
+.alr-node-copy h3 { color: #102445; }
+.alr-node-copy p { color: #485b72; }
+.alr-node { flex-direction: column; align-items: flex-start; }
+.alr-phase-box { align-items: stretch; gap: 6px; }
+.alr-phase-pill { background: #bf390c; }
+.alr-toggle { display: none; }
+@media (max-width: 980px) {
+  .alr-desktop-badge { display: none; }
+  .alr-toggle {
+    display: flex;
+    position: relative;
+    width: 100%;
+    padding-right: 44px;
+    text-align: left;
+    cursor: pointer;
+    border: 0;
+  }
+  .alr-toggle-mark { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; }
+  .alr-toggle:focus-visible { outline: 3px solid #102445; outline-offset: 3px; }
+  .alr-phase-box:not(.is-open) { display: none; }
+}
