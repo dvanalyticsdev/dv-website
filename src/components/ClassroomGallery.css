@@ -23,6 +23,31 @@
   margin-bottom: 2.5rem;
 }
 
+.cg-feedback {
+  display: flex;
+  justify-content: center;
+  padding-top: 1rem;
+}
+
+.cg-feedback-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid #eac5b7;
+  border-radius: 999px;
+  background: #fff5f1;
+  color: #051f40;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.cg-feedback-link svg { color: #bf400f; flex-shrink: 0; }
+.cg-feedback-link:hover { background: #ffebe2; }
+.cg-feedback-link:focus-visible { outline: 2px solid #051f40; outline-offset: 3px; }
+
 /* ---------- Desktop stage: all pairs share one grid cell, so height never changes ---------- */
 .cg-stage {
   display: grid;

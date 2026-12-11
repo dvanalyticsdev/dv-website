@@ -56,10 +56,7 @@
   box-sizing: border-box;
 }
 
-.af-page h1,
-.af-page h2,
-.af-page h3,
-.af-page h4 {
+.af-page :is(h1, h2, h3, h4):not(:where(.project-reader *)) {
   font-family: var(--af-display);
   color: var(--af-ink-strong);
   margin: 0;
@@ -67,7 +64,7 @@
   text-wrap: balance;
 }
 
-.af-page p {
+.af-page p:not(:where(.project-reader *)) {
   margin: 0;
 }
 
@@ -341,16 +338,30 @@
 /* --------------------------------------------------------------------------
    1. CINEMATIC LUMINOUS HERO + APPLICATION DOSSIER
    -------------------------------------------------------------------------- */
-.af-hero {
+.af-hero,
+.af-sec-paper#outcomes {
+  background: linear-gradient(180deg, #f0f3fa 0%, #e7edf7 100%);
   position: relative;
-  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+}
+
+.af-sec-paper#outcomes {
+  isolation: isolate;
+}
+
+.af-sec-paper#outcomes::before {
+  content: "";
+  z-index: -1;
+}
+
+.af-hero {
   padding-top: clamp(104px, 11vw, 130px);
   padding-bottom: clamp(52px, 6.5vw, 84px);
   border-bottom: 1px solid var(--af-line);
   overflow: hidden;
 }
 
-.af-hero-mesh {
+.af-hero-mesh,
+.af-sec-paper#outcomes::before {
   position: absolute;
   inset: 0;
   background:
@@ -445,19 +456,25 @@
 .af-hero-specs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--af-line-strong);
-  border-bottom: 1px solid var(--af-line-strong);
-  padding-block: 16px;
-  gap: 14px;
+  gap: 10px;
 }
 
 .af-hero-spec {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 12px;
+  background: var(--af-white);
+  border: 1px solid var(--af-line);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(17, 27, 68, .04);
 }
 
 .af-hero-spec-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--af-mono);
   font-size: 0.66rem;
   font-weight: 700;
@@ -466,7 +483,16 @@
   color: var(--af-ink-muted);
 }
 
+.af-hero-spec-label::before {
+  content: '';
+  width: 12px;
+  height: 2px;
+  background: var(--af-accent);
+}
+
 .af-hero-spec-val {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
   font-size: 0.93rem;
   font-weight: 700;
   color: var(--af-ink-strong);
@@ -476,6 +502,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.af-hero-audience .hero-audience-text span {
+  display: block;
+  white-space: normal;
 }
 
 .af-hero-explorer-row {
@@ -848,8 +879,108 @@
   max-width: 100%;
 }
 
-.af-khb-cta {
-  flex-shrink: 0;
+.af-batch-registration {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  width: min(100%, 530px);
+  padding: clamp(14px, 3vw, 26px) clamp(12px, 3vw, 28px);
+  margin-top: clamp(20px, 3vw, 32px);
+  border-radius: clamp(16px, 4vw, 28px);
+  color: white;
+  background: linear-gradient(115deg, #ff9900, #ff7416 76%, #ffbd83);
+  box-shadow: 0 9px 20px #54301129;
+}
+
+.af-batch-registration::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(165deg, #31363c, #171819);
+}
+
+.af-batch-date { display: flex; align-items: center; gap: clamp(8px, 3vw, 22px); text-align: left; }
+.af-batch-date svg { width: clamp(27px, 8vw, 52px); height: auto; color: #ff8519; flex: none; }
+.af-batch-date p { display: grid; gap: 2px; }
+.af-batch-date span { font: 500 clamp(.78rem, 2.7vw, 1.13rem)/1.3 var(--af-body); }
+.af-batch-date time { font: 750 clamp(1rem, 4.2vw, 2rem)/1.2 var(--af-display); }
+.af-batch-register {
+  position: relative;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-left: 1px solid #ffffffb0;
+  background: transparent;
+  color: white;
+  font: 700 clamp(.9rem, 3vw, 1.3rem)/1.25 var(--af-display);
+  cursor: pointer;
+}
+.af-batch-register:is(:hover, :focus-visible),
+:where(.af-roadmap-plate .af-batch-registration:is([data-course="apida"], [data-course="fde"])) .af-batch-register {
+  color: #ffdaae;
+  background: radial-gradient(ellipse, #ff861c29, transparent 75%);
+  text-shadow: 0 0 9px #ff8919bd, 0 0 20px #ff791780;
+}
+.af-batch-register:focus-visible { outline: 2px solid #ffa750; outline-offset: 2px; }
+
+@media (min-width: 769px) {
+  .af-batch-registration {
+    width: min(100%, 460px);
+    margin-inline: auto;
+    padding: 18px 22px;
+    border-radius: 22px;
+  }
+  .af-batch-date { gap: 14px; }
+  .af-batch-date svg { width: 38px; }
+  .af-batch-date span { font-size: .94rem; }
+  .af-batch-date time { font-size: 1.55rem; }
+  .af-batch-register { font-size: 1.06rem; }
+}
+
+.af-batch-rays {
+  position: absolute;
+  width: 26px;
+  top: -15px;
+  right: -6px;
+  color: #ff8118;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .af-batch-registration.is-revealed { animation: af-batch-pop 440ms ease-out; }
+  .af-batch-registration.is-revealed .af-batch-rays {
+    animation: af-register-rays 1.8s ease-in-out infinite;
+  }
+  .af-batch-registration.is-revealed .af-batch-register::after {
+    content: "";
+    position: absolute;
+    inset: 1px 4px;
+    border-radius: 999px;
+    border: 1px solid #ff922f;
+    box-shadow: 0 0 12px #ff85194d;
+    pointer-events: none;
+    animation: af-register-ripple 1.8s ease-out infinite;
+  }
+  @keyframes af-register-rays {
+    0%, 15%, 100% { opacity: 0; transform: translate(-2px, 2px); }
+    28%, 55% { opacity: 1; transform: translate(0, 0); }
+    80% { opacity: .15; }
+  }
+  @keyframes af-register-ripple {
+    0%, 32% { opacity: 0; transform: scale(.85); }
+    50% { opacity: .75; }
+    82%, 100% { opacity: 0; transform: scale(1.08); }
+  }
+  @keyframes af-batch-pop {
+    0% { opacity: .45; transform: translateY(12px) scale(.96); }
+    72% { transform: translateY(-2px) scale(1.012); }
+    100% { opacity: 1; transform: none; }
+  }
 }
 
 .af-khb-grid {
@@ -2798,6 +2929,10 @@ details[open] > summary > .af-mod-toggle::before { content: '−'; }
 }
 
 @media (max-width: 768px) {
+  .af-roadmap-plate .af-batch-registration {
+    margin-inline: auto;
+  }
+
   .af-success-steps {
     grid-template-columns: 1fr;
     gap: 12px;

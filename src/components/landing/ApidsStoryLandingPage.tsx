@@ -10,9 +10,14 @@ import { CompaniesSection } from '../CompaniesSection';
 import { HomeLearningRoadmap } from '../HomeLearningRoadmap';
 import { BrochureLeadModal } from '../BrochureLeadModal';
 import { DemandSalaryExplorer } from '../DemandSalaryExplorer';
+import { IndustryProjectPortfolio } from '../IndustryProjectLibrary';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { HeroAudience } from '../HeroAudience';
+import { ScrollContactBanner } from '../ScrollContactBanner';
+import { CourseBatchRegistration } from './CourseBatchRegistration';
 import { LearningPathExplorer } from '../LearningPathExplorer';
 import { SampleVideoSection } from '../SampleVideoSection';
-import { LEFT_HIGHLIGHTS, RIGHT_HIGHLIGHTS } from '../KeyHighlightsSection';
+import { LEFT_HIGHLIGHTS, RIGHT_HIGHLIGHTS, StudentBenefitsDisclosure } from '../KeyHighlightsSection';
 import { ClassroomGallery } from '../ClassroomGallery';
 import { WhyDvBenefitsGrid } from '../RoadmapSection';
 import { recordLeadSubmission } from '../../services/leadTrackingService';
@@ -495,90 +500,6 @@ const CURRICULUM_PHASES: CurriculumPhaseGroup[] = [
   },
 ];
 
-const PROJECT_LIFECYCLE = [
-  'Business Problem',
-  'Data Sourcing',
-  'Cleaning & Modelling',
-  'Statistical Analysis',
-  'ML / GenAI / Agentic AI',
-  'Evaluation',
-  'API & Cloud Deploy',
-  'Monitoring & ROI',
-].map((title) => ({ title, desc: undefined }));
-
-const INDUSTRY_PROJECTS = [
-  {
-    num: '01',
-    cat: 'Analytics & ML',
-    title: 'Banking Credit Risk',
-    desc: 'Loan origination, performance and collection scorecards; risk segments and lending decision support.',
-    tools: ['SQL', 'Python', 'SAS', 'ML', 'Power BI', 'FastAPI'],
-  },
-  {
-    num: '02',
-    cat: 'Analytics & ML',
-    title: 'Insurance Fraud Detection',
-    desc: 'Policy and claim analysis, suspicious claims triage and fraud probability scoring application.',
-    tools: ['Python', 'SQL', 'ML', 'MLOps'],
-  },
-  {
-    num: '03',
-    cat: 'Analytics & ML',
-    title: 'E-Commerce Customer Intelligence',
-    desc: 'Customer segmentation, purchase propensity, recommendations and lifetime value modelling.',
-    tools: ['Python', 'SQL', 'ML', 'Power BI'],
-  },
-  {
-    num: '04',
-    cat: 'Analytics & ML',
-    title: 'Retail Demand Forecasting',
-    desc: 'Sales trend forecasting, store demand prediction, inventory optimization and executive dashboards.',
-    tools: ['Python', 'Time Series', 'SQL', 'Tableau'],
-  },
-  {
-    num: '05',
-    cat: 'Analytics & ML',
-    title: 'Telecom Churn Prediction',
-    desc: 'Subscriber churn prediction, key churn drivers and targeted retention strategy engine.',
-    tools: ['Python', 'XGBoost', 'SQL', 'MLflow'],
-  },
-  {
-    num: '06',
-    cat: 'Analytics & ML',
-    title: 'Healthcare Predictive Analytics',
-    desc: 'Patient risk scoring and hospital resource utilization using anonymized/synthetic datasets.',
-    tools: ['Python', 'SAS', 'ML', 'Power BI'],
-  },
-  {
-    num: '07',
-    cat: 'GenAI & Agentic',
-    title: 'Enterprise Gen AI Assistant',
-    desc: 'Enterprise document retrieval, semantic search and contextual RAG question answering.',
-    tools: ['LLMs', 'RAG', 'LangChain', 'Vector DBs'],
-  },
-  {
-    num: '08',
-    cat: 'GenAI & Agentic',
-    title: 'Agentic AI Automation',
-    desc: 'Multi-step agents accessing data, analyzing, reporting and executing workflows with approvals.',
-    tools: ['LangGraph', 'CrewAI', 'APIs', 'n8n'],
-  },
-  {
-    num: '09',
-    cat: 'Data Eng & Deploy',
-    title: 'Enterprise Data Pipeline',
-    desc: 'Automated cloud ingestion, transformation, quality validation and distributed data processing.',
-    tools: ['PySpark', 'Databricks', 'Airflow', 'Cloud'],
-  },
-  {
-    num: '10',
-    cat: 'Data Eng & Deploy',
-    title: 'AI Deployment Capstone',
-    desc: 'Full lifecycle: requirements, data, models, FastAPI endpoints, cloud deployment and drift monitoring.',
-    tools: ['Python', 'FastAPI', 'Docker', 'Kubernetes', 'MLflow'],
-  },
-];
-
 const SUCCESS_AT_DV_STEPS = [
   {
     num: '01',
@@ -792,11 +713,9 @@ const OFFICES = [
 export interface ApidsStoryLandingPageProps {
   fde?: {
     phases: CurriculumPhaseGroup[];
-    projects: typeof INDUSTRY_PROJECTS;
     faqs: typeof FAQS_LIST;
     backgrounds: typeof WHO_BACKGROUNDS;
     roadmap: React.ReactNode;
-    lifecycle: { title: string; desc?: string }[];
     comparison: React.ReactNode;
   };
   onNavigateHome?: () => void;
@@ -816,8 +735,6 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
   const formId = `dv_website_lp_${courseId}_registration`;
   const phases = fde?.phases ?? CURRICULUM_PHASES;
   const moduleCount = phases.reduce((count, phase) => count + phase.modules.length, 0);
-  const lifecycle = fde?.lifecycle ?? PROJECT_LIFECYCLE;
-  const projects = fde?.projects ?? INDUSTRY_PROJECTS;
   const faqs = fde?.faqs ?? FAQS_LIST;
   const backgrounds = fde?.backgrounds ?? WHO_BACKGROUNDS;
   const pageRef = useRef<HTMLDivElement>(null);
@@ -852,7 +769,6 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeNav, setActiveNav] = useState('about');
   const [selectedBgIdx, setSelectedBgIdx] = useState(0);
-  const [projectFilter, setProjectFilter] = useState<string>('all');
   const [reviewIdx, setReviewIdx] = useState(0);
   const [reviewPaused, setReviewPaused] = useState(false);
   const [showAllFaqs, setShowAllFaqs] = useState(false);
@@ -966,16 +882,13 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
     [reviewIdx, totalReviews],
   );
 
-  const visibleProjects = useMemo(() => {
-    if (projectFilter === 'all') return projects;
-    return projects.filter((p) => p.cat === projectFilter);
-  }, [projectFilter, projects]);
 
   const visibleFaqs = useMemo(
     () => (showAllFaqs ? faqs : faqs.slice(0, 5)),
     [showAllFaqs, faqs],
   );
 
+  const isMobile = useMediaQuery('(max-width: 768px)');
   const scrollToForm = () => {
     setMobileMenuOpen(false);
     const el = document.getElementById(`${courseId}-hero-lead-form`);
@@ -1138,6 +1051,8 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
 
   const activeBg = backgrounds[selectedBgIdx];
 
+  const batchRegistration = <CourseBatchRegistration course={fde ? 'fde' : 'apids'} onRegister={scrollToForm} />;
+
   return (
     <div ref={pageRef} className="af-page">
       <FoundryFonts />
@@ -1281,7 +1196,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
               </h1>
 
               <p className="af-hero-sub">
-                {fde ? 'From Data & Software Engineering to Enterprise AI Deployment and Business Consulting' : 'Master Data Science. Build Intelligent AI Solutions. Deploy Real-World Applications.'}
+                {fde ? 'The Advanced Program in AI Forward Deployment Engineering equips professionals with expertise in Generative AI, Agentic AI, LLMs, cloud computing and enterprise AI deployment. As organizations increasingly adopt AI-driven automation, this program prepares learners to build, integrate, deploy and manage scalable AI solutions, addressing current job requirements and future industry demand.' : 'The Advanced Program in Industrial Data Science with AI Deployment Engineering equips professionals with expertise in Data Analytics, Machine Learning, Generative AI, Agentic AI and production deployment. Designed for evolving industry demands, this program prepares learners to build, automate, deploy and manage scalable AI solutions for current and future career opportunities.'}
               </p>
 
               <div className="af-hero-specs">
@@ -1303,13 +1218,9 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="af-hero-ctas">
-                <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
-                  <PhoneIcon />
-                  <span>Call Advisor: {PHONE_DISPLAY}</span>
-                </a>
+              <div className="af-hero-audience">
+                <HeroAudience />
               </div>
-
               <div className="hero-cta-actions hero-cta-row-3 af-hero-explorer-row">
                 <DemandSalaryExplorer />
                 <LearningPathExplorer course={fde ? 'fde' : 'apids'} />
@@ -1325,11 +1236,11 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="af-hero-proof">
-                <span><strong>16+ Years</strong> Expertise</span>
-                <span><strong>10,000+</strong> Trained</span>
-                <span><strong>300+</strong> Batches</span>
-                <span><strong>India &amp; Dubai</strong></span>
+              <div className="af-hero-ctas">
+                <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
+                  <PhoneIcon />
+                  <span>Call Advisor: {PHONE_DISPLAY}</span>
+                </a>
               </div>
             </div>
 
@@ -1504,44 +1415,40 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={scrollToForm}
-                className="af-btn af-btn--primary af-khb-cta"
-              >
-                Book Free Career Counselling →
-              </button>
             </div>
 
-            <div className="af-khb-grid">
-              <ul className="af-khb-col">
-                {LEFT_HIGHLIGHTS.map((item) => (
-                  <li key={item.title} className="af-khb-card">
-                    <div className="af-khb-card-text">
-                      <strong>{item.title}</strong>
-                      <span>{item.subtitle}</span>
-                    </div>
-                    <div className="af-khb-icon" aria-hidden="true">
-                      {item.icon}
-                    </div>
-                  </li>
-                ))}
-              </ul>
+            <StudentBenefitsDisclosure>
+              <div className="af-khb-grid">
+                <ul className="af-khb-col">
+                  {LEFT_HIGHLIGHTS.map((item) => (
+                    <li key={item.title} className="af-khb-card">
+                      <div className="af-khb-card-text">
+                        <strong>{item.title}</strong>
+                        <span>{item.subtitle}</span>
+                      </div>
+                      <div className="af-khb-icon" aria-hidden="true">
+                        {item.icon}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
 
-              <ul className="af-khb-col">
-                {RIGHT_HIGHLIGHTS.map((item) => (
-                  <li key={item.title} className="af-khb-card">
-                    <div className="af-khb-card-text">
-                      <strong>{item.title}</strong>
-                      <span>{item.subtitle}</span>
-                    </div>
-                    <div className="af-khb-icon" aria-hidden="true">
-                      {item.icon}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <ul className="af-khb-col">
+                  {RIGHT_HIGHLIGHTS.map((item) => (
+                    <li key={item.title} className="af-khb-card">
+                      <div className="af-khb-card-text">
+                        <strong>{item.title}</strong>
+                        <span>{item.subtitle}</span>
+                      </div>
+                      <div className="af-khb-icon" aria-hidden="true">
+                        {item.icon}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </StudentBenefitsDisclosure>
+            {!isMobile && batchRegistration}
           </div>
         </section>
 
@@ -1552,6 +1459,7 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
           <div className="af-wrap">
             {fde?.roadmap ?? <HomeLearningRoadmap />}
           </div>
+          {isMobile && <div className="af-wrap">{batchRegistration}</div>}
         </div>
 
         {/* ===================================================================
@@ -1647,73 +1555,8 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
           </div>
         </section>
 
-        {/* ===================================================================
-            8. 10 HANDS-ON INDUSTRY PROJECTS (FILTERABLE + LIFECYCLE STRIP)
-           =================================================================== */}
-        <section className="af-sec-white" id="projects">
-          <div className="af-wrap">
-            <span className="af-eyebrow">Hands-On Industry Projects</span>
-            <h2 className="af-sec-title">
-              {projects.length} End-to-End <span className="af-italic af-accent-text">Production Projects.</span>
-            </h2>
-
-            <div id={fde ? 'fde-lifecycle' : undefined} className="af-lifecycle-strip" aria-label="Project lifecycle">
-              {lifecycle.map((step, i) => (
-                <React.Fragment key={step.title}>
-                  <span className="af-lifecycle-step" title={step.desc}>{step.title}</span>
-                  {i < lifecycle.length - 1 && (
-                    <span className="af-lifecycle-sep" aria-hidden="true">→</span>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-
-            <div className="af-bg-pills" role="tablist" aria-label="Filter industry projects">
-              {[{ id: 'all', label: 'All 10 Projects' }, ...Array.from(new Set(projects.map((p) => p.cat)), (cat) => ({
-                id: cat,
-                label: `${cat === 'Data Eng & Deploy' ? 'Data Eng & Cloud' : cat} (${projects.filter((p) => p.cat === cat).length})`,
-              }))].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={projectFilter === tab.id}
-                  className={`af-bg-pill ${projectFilter === tab.id ? 'is-active' : ''}`}
-                  onClick={() => setProjectFilter(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="af-projects-grid">
-              {visibleProjects.map((proj) => (
-                <article key={proj.num} className="af-project-card">
-                  <div className="af-project-top">
-                    <span className="af-project-num">PROJECT {proj.num}</span>
-                    <span className="af-project-cat">{proj.cat}</span>
-                  </div>
-                  <h3>{proj.title}</h3>
-                  <p>{proj.desc}</p>
-                  <div className="af-mod-tools">
-                    {proj.tools.map((t) => (
-                      <span key={t} className="af-mod-tool-chip">{t}</span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="af-curr-note-bar" style={{ marginTop: '24px' }}>
-              <p>
-                <strong>See how our students build &amp; deploy live projects.</strong> Attend a free
-                interactive demo class with our lead faculty.
-              </p>
-              <button type="button" onClick={scrollToForm} className="af-btn af-btn--primary">
-                Attend Free Demo Class →
-              </button>
-            </div>
-          </div>
+        <section className="course-projects-section industry-projects-section container" id="projects">
+          <IndustryProjectPortfolio landing />
         </section>
 
         {/* ===================================================================
@@ -2055,21 +1898,23 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
       </footer>
 
       {/* MOBILE STICKY BOTTOM BAR (46px TAP TARGETS) */}
-      <div className="af-mobile-bar" role="region" aria-label="Mobile quick actions">
-        <div className="af-mobile-bar-grid">
-          <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
-            <PhoneIcon />
-            <span>Call</span>
-          </a>
-          <button type="button" className="af-btn af-btn--ghost-dark" onClick={() => setIsBrochureOpen(true)}>
-            <DownloadIcon />
-            <span>Curriculum</span>
-          </button>
-          <button type="button" className="af-btn af-btn--primary" onClick={scrollToForm}>
-            Apply Now →
-          </button>
+      <ScrollContactBanner onRequestCall={scrollToForm} landingActions={(
+        <div className="af-mobile-bar" role="region" aria-label="Mobile quick actions">
+          <div className="af-mobile-bar-grid">
+            <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
+              <PhoneIcon />
+              <span>Call</span>
+            </a>
+            <button type="button" className="af-btn af-btn--ghost-dark" onClick={() => setIsBrochureOpen(true)}>
+              <DownloadIcon />
+              <span>Curriculum</span>
+            </button>
+            <button type="button" className="af-btn af-btn--primary" onClick={scrollToForm}>
+              Apply Now →
+            </button>
+          </div>
         </div>
-      </div>
+      )} />
 
       {/* Brochure Modal */}
       <BrochureLeadModal

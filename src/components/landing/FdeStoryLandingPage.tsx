@@ -56,11 +56,9 @@ function RoleComparison() {
 
 const program = {
   phases: fdeLanding.phases,
-  projects: fdeLanding.projects,
   backgrounds,
   faqs,
   roadmap: <CourseRoadmapFlowchart course="fde" showDetailCards={false} />,
-  lifecycle: fdeLanding.lifecycle,
   comparison: <RoleComparison />,
 };
 

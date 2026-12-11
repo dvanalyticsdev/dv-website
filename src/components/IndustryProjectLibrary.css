@@ -154,7 +154,9 @@ html:has(.project-reader[open]) { overflow: hidden; }
   background: radial-gradient(ellipse at 100% 0%, #195a99, transparent 65%), #061f42;
   color: #dfebff;
 }
-.project-masthead h2 {
+.project-reader .project-masthead .project-reader-title {
+  font-family: var(--font-family-heading);
+  font-weight: 750;
   margin: 0;
   font-size: clamp(1.75rem, 3vw, 2.65rem);
   line-height: 1.12;
@@ -213,6 +215,7 @@ html:has(.project-reader[open]) { overflow: hidden; }
 .project-table tbody tr:nth-child(odd) { background: #e8f0fa; }
 .project-table tbody th { width: 32%; color: #173c75; }
 @media (max-width: 768px) {
+  .project-reader-title > span { display: block; }
   .project-library { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-inline: 16px; }
   .project-reader { width: 100vw; height: 96dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
   .project-reader[open] { grid-template-columns: minmax(0, 1fr); }

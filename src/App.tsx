@@ -1,3 +1,4 @@
+import { HeroAudience } from './components/HeroAudience';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
@@ -203,7 +204,9 @@ function App() {
       return () => window.cancelAnimationFrame(rafId);
     }
 
-    window.scrollTo(0, 0);
+    if (activePage !== 'home' || window.location.hash !== '#reviews') {
+      window.scrollTo(0, 0);
+    }
   }, [activePage]);
 
   useEffect(() => {
@@ -478,11 +481,7 @@ function App() {
               </div>
 
               <div className="hero-desc hero-copy-block hero-audience-block">
-                <h2 className="hero-copy-title">Who Can Join?</h2>
-                <p className="hero-audience-text">
-                  <span>Freshers | Graduates (Technical &amp; Non-Technical)</span>
-                  <span>Masters (Technical &amp; Non-Technical) | Working Professionals | Researchers | Entrepreneurs</span>
-                </p>
+                <HeroAudience />
                 <div className="hero-cta-actions hero-cta-row-3">
                   <DemandSalaryExplorer />
                   <LearningPathExplorer />

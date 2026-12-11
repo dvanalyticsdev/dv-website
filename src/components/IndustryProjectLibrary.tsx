@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { industryProjects, type ProjectBlock, type ProjectDocument } from '../data/industryProjects';
 import './IndustryProjectLibrary.css';
 
@@ -49,7 +49,31 @@ function sectionLabel(heading: string) {
 const learningPathLabel = 'End-to-end project learning path';
 const sectionTargetSelector = '[data-project-section-target]';
 
-export function IndustryProjectLibrary() {
+export function IndustryProjectPortfolio({ landing = false }: { landing?: boolean }) {
+  return (
+    <>
+      {landing ? (
+        <header>
+          <span className="af-eyebrow">Hands-On Industry Projects</span>
+          <h2 className="af-sec-title">
+            End-to-End <span className="af-italic af-accent-text">Production Projects.</span>
+          </h2>
+          <p>Choose an industry to explore its five projects, implementation steps and career paths.</p>
+        </header>
+      ) : (
+        <div className="projects-header text-center">
+          <span className="section-subtitle">Practical Portfolio</span>
+          <h2 className="section-title">Industry Projects</h2>
+          <div className="title-underline center" />
+          <p className="projects-intro">Choose an industry to explore its five projects, implementation steps and career paths.</p>
+        </div>
+      )}
+      <IndustryProjectLibrary />
+    </>
+  );
+}
+
+function IndustryProjectLibrary() {
   const [project, setProject] = useState<ProjectDocument | null>(null);
   const reader = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -133,7 +157,13 @@ export function IndustryProjectLibrary() {
         </nav>
         <div className="project-document" ref={body} tabIndex={0} onScroll={updatePosition}>
           <div className="project-masthead">
-            <h2 id="project-document-title">{project?.title}</h2>
+            <h2 id="project-document-title" className="project-reader-title">
+              {project?.sector === 'credit'
+                ? project.title.split(/ (?=Risk Analytics|Deployment Engineering)/).map((line, index) => (
+                    <Fragment key={line}>{index > 0 && ' '}<span>{line}</span></Fragment>
+                  ))
+                : project?.title}
+            </h2>
             <p>{project?.intro}</p>
           </div>
           {project?.sections.map(({ heading, blocks }, index) => (

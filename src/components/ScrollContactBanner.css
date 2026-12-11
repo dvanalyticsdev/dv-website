@@ -21,6 +21,13 @@ body {
   display: none;
 }
 
+.landing-contact-dock { z-index: 98; }
+.landing-contact-dock[inert] { transform: translateY(110%); }
+.landing-contact-dock .af-mobile-bar { position: static; pointer-events: auto; padding-bottom: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-contact-dock { transition: transform 180ms ease-out; }
+}
+
 .scroll-contact-banner {
   position: relative;
   width: 100%;

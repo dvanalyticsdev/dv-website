@@ -10,9 +10,14 @@ import { googleReviewsData, GOOGLE_REVIEWS_LINK } from '../../data/googleReviews
 import { CompaniesSection } from '../CompaniesSection';
 import { BrochureLeadModal } from '../BrochureLeadModal';
 import { DemandSalaryExplorer } from '../DemandSalaryExplorer';
+import { IndustryProjectPortfolio } from '../IndustryProjectLibrary';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { HeroAudience } from '../HeroAudience';
+import { ScrollContactBanner } from '../ScrollContactBanner';
+import { CourseBatchRegistration } from './CourseBatchRegistration';
 import { LearningPathExplorer } from '../LearningPathExplorer';
 import { SampleVideoSection } from '../SampleVideoSection';
-import { LEFT_HIGHLIGHTS, RIGHT_HIGHLIGHTS } from '../KeyHighlightsSection';
+import { LEFT_HIGHLIGHTS, RIGHT_HIGHLIGHTS, StudentBenefitsDisclosure } from '../KeyHighlightsSection';
 import { ClassroomGallery } from '../ClassroomGallery';
 import { WhyDvBenefitsGrid } from '../RoadmapSection';
 import { CourseRoadmapFlowchart } from './CourseRoadmapFlowchart';
@@ -360,108 +365,6 @@ const EXECUTION_LIFECYCLE = [
   { num: '09', title: 'Business Impact & ROI', desc: 'Monitor outcomes, improve business performance and measure ROI.' },
 ];
 
-const PROJECT_LIFECYCLE = [
-  'Business Problem',
-  'Data Sourcing',
-  'Cleaning & Transformation',
-  'Statistical Analysis',
-  'Dashboards & ML',
-  'Gen AI & Agents',
-  'Deployment & Monitoring',
-  'Business Recommendations',
-];
-
-const INDUSTRY_PROJECTS = [
-  {
-    num: '01',
-    industry: 'Banking',
-    cat: 'BFSI & Risk',
-    title: 'Credit Risk Analytics & Loan Default Prediction',
-    desc: 'Loan origination scoring, credit risk scorecards, default probability modelling, and automated portfolio monitoring.',
-    tools: ['SQL', 'SAS', 'Python', 'Power BI', 'ML', 'AI Agents'],
-  },
-  {
-    num: '02',
-    industry: 'Banking Collection',
-    cat: 'BFSI & Risk',
-    title: 'Collection & Recovery Strategy Optimization',
-    desc: 'Delinquency bucket analytics, recovery propensity scoring, and optimized collector outreach prioritization.',
-    tools: ['SQL', 'SAS', 'Python', 'Power BI', 'XGBoost'],
-  },
-  {
-    num: '03',
-    industry: 'Insurance',
-    cat: 'BFSI & Risk',
-    title: 'Claim Analytics & Fraud Detection',
-    desc: 'Policy performance monitoring, anomaly-based claims fraud detection, and agentic claims triage workflows.',
-    tools: ['SQL', 'SAS', 'Python', 'ML', 'Agentic AI'],
-  },
-  {
-    num: '04',
-    industry: 'Finance',
-    cat: 'BFSI & Risk',
-    title: 'Revenue Forecasting & Profitability Analytics',
-    desc: 'Time-series revenue projection, margin driver decomposition, and executive financial KPI dashboards.',
-    tools: ['Excel + AI', 'SQL', 'Power BI', 'Python'],
-  },
-  {
-    num: '05',
-    industry: 'Retail',
-    cat: 'Retail & Growth',
-    title: 'Sales Analytics & Demand Forecasting',
-    desc: 'Store-level sales tracking, seasonality forecasting, profitability analysis, and inventory optimization.',
-    tools: ['Excel', 'SQL', 'Python', 'Power BI', 'Tableau'],
-  },
-  {
-    num: '06',
-    industry: 'E-Commerce',
-    cat: 'Retail & Growth',
-    title: 'Customer Segmentation & Purchase Prediction',
-    desc: 'RFM clustering, next-purchase propensity modelling, and Gen AI-assisted personalization insights.',
-    tools: ['SQL', 'Python', 'Scikit-learn', 'Tableau', 'Gen AI'],
-  },
-  {
-    num: '07',
-    industry: 'Marketing',
-    cat: 'Retail & Growth',
-    title: 'Campaign Performance & Customer Response Prediction',
-    desc: 'Multi-channel attribution, customer acquisition funnel analytics, conversion prediction, and campaign ROI.',
-    tools: ['SQL', 'Python', 'Power BI', 'ML', 'Gen AI'],
-  },
-  {
-    num: '08',
-    industry: 'Telecom',
-    cat: 'Enterprise Ops',
-    title: 'Customer Churn Prediction & Retention Strategy',
-    desc: 'Early churn risk identification, customer lifetime value (CLV) modelling, and AI-automated retention triggers.',
-    tools: ['SQL', 'Python', 'ML', 'Tableau', 'AI Automation'],
-  },
-  {
-    num: '09',
-    industry: 'Healthcare',
-    cat: 'Enterprise Ops',
-    title: 'Patient Risk & Healthcare Cost Analytics',
-    desc: 'Patient readmission risk scoring, hospital resource utilization, and healthcare cost optimization dashboards.',
-    tools: ['SQL', 'SAS', 'Python', 'Power BI', 'Gen AI'],
-  },
-  {
-    num: '10',
-    industry: 'Manufacturing',
-    cat: 'Enterprise Ops',
-    title: 'Quality Analytics & Predictive Maintenance',
-    desc: 'Production yield tracking, supplier quality scorecards, defect root-cause analysis, and equipment maintenance forecasting.',
-    tools: ['Excel', 'SQL', 'Power BI', 'Python', 'ML'],
-  },
-  {
-    num: '11',
-    industry: 'Human Resources',
-    cat: 'Enterprise Ops',
-    title: 'Employee Performance & Attrition Prediction',
-    desc: 'Workforce engagement analytics, attrition risk modelling, and executive people-analytics dashboards.',
-    tools: ['Excel + AI', 'SQL', 'Python', 'Power BI', 'ML'],
-  },
-];
-
 const SUCCESS_AT_DV_STEPS = [
   { num: '01', title: 'Conceptual learning', desc: 'Strong analytics, programming and AI foundations.' },
   { num: '02', title: 'Practical assignments', desc: 'Regular hands-on coding and business exercises.' },
@@ -677,7 +580,6 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedBgIdx, setSelectedBgIdx] = useState(0);
   const [openLifecycleSteps, setOpenLifecycleSteps] = useState<string[]>([]);
-  const [projectFilter, setProjectFilter] = useState<string>('all');
   const [reviewIdx, setReviewIdx] = useState(0);
   const [reviewPaused, setReviewPaused] = useState(false);
   const [showAllFaqs, setShowAllFaqs] = useState(false);
@@ -771,16 +673,13 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
     return () => ctx.revert();
   }, []);
 
-  const visibleProjects = useMemo(() => {
-    if (projectFilter === 'all') return INDUSTRY_PROJECTS;
-    return INDUSTRY_PROJECTS.filter((p) => p.cat === projectFilter);
-  }, [projectFilter]);
 
   const visibleFaqs = useMemo(
     () => (showAllFaqs ? FAQS_LIST : FAQS_LIST.slice(0, 5)),
     [showAllFaqs],
   );
 
+  const isMobile = useMediaQuery('(max-width: 768px)');
   const scrollToForm = () => {
     const el = document.getElementById('apida-hero-lead-form');
     if (el) {
@@ -931,6 +830,8 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
   );
 
   const activeBg = WHO_BACKGROUNDS[selectedBgIdx];
+
+  const batchRegistration = <CourseBatchRegistration course="apida" onRegister={scrollToForm} />;
 
   return (
     <div ref={pageRef} className="af-page">
@@ -1093,9 +994,11 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
               </h1>
 
               <p className="af-hero-sub">
-                <strong>Beyond Reporting &amp; Visualization. Driving Business Decisions with AI.</strong>{' '}
-                Progress from managing business data and building dashboards to developing
-                predictive models, automating workflows, and deploying AI solutions.
+                The Advanced Program in Industrial Data Analytics with Gen AI &amp; Agentic AI equips
+                professionals with expertise in data management, business intelligence, predictive
+                analytics, generative AI and intelligent automation. Designed for evolving industry
+                demands, the program prepares learners for high-growth analytics careers by combining
+                practical business applications with emerging AI technologies.
               </p>
 
               <div className="af-hero-specs" role="list" aria-label="APIDA program snapshot">
@@ -1117,13 +1020,9 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="af-hero-ctas">
-                <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
-                  <PhoneIcon />
-                  <span>Call Advisor: {PHONE_DISPLAY}</span>
-                </a>
+              <div className="af-hero-audience">
+                <HeroAudience />
               </div>
-
               <div className="hero-cta-actions hero-cta-row-3 af-hero-explorer-row">
                 <DemandSalaryExplorer />
                 <LearningPathExplorer course="apida" />
@@ -1139,11 +1038,11 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="af-hero-proof">
-                <span><strong>16+ Years</strong> Expertise</span>
-                <span><strong>10,000+</strong> Trained</span>
-                <span><strong>300+</strong> Batches</span>
-                <span><strong>India &amp; Dubai</strong></span>
+              <div className="af-hero-ctas">
+                <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
+                  <PhoneIcon />
+                  <span>Call Advisor: {PHONE_DISPLAY}</span>
+                </a>
               </div>
             </div>
 
@@ -1314,44 +1213,40 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={scrollToForm}
-                className="af-btn af-btn--primary af-khb-cta"
-              >
-                Book Free Career Counselling →
-              </button>
             </div>
 
-            <div className="af-khb-grid">
-              <ul className="af-khb-col">
-                {LEFT_HIGHLIGHTS.map((item) => (
-                  <li key={item.title} className="af-khb-card">
-                    <div className="af-khb-card-text">
-                      <strong>{item.title}</strong>
-                      <span>{item.subtitle}</span>
-                    </div>
-                    <div className="af-khb-icon" aria-hidden="true">
-                      {item.icon}
-                    </div>
-                  </li>
-                ))}
-              </ul>
+            <StudentBenefitsDisclosure>
+              <div className="af-khb-grid">
+                <ul className="af-khb-col">
+                  {LEFT_HIGHLIGHTS.map((item) => (
+                    <li key={item.title} className="af-khb-card">
+                      <div className="af-khb-card-text">
+                        <strong>{item.title}</strong>
+                        <span>{item.subtitle}</span>
+                      </div>
+                      <div className="af-khb-icon" aria-hidden="true">
+                        {item.icon}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
 
-              <ul className="af-khb-col">
-                {RIGHT_HIGHLIGHTS.map((item) => (
-                  <li key={item.title} className="af-khb-card">
-                    <div className="af-khb-card-text">
-                      <strong>{item.title}</strong>
-                      <span>{item.subtitle}</span>
-                    </div>
-                    <div className="af-khb-icon" aria-hidden="true">
-                      {item.icon}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <ul className="af-khb-col">
+                  {RIGHT_HIGHLIGHTS.map((item) => (
+                    <li key={item.title} className="af-khb-card">
+                      <div className="af-khb-card-text">
+                        <strong>{item.title}</strong>
+                        <span>{item.subtitle}</span>
+                      </div>
+                      <div className="af-khb-icon" aria-hidden="true">
+                        {item.icon}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </StudentBenefitsDisclosure>
+            {!isMobile && batchRegistration}
           </div>
         </section>
 
@@ -1360,6 +1255,7 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
            =================================================================== */}
         <div className="af-roadmap-plate" id="learning-path">
           <CourseRoadmapFlowchart course="apida" showDetailCards={false} />
+          {isMobile && <div className="af-wrap">{batchRegistration}</div>}
         </div>
 
         {/* ===================================================================
@@ -1539,76 +1435,8 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
           </div>
         </section>
 
-        {/* ===================================================================
-            8. 11 HANDS-ON INDUSTRY PROJECTS (FILTERABLE + LIFECYCLE STRIP)
-           =================================================================== */}
-        <section className="af-sec-white" id="projects">
-          <div className="af-wrap">
-            <span className="af-eyebrow">Hands-On Industry Projects</span>
-            <h2 className="af-sec-title">
-              11 Industry Projects.{' '}
-              <span className="af-italic af-accent-text">Production-Grade Portfolios.</span>
-            </h2>
-
-            <div className="af-lifecycle-strip" aria-label="End-to-end project methodology">
-              {PROJECT_LIFECYCLE.map((step, i) => (
-                <React.Fragment key={step}>
-                  <span className="af-lifecycle-step">{step}</span>
-                  {i < PROJECT_LIFECYCLE.length - 1 && (
-                    <span className="af-lifecycle-sep" aria-hidden="true">→</span>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-
-            <div className="af-bg-pills" role="tablist" aria-label="Filter industry projects">
-              {[
-                { id: 'all', label: 'All 11 Projects' },
-                { id: 'BFSI & Risk', label: 'BFSI & Finance (4)' },
-                { id: 'Retail & Growth', label: 'Retail & Marketing (3)' },
-                { id: 'Enterprise Ops', label: 'Telecom, Health & Ops (4)' },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={projectFilter === tab.id}
-                  className={`af-bg-pill ${projectFilter === tab.id ? 'is-active' : ''}`}
-                  onClick={() => setProjectFilter(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="af-projects-grid">
-              {visibleProjects.map((proj) => (
-                <article key={proj.num} className="af-project-card">
-                  <div className="af-project-top">
-                    <span className="af-project-num">PROJECT {proj.num}</span>
-                    <span className="af-project-cat">{proj.industry}</span>
-                  </div>
-                  <h3>{proj.title}</h3>
-                  <p>{proj.desc}</p>
-                  <div className="af-mod-tools">
-                    {proj.tools.map((t) => (
-                      <span key={t} className="af-mod-tool-chip">{t}</span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="af-curr-note-bar" style={{ marginTop: '24px' }}>
-              <p>
-                <strong>See how our students build &amp; deploy live APIDA projects.</strong> Attend
-                a free interactive demo class with our lead faculty.
-              </p>
-              <button type="button" onClick={scrollToForm} className="af-btn af-btn--primary">
-                Attend Free Demo Class →
-              </button>
-            </div>
-          </div>
+        <section className="course-projects-section industry-projects-section container" id="projects">
+          <IndustryProjectPortfolio landing />
         </section>
 
         {/* ===================================================================
@@ -1955,21 +1783,23 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
       </footer>
 
       {/* MOBILE STICKY BOTTOM BAR */}
-      <div className="af-mobile-bar" role="region" aria-label="Mobile quick actions">
-        <div className="af-mobile-bar-grid">
-          <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
-            <PhoneIcon />
-            <span>Call</span>
-          </a>
-          <button type="button" className="af-btn af-btn--ghost-dark" onClick={() => setIsBrochureOpen(true)}>
-            <DownloadIcon />
-            <span>Curriculum</span>
-          </button>
-          <button type="button" className="af-btn af-btn--primary" onClick={scrollToForm}>
-            Apply Now →
-          </button>
+      <ScrollContactBanner onRequestCall={scrollToForm} landingActions={(
+        <div className="af-mobile-bar" role="region" aria-label="Mobile quick actions">
+          <div className="af-mobile-bar-grid">
+            <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
+              <PhoneIcon />
+              <span>Call</span>
+            </a>
+            <button type="button" className="af-btn af-btn--ghost-dark" onClick={() => setIsBrochureOpen(true)}>
+              <DownloadIcon />
+              <span>Curriculum</span>
+            </button>
+            <button type="button" className="af-btn af-btn--primary" onClick={scrollToForm}>
+              Apply Now →
+            </button>
+          </div>
         </div>
-      </div>
+      )} />
 
       {/* APIDA Brochure Modal */}
       <BrochureLeadModal

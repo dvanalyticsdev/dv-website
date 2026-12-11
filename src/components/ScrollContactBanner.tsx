@@ -3,10 +3,26 @@ import './ScrollContactBanner.css';
 
 interface ScrollContactBannerProps {
   onRequestCall: () => void;
+  landingActions?: React.ReactNode;
 }
 
-export const ScrollContactBanner: React.FC<ScrollContactBannerProps> = ({ onRequestCall }) => {
+export const ScrollContactBanner: React.FC<ScrollContactBannerProps> = ({ onRequestCall, landingActions }) => {
   const dockRef = useRef<HTMLDivElement | null>(null);
+  const isLanding = Boolean(landingActions);
+  const [hidden, setHidden] = React.useState(false);
+
+  useEffect(() => {
+    if (!isLanding) return;
+    let lastY = Math.max(0, window.scrollY);
+    const handleScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (y > 0 && Math.abs(y - lastY) < 6) return;
+      setHidden(y > lastY && y > 0);
+      lastY = y;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isLanding]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -40,9 +56,9 @@ export const ScrollContactBanner: React.FC<ScrollContactBannerProps> = ({ onRequ
   };
 
   return (
-    <div ref={dockRef} className="mobile-bottom-dock">
+    <div ref={dockRef} className={`mobile-bottom-dock${isLanding ? ' landing-contact-dock' : ''}`} inert={hidden}>
       {/* Mobile-only grouped action buttons row directly above the contact bar */}
-      <div className="mobile-bottom-actions-row">
+      {landingActions ?? <div className="mobile-bottom-actions-row">
         <button
           type="button"
           className="mobile-dock-counselling-btn"
@@ -89,7 +105,7 @@ export const ScrollContactBanner: React.FC<ScrollContactBannerProps> = ({ onRequ
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
         </a>
-      </div>
+      </div>}
 
       {/* Persistent Sticky Contact Bar */}
       <div

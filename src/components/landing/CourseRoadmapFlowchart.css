@@ -595,7 +595,9 @@
 .phase-flow-mobile { display: none; }
 @media (max-width: 900px) {
   .numbered-phase-flow .dv-roadmap-card { display: none; }
-  .phase-flow-mobile { display: grid; gap: 14px; }
+  .phase-flow-mobile { display: grid; gap: 6px; }
+  .phase-flow-connector { display: grid; justify-items: center; }
+  .phase-flow-connector .hlr-flow-v { display: block; width: 16px; height: 46px; }
   .phase-flow-mobile details {
     min-width: 0;
     padding: 14px;
@@ -647,6 +649,7 @@
     animation: hlrStepRise .45s ease backwards;
     animation-delay: calc(var(--step-index) * .1s);
   }
-  .phase-flow-mobile details[open] .hlr-flow-dots { animation: hlrDashFlow 1.1s linear infinite; }
+  .phase-flow-mobile details[open] .hlr-flow-dots,
+  .phase-flow-connector .hlr-flow-dots { animation: hlrDashFlow 1.1s linear infinite; }
   .phase-flow-mobile summary::after { transition: transform .2s ease; }
 }

@@ -604,36 +604,42 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
         {phases && (
           <div className="phase-flow-mobile">
             {phases.map((phase, index) => (
-              <details key={phase.title} style={{ '--phase-color': phase.color } as React.CSSProperties}>
-                <summary>
-                  <span>Phase {index + 1}</span>
-                  <strong>{phase.title}</strong>
-                </summary>
-                <div className="hlr-mobile-flow">
-                  <div className="hlr-mobile-steps" role="list">
-                    {moduleNodes.filter(node => phase.modules.includes(node.badge!)).map((node, stepIndex) => (
-                      <React.Fragment key={node.index}>
-                        {stepIndex > 0 && <DottedArrowDown />}
-                        <div className="hlr-step" role="listitem" style={{ '--step-index': stepIndex } as React.CSSProperties}>
-                          <div className="hlr-step-badge-row">
-                            <span className="hlr-step-badge">{node.badge}</span>
+              <React.Fragment key={phase.title}>
+                <details style={{ '--phase-color': phase.color } as React.CSSProperties}>
+                  <summary>
+                    <span>Phase {index + 1}</span>
+                    <strong>{phase.title}</strong>
+                  </summary>
+                  <div className="hlr-mobile-flow">
+                    <div className="hlr-mobile-steps" role="list">
+                      {moduleNodes.filter(node => phase.modules.includes(node.badge!)).map((node, stepIndex) => (
+                        <React.Fragment key={node.index}>
+                          {stepIndex > 0 && <DottedArrowDown />}
+                          <div className="hlr-step" role="listitem" style={{ '--step-index': stepIndex } as React.CSSProperties}>
+                            <div className="hlr-step-badge-row">
+                              <span className="hlr-step-badge">{node.badge}</span>
+                            </div>
+                            <div className="hlr-step-logo-box">
+                              <svg viewBox={node.glyph === 'sql' ? '-52 -47 140 110' : '-70 -55 140 110'}
+                                width="100" height="78" aria-hidden="true">
+                                <RoadmapNodeIcon glyph={node.glyph} />
+                              </svg>
+                            </div>
+                            <h3 className="hlr-step-title">{node.titleLines.join(' ')}</h3>
+                            <p className="hlr-step-subtitle">{node.subtitle}</p>
                           </div>
-                          <div className="hlr-step-logo-box">
-                            <svg viewBox={node.glyph === 'sql' ? '-52 -47 140 110' : '-70 -55 140 110'}
-                              width="100" height="78" aria-hidden="true">
-                              <RoadmapNodeIcon glyph={node.glyph} />
-                            </svg>
-                          </div>
-                          <h3 className="hlr-step-title">{node.titleLines.join(' ')}</h3>
-                          <p className="hlr-step-subtitle">{node.subtitle}</p>
-                        </div>
-                      </React.Fragment>
-                    ))}
+                        </React.Fragment>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </details>
+                </details>
+                {index < phases.length - 1 && (
+                  <div className="phase-flow-connector" style={{ color: phase.color }}>
+                    <DottedArrowDown />
+                  </div>
+                )}
+              </React.Fragment>
             ))}
-            <p>{config.nodes[config.nodes.length - 1].titleLines.join(' ')}</p>
           </div>
         )}
 

@@ -166,6 +166,31 @@ export const RIGHT_HIGHLIGHTS: HighlightItem[] = [
   },
 ];
 
+export function StudentBenefitsDisclosure({ children }: { children: React.ReactNode }) {
+  const [isExpanded, setIsExpanded] = React.useState(false);
+  const panelId = React.useId();
+
+  return (
+    <>
+      <button
+        type="button"
+        className="khb-toggle"
+        aria-expanded={isExpanded}
+        aria-controls={panelId}
+        onClick={() => setIsExpanded(expanded => !expanded)}
+      >
+        Student Benefits
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div id={panelId} className="khb-panel">
+        {children}
+      </div>
+    </>
+  );
+}
+
 export const KeyHighlightsSection: React.FC = () => {
   return (
     <section
@@ -182,35 +207,37 @@ export const KeyHighlightsSection: React.FC = () => {
         </p>
       </div>
 
-      <div className="khb-columns">
-        <ul className="khb-list">
-          {LEFT_HIGHLIGHTS.map((item) => (
-            <li key={item.title} className="khb-item">
-              <div className="khb-item-text">
-                <h3 className="khb-item-title">{item.title}</h3>
-                <p className="khb-item-subtitle">{item.subtitle}</p>
-              </div>
-              <div className="khb-item-icon" aria-hidden="true">
-                {item.icon}
-              </div>
-            </li>
-          ))}
-        </ul>
+      <StudentBenefitsDisclosure>
+        <div className="khb-columns">
+          <ul className="khb-list">
+            {LEFT_HIGHLIGHTS.map((item) => (
+              <li key={item.title} className="khb-item">
+                <div className="khb-item-text">
+                  <h3 className="khb-item-title">{item.title}</h3>
+                  <p className="khb-item-subtitle">{item.subtitle}</p>
+                </div>
+                <div className="khb-item-icon" aria-hidden="true">
+                  {item.icon}
+                </div>
+              </li>
+            ))}
+          </ul>
 
-        <ul className="khb-list">
-          {RIGHT_HIGHLIGHTS.map((item) => (
-            <li key={item.title} className="khb-item">
-              <div className="khb-item-text">
-                <h3 className="khb-item-title">{item.title}</h3>
-                <p className="khb-item-subtitle">{item.subtitle}</p>
-              </div>
-              <div className="khb-item-icon" aria-hidden="true">
-                {item.icon}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+          <ul className="khb-list">
+            {RIGHT_HIGHLIGHTS.map((item) => (
+              <li key={item.title} className="khb-item">
+                <div className="khb-item-text">
+                  <h3 className="khb-item-title">{item.title}</h3>
+                  <p className="khb-item-subtitle">{item.subtitle}</p>
+                </div>
+                <div className="khb-item-icon" aria-hidden="true">
+                  {item.icon}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </StudentBenefitsDisclosure>
     </section>
   );
 };

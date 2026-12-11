@@ -9,6 +9,13 @@ export const GoogleReviewsSection: React.FC = () => {
 
   const totalReviews = googleReviewsData.length;
 
+  // The homepage loads this section after the browser's initial fragment lookup.
+  useEffect(() => {
+    if (window.location.hash === '#reviews') {
+      document.getElementById('reviews')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, []);
+
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % totalReviews);
   }, [totalReviews]);

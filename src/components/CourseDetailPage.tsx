@@ -1,4 +1,4 @@
-import { IndustryProjectLibrary } from './IndustryProjectLibrary';
+import { IndustryProjectPortfolio } from './IndustryProjectLibrary';
 import React, { useEffect, useState } from 'react';
 import { coursesData } from '../data/coursesData.ts';
 import { getCourseMeta } from '../data/courseMeta';
@@ -599,18 +599,15 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
 
       {/* 5. Industry Projects - Grouped by Domain */}
       <section className="course-projects-section industry-projects-section container reveal-on-scroll">
+        {roadmapCourseKey ? <IndustryProjectPortfolio /> : (<>
         <div className="projects-header text-center">
           <span className="section-subtitle">Practical Portfolio</span>
           <h2 className="section-title">Industry Projects</h2>
           <div className="title-underline center"></div>
           <p className="projects-intro">
-            {roadmapCourseKey
-              ? 'Choose an industry to explore its five projects, implementation steps and career paths.'
-              : 'Build and deploy enterprise-level solutions designed around active industry scenarios.'}
+            Build and deploy enterprise-level solutions designed around active industry scenarios.
           </p>
         </div>
-
-        {roadmapCourseKey ? <IndustryProjectLibrary /> : (
         <div className="industry-domains-grid">
           {course.industryProjects?.map((domain, idx) => {
             const isExpanded = !isMobileView || expandedProjectDomains.includes(idx);
@@ -728,7 +725,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
             );
           })}
         </div>
-        )}
+        </>)}
       </section>
 
       {showStoriesAfterProjects && (
@@ -945,7 +942,22 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
         </section>
       )}
 
-      {['apids', 'apida', 'fde'].includes(normalizedCourseId) && <ClassroomGallery />}
+      {['apids', 'apida', 'fde'].includes(normalizedCourseId) && (
+        <>
+          <ClassroomGallery />
+          <div className="container cg-feedback">
+            <a
+              className="cg-feedback-link"
+              href="/#reviews"
+            >
+              Students Feedback
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </>
+      )}
 
       {/* 10. Course-Specific FAQs Section */}
       {courseFaqs && (
