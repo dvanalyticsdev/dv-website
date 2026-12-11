@@ -259,7 +259,7 @@
 }
 
 .af-nav-link {
-  padding: 7px 14px;
+  padding: 7px 8px;
   border-radius: 999px;
   font-size: 0.87rem;
   font-weight: 600;
@@ -1507,6 +1507,27 @@
   font-weight: 700;
 }
 
+.af-curr-mobile-copy { display: none; }
+
+@media (max-width: 900px) {
+  .af-curr-layout { grid-template-columns: minmax(0, 1fr); }
+  .af-curr-desktop-copy { display: none; }
+  .af-curr-mobile-copy { display: inline; }
+  .af-sec-title > .af-curr-mobile-copy {
+    display: block;
+    font-size: clamp(22px, 7vw, 32px);
+    line-height: 1.15;
+  }
+  .af-sec-title > .af-curr-mobile-copy .af-italic { display: block; }
+}
+
+@media (min-width: 901px) {
+  .af-phase-plate .af-phase-plate-head { cursor: default; border-bottom: 1px solid var(--af-line); }
+  .af-phase-label { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .af-phase-label .af-phase-title { margin-top: 0; }
+  .af-phase-badge { text-transform: uppercase; }
+}
+
 .af-curr-panels {
   display: flex;
   flex-direction: column;
@@ -1523,9 +1544,27 @@
 }
 
 .af-phase-plate-head {
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--af-line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px clamp(14px, 3vw, 24px);
   background: var(--af-paper);
+  cursor: pointer;
+}
+
+.af-phase-plate summary { list-style: none; }
+.af-phase-plate summary::-webkit-details-marker { display: none; }
+.af-phase-plate summary:focus-visible { outline: 3px solid var(--af-cobalt); outline-offset: -4px; }
+.af-phase-plate[open] > summary { border-bottom: 1px solid var(--af-line); }
+.af-phase-label { flex: 1; min-width: 0; }
+.af-phase-count { font-size: .84rem; color: var(--af-ink-muted); margin-left: 10px; }
+.af-mod-toggle::before { content: '+'; }
+details[open] > summary > .af-mod-toggle::before { content: '−'; }
+.af-phase-plate[open] > .af-phase-modules { animation: afPanelFade .25s var(--af-ease) both; }
+
+@media (max-width: 640px) {
+  .af-phase-plate .af-mod-trigger { padding: 14px; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; }
+  .af-phase-plate .af-mod-head-main { overflow-wrap: anywhere; }
 }
 
 .af-phase-badge {
@@ -1542,7 +1581,10 @@
   flex-shrink: 0;
 }
 
-.af-phase-plate-head h3 {
+.af-phase-title {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.35;
   font-size: 1.18rem;
   font-weight: 800;
 }
@@ -1557,7 +1599,7 @@
 }
 
 .af-mod-row:hover,
-.af-mod-row.is-open {
+.af-mod-row[open] {
   background: #f9fbff;
 }
 
@@ -2520,31 +2562,13 @@
   .af-hero-grid,
   .af-about-spread,
   .af-who-grid,
-  .af-curr-layout,
   .af-outcomes-grid,
   .af-faq-layout {
     grid-template-columns: 1fr;
   }
 
-  .af-curr-sidebar,
   .af-faq-aside {
     position: static;
-  }
-
-  .af-curr-sidebar {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    scrollbar-width: none;
-  }
-
-  .af-curr-sidebar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .af-phase-nav-btn {
-    width: auto;
-    flex-shrink: 0;
   }
 
   .af-kpi-strip,

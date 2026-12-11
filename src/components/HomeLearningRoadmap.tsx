@@ -1,3 +1,4 @@
+import { DottedArrowDown } from './DottedArrowDown';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import './HomeLearningRoadmap.css';
@@ -260,14 +261,6 @@ const DottedArrowLeft = () => (
   </svg>
 );
 
-const DottedArrowDown = () => (
-  <svg className="hlr-flow-arrow hlr-flow-v" viewBox="0 0 16 58" fill="none" aria-hidden="true">
-    <path d="M8 2V50" stroke="currentColor" strokeWidth="2.8" strokeOpacity="0.22" strokeLinecap="round" />
-    <path d="M8 2V50" className="hlr-flow-dots" stroke="currentColor" strokeWidth="2.8" strokeDasharray="6 7" strokeLinecap="round" />
-    <path d="M3 45L8 54L13 45" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
 interface HomeLearningRoadmapProps {
   inModal?: boolean;
 }
@@ -379,12 +372,12 @@ export const HomeLearningRoadmap: React.FC<HomeLearningRoadmapProps> = ({ inModa
     };
   }, [isVisible]);
 
-  const renderStepNode = (step: RoadmapStep) => (
+  const renderStepNode = (step: RoadmapStep, animationIndex = step.order) => (
     <div
       key={step.order}
       data-roadmap-step={step.order}
       className={`hlr-step phase-${step.phase} ${step.isOutcome ? 'is-outcome' : ''}`}
-      style={{ ['--step-index' as string]: step.order }}
+      style={{ ['--step-index' as string]: animationIndex }}
     >
       <div className="hlr-step-badge-row">
         {step.badge ? (
@@ -601,7 +594,7 @@ export const HomeLearningRoadmap: React.FC<HomeLearningRoadmapProps> = ({ inModa
                   <div id={panelId} className="hlr-mobile-steps" hidden={!expanded}>
                     {steps.map((step, idx) => (
                       <React.Fragment key={step.order}>
-                        {renderStepNode(step)}
+                        {renderStepNode(step, mobile ? idx : step.order)}
                         {idx < steps.length - 1 && (
                           <div className={`hlr-mobile-arrow phase-${phase}`}><DottedArrowDown /></div>
                         )}

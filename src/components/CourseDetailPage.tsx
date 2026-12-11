@@ -1,3 +1,4 @@
+import { IndustryProjectLibrary } from './IndustryProjectLibrary';
 import React, { useEffect, useState } from 'react';
 import { coursesData } from '../data/coursesData.ts';
 import { getCourseMeta } from '../data/courseMeta';
@@ -6,7 +7,8 @@ import { AnimatedHeroGraphic } from './AnimatedHeroGraphic';
 import { LiveCourseFullHero } from './LiveCoursePoster';
 import { ApidsHeroBanner } from './ApidsHeroBanner';
 import { WhyDvBenefitsGrid } from './RoadmapSection';
-import { CoursePhaseRoadmap, type CourseRoadmapKey } from './landing/CourseRoadmapFlowchart';
+import { HomeLearningRoadmap } from './HomeLearningRoadmap';
+import { CoursePhaseRoadmap, CourseRoadmapFlowchart, type CourseRoadmapKey } from './landing/CourseRoadmapFlowchart';
 import { ClassroomGallery } from './ClassroomGallery';
 import {
   courseCustomHeadings,
@@ -348,6 +350,12 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
     normalizedCourseId === 'apids' || normalizedCourseId === 'apida' || normalizedCourseId === 'fde'
       ? normalizedCourseId
       : null;
+  const showStoriesAfterProjects = isMobileView && roadmapCourseKey !== null;
+  const successStories = (
+    <div className="course-detail-slideshow-container">
+      <AnimatedHeroGraphic images={getCourseImages(course.id)} />
+    </div>
+  );
 
   return (
     <div className="course-detail-container theme-blue">
@@ -459,20 +467,25 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
               </div>
             </div>
 
-            {/* Slideshow showing GAA hero stories/outcomes */}
-            <div className="course-detail-slideshow-container">
-              <AnimatedHeroGraphic images={getCourseImages(course.id)} />
-            </div>
+            {!showStoriesAfterProjects && successStories}
           </div>
         </div>
       </section>
 
-      {/* Phase-Wise Course Roadmap (Collapsed Stacked Accordion directly below Program Overview for APIDS, APIDA, and FDE) */}
       {roadmapCourseKey && (
-        <CoursePhaseRoadmap course={roadmapCourseKey} variant="course" collapsible={true} />
+        <>
+          {roadmapCourseKey === 'apids' ? (
+            <div className="container">
+              <HomeLearningRoadmap />
+            </div>
+          ) : (
+            <CourseRoadmapFlowchart course={roadmapCourseKey} showDetailCards={false} />
+          )}
+          <CoursePhaseRoadmap course={roadmapCourseKey} variant="course" collapsible />
+        </>
       )}
 
-      {/* Why Choose DV Analytics? (8-Card Grid directly above Program Modules for APIDS, APIDA, and FDE) */}
+      {/* Why Choose DV Analytics? (8-Card Grid directly above Industry Projects for APIDS, APIDA, and FDE) */}
       {roadmapCourseKey && (
         <section
           className="course-why-choose-section container reveal-on-scroll"
@@ -488,100 +501,101 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
         </section>
       )}
 
-      {/* 4. Interactive Syllabus Accordion */}
-      <section className="course-syllabus-section container reveal-on-scroll">
-        <div className="course-syllabus-banner">
-          <div className="section-title-wrapper">
-            <h2 className="section-title-divider course-syllabus-banner-title">
-              {customHeadings?.modulesHeading || 'Program Modules'}
-            </h2>
+      {!roadmapCourseKey && (
+        <section className="course-syllabus-section container reveal-on-scroll">
+          <div className="course-syllabus-banner">
+            <div className="section-title-wrapper">
+              <h2 className="section-title-divider course-syllabus-banner-title">
+                {customHeadings?.modulesHeading || 'Program Modules'}
+              </h2>
+            </div>
           </div>
-        </div>
 
-        <div className="syllabus-accordion">
-          {course.modules.map((module, idx) => {
-            const isExpanded = expandedModule === idx;
-            return (
-              <div key={idx} className={`accordion-item ${isExpanded ? 'active' : ''}`}>
-                <button
-                  type="button"
-                  className="accordion-trigger"
-                  id={`course-module-trigger-${idx}`}
-                  aria-expanded={isExpanded}
-                  aria-controls={`course-module-panel-${idx}`}
-                  onClick={() => {
-                    const selection = window.getSelection();
-                    if (selection && selection.toString().trim().length > 0) {
-                      return;
-                    }
-                    toggleModule(idx);
-                  }}
-                >
-                  <div className="accordion-trigger-left">
-                    <span className="module-index">0{idx + 1}</span>
-                    <h3 className="module-title">{module.title}</h3>
-                  </div>
-                  <div className="accordion-arrow">
-                    <svg viewBox="0 0 24 24" className={`arrow-svg ${isExpanded ? 'rotated' : ''}`}>
-                      <path
-                        d="M6 9l6 6 6-6"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        fill="none"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </button>
+          <div className="syllabus-accordion">
+            {course.modules.map((module, idx) => {
+              const isExpanded = expandedModule === idx;
+              return (
+                <div key={idx} className={`accordion-item ${isExpanded ? 'active' : ''}`}>
+                  <button
+                    type="button"
+                    className="accordion-trigger"
+                    id={`course-module-trigger-${idx}`}
+                    aria-expanded={isExpanded}
+                    aria-controls={`course-module-panel-${idx}`}
+                    onClick={() => {
+                      const selection = window.getSelection();
+                      if (selection && selection.toString().trim().length > 0) {
+                        return;
+                      }
+                      toggleModule(idx);
+                    }}
+                  >
+                    <div className="accordion-trigger-left">
+                      <span className="module-index">0{idx + 1}</span>
+                      <h3 className="module-title">{module.title}</h3>
+                    </div>
+                    <div className="accordion-arrow">
+                      <svg viewBox="0 0 24 24" className={`arrow-svg ${isExpanded ? 'rotated' : ''}`}>
+                        <path
+                          d="M6 9l6 6 6-6"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          fill="none"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
+                  </button>
 
-                <div
-                  id={`course-module-panel-${idx}`}
-                  className={`accordion-panel ${isExpanded ? 'expanded' : 'collapsed'}`}
-                  role="region"
-                  aria-labelledby={`course-module-trigger-${idx}`}
-                  aria-hidden={!isExpanded}
-                >
-                  <div style={{ minHeight: '0px' }}>
-                    <div className="accordion-panel-content">
-                      {module.description && <p className="module-desc">{module.description}</p>}
+                  <div
+                    id={`course-module-panel-${idx}`}
+                    className={`accordion-panel ${isExpanded ? 'expanded' : 'collapsed'}`}
+                    role="region"
+                    aria-labelledby={`course-module-trigger-${idx}`}
+                    aria-hidden={!isExpanded}
+                  >
+                    <div style={{ minHeight: '0px' }}>
+                      <div className="accordion-panel-content">
+                        {module.description && <p className="module-desc">{module.description}</p>}
 
-                      <div className="module-sections-list" style={{ marginTop: '1rem' }}>
-                        {module.sections.map((section, sIdx) => (
-                          <div key={sIdx} className="curriculum-section-box">
-                            <h4 className="curriculum-section-title">{section.title}</h4>
-                            <div className="curriculum-topics-grid">
-                              {section.topics.map((topic, tIdx) => (
-                                <div key={tIdx} className="topic-bullet-item">
-                                  <div className="topic-bullet-dot"></div>
-                                  <span>{topic}</span>
-                                </div>
-                              ))}
-                            </div>
-
-                            {section.applications && section.applications.length > 0 && (
-                              <div className="section-apps-panel">
-                                <h5>Applications</h5>
-                                <div className="apps-pills">
-                                  {section.applications.map((app, aIdx) => (
-                                    <span key={aIdx} className="app-pill">
-                                      {app}
-                                    </span>
-                                  ))}
-                                </div>
+                        <div className="module-sections-list" style={{ marginTop: '1rem' }}>
+                          {module.sections.map((section, sIdx) => (
+                            <div key={sIdx} className="curriculum-section-box">
+                              <h4 className="curriculum-section-title">{section.title}</h4>
+                              <div className="curriculum-topics-grid">
+                                {section.topics.map((topic, tIdx) => (
+                                  <div key={tIdx} className="topic-bullet-item">
+                                    <div className="topic-bullet-dot"></div>
+                                    <span>{topic}</span>
+                                  </div>
+                                ))}
                               </div>
-                            )}
-                          </div>
-                        ))}
+
+                              {section.applications && section.applications.length > 0 && (
+                                <div className="section-apps-panel">
+                                  <h5>Applications</h5>
+                                  <div className="apps-pills">
+                                    {section.applications.map((app, aIdx) => (
+                                      <span key={aIdx} className="app-pill">
+                                        {app}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* 5. Industry Projects - Grouped by Domain */}
       <section className="course-projects-section industry-projects-section container reveal-on-scroll">
@@ -590,12 +604,15 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
           <h2 className="section-title">Industry Projects</h2>
           <div className="title-underline center"></div>
           <p className="projects-intro">
-            Build and deploy enterprise-level solutions designed around active industry scenarios.
+            {roadmapCourseKey
+              ? 'Choose an industry to explore its five projects, implementation steps and career paths.'
+              : 'Build and deploy enterprise-level solutions designed around active industry scenarios.'}
           </p>
         </div>
 
+        {roadmapCourseKey ? <IndustryProjectLibrary /> : (
         <div className="industry-domains-grid">
-          {course.industryProjects.map((domain, idx) => {
+          {course.industryProjects?.map((domain, idx) => {
             const isExpanded = !isMobileView || expandedProjectDomains.includes(idx);
 
             return (
@@ -608,6 +625,8 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
                   className={`domain-card-header ${isMobileView ? 'mobile-collapsible-trigger' : ''}`}
                   onClick={() => toggleProjectDomain(idx)}
                   aria-expanded={isExpanded}
+                  aria-controls={`projects-${course.id}-${idx}`}
+                  disabled={!isMobileView}
                 >
                   <span className="domain-header-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -615,7 +634,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
                       <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                     </svg>
                   </span>
-                  <h3 className="domain-title">{normalizeProjectHeading(domain.domain)}</h3>
+                  <span className="domain-title">{normalizeProjectHeading(domain.domain)}</span>
                   {isMobileView && (
                     <span
                       className={`mobile-collapsible-icon ${isExpanded ? 'is-open' : ''}`}
@@ -636,6 +655,8 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
                 </button>
                 <div
                   className={`domain-projects-list ${isExpanded ? 'mobile-expanded' : 'mobile-collapsed'}`}
+                  id={`projects-${course.id}-${idx}`}
+                  inert={!isExpanded}
                 >
                   <div className="domain-projects-inner">
                     {domain.projects.map((project, pIdx) => {
@@ -650,7 +671,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
                           key={pIdx}
                           className={`domain-project-item ${projectDetails.description ? 'has-description' : 'no-description'}`}
                         >
-                          <span className="domain-project-bullet">▸</span>
+                          <span className="domain-project-bullet" aria-hidden="true">▸</span>
                           <div className="domain-project-content">
                             {projectDetails.description ? (
                               <>
@@ -682,6 +703,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
                                 </button>
                                 <div
                                   id={descriptionPanelId}
+                                  aria-hidden={!isProjectExpanded}
                                   className={`domain-project-description-wrap ${isProjectExpanded ? 'is-open' : ''}`}
                                 >
                                   <div className="domain-project-description-inner">
@@ -706,7 +728,14 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
             );
           })}
         </div>
+        )}
       </section>
+
+      {showStoriesAfterProjects && (
+        <section className="container" aria-label="Success stories">
+          {successStories}
+        </section>
+      )}
 
       {/* 5b. Why Choose DV Analytics for non-flagship courses */}
       {!roadmapCourseKey && whyChoose && (

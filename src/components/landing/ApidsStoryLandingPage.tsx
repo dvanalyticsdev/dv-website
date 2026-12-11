@@ -1,3 +1,5 @@
+import { CurriculumAccordion } from './CurriculumAccordion';
+import { getPathFromPage } from '../../utils/routes';
 import { facultyFounders, facultyIntroduction } from '../../data/facultyFounders';
 import { ganeshRath } from '../../data/ganeshRath';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
@@ -850,8 +852,6 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeNav, setActiveNav] = useState('about');
   const [selectedBgIdx, setSelectedBgIdx] = useState(0);
-  const [activePhase, setActivePhase] = useState<string>('phase-1');
-  const [openModuleNum, setOpenModuleNum] = useState<string | null>('01');
   const [projectFilter, setProjectFilter] = useState<string>('all');
   const [reviewIdx, setReviewIdx] = useState(0);
   const [reviewPaused, setReviewPaused] = useState(false);
@@ -964,11 +964,6 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
   const visibleReviews = useMemo(
     () => [0, 1, 2].map((o) => googleReviewsData[(reviewIdx + o) % totalReviews]),
     [reviewIdx, totalReviews],
-  );
-
-  const visiblePhases = useMemo(
-    () => (activePhase === 'all' ? phases : phases.filter((p) => p.id === activePhase)),
-    [activePhase, phases],
   );
 
   const visibleProjects = useMemo(() => {
@@ -1176,6 +1171,9 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                 {item.label}
               </a>
             ))}
+            <a className="af-nav-link" href={getPathFromPage('upcoming-batches')}>
+              Upcoming Batches
+            </a>
           </nav>
 
           <div className="af-nav-actions">
@@ -1224,6 +1222,9 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
                 {item.label}
               </a>
             ))}
+            <a className="af-m-link" href={getPathFromPage('upcoming-batches')}>
+              Upcoming Batches
+            </a>
             <div className="af-m-actions">
               <a href={PHONE_HREF} className="af-btn af-btn--ghost-dark">
                 <PhoneIcon />
@@ -1623,92 +1624,11 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
               {moduleCount} Structured Modules. <span className="af-italic af-accent-text">Click Any Module to Inspect.</span>
             </h2>
             <p className="af-sec-lead">
-              Filter by phase or tap any module row to view its exact syllabus topics and tools.
+              <span className="af-curr-desktop-copy">Filter by phase or tap any module row to view its exact syllabus topics and tools.</span>
+              <span className="af-curr-mobile-copy">Expand a phase to see its modules and tools. Select a module to view its topics.</span>
             </p>
 
-            <div className="af-curr-layout">
-              <aside className="af-curr-sidebar" role="tablist" aria-label="Curriculum phases">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activePhase === 'all'}
-                  className={`af-phase-nav-btn ${activePhase === 'all' ? 'is-active' : ''}`}
-                  onClick={() => setActivePhase('all')}
-                >
-                  <span className="af-phase-nav-tag">COMPLETE SYLLABUS</span>
-                  <span className="af-phase-nav-title">All {moduleCount} Modules</span>
-                </button>
-                {phases.map((phase) => (
-                  <button
-                    key={phase.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activePhase === phase.id}
-                    className={`af-phase-nav-btn ${activePhase === phase.id ? 'is-active' : ''}`}
-                    onClick={() => setActivePhase(phase.id)}
-                  >
-                    <span className="af-phase-nav-tag">
-                      {phase.tag} • {phase.modules.length} MODULES
-                    </span>
-                    <span className="af-phase-nav-title">{phase.shortLabel}</span>
-                  </button>
-                ))}
-              </aside>
-
-              <div className="af-curr-panels">
-                {visiblePhases.map((phase) => (
-                  <div
-                    key={phase.id}
-                    className="af-phase-plate"
-                    style={{ '--p-color': phase.color } as React.CSSProperties}
-                  >
-                    <div className="af-phase-plate-head">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                        <span className="af-phase-badge">{phase.tag}</span>
-                        <h3>{phase.title}</h3>
-                      </div>
-                    </div>
-
-                    <div>
-                      {phase.modules.map((m) => {
-                        const isOpen = openModuleNum === m.num;
-                        return (
-                          <article key={m.num} className={`af-mod-row ${isOpen ? 'is-open' : ''}`}>
-                            <button
-                              type="button"
-                              className="af-mod-trigger"
-                              aria-expanded={isOpen}
-                              onClick={() => setOpenModuleNum(isOpen ? null : m.num)}
-                            >
-                              <span className="af-mod-num">{m.num}</span>
-                              <div className="af-mod-head-main">
-                                <h3 className="af-mod-title">{m.title}</h3>
-                                <div className="af-mod-tools">
-                                  {m.tools.map((t) => (
-                                    <span key={t} className="af-mod-tool-chip">{t}</span>
-                                  ))}
-                                </div>
-                              </div>
-                              <span className="af-mod-toggle" aria-hidden="true">
-                                {isOpen ? '−' : '+'}
-                              </span>
-                            </button>
-
-                            {isOpen && (
-                              <ul className="af-mod-topics">
-                                {m.topics.map((topic) => (
-                                  <li key={topic}>{topic}</li>
-                                ))}
-                              </ul>
-                            )}
-                          </article>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <CurriculumAccordion phases={phases} />
 
             <div className="af-curr-note-bar">
               <p>

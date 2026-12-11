@@ -94,7 +94,6 @@ export const EnrollmentPage: React.FC<EnrollmentPageProps> = ({ onBackHome, defa
     courseCategory: initialCourseCategory,
     course: initialCourse,
     startTimeline: '',
-    batch: 'weekend',
     message: '',
   });
   const [honeypot, setHoneypot] = useState('');
@@ -286,7 +285,6 @@ export const EnrollmentPage: React.FC<EnrollmentPageProps> = ({ onBackHome, defa
     payload.set('website_course_label', selectedCourseLabel);
     payload.set('course_category', formData.courseCategory.trim());
     payload.set('start_timeline', formData.startTimeline.trim());
-    payload.set('preferred_batch', formData.batch.trim());
     payload.set('message', formData.message.trim());
     payload.set('page_url', window.location.href);
     appendAttributionToPayload(payload);
@@ -660,34 +658,6 @@ export const EnrollmentPage: React.FC<EnrollmentPageProps> = ({ onBackHome, defa
                   </select>
                   {formErrors.startTimeline && <span id="start-timeline-error" className="error-text" role="alert">{formErrors.startTimeline}</span>}
                 </div>
-                <div className="form-group-item">
-                  <label>Preferred Batch Mode *</label>
-                  <div className="radio-group-row">
-                    <label className="radio-label-container">
-                      <input
-                        type="radio"
-                        name="batch"
-                        value="weekend"
-                        checked={formData.batch === 'weekend'}
-                        onChange={handleInputChange}
-                      />
-                      <span className="custom-radio"></span>
-                      Weekend Batch (Flexible)
-                    </label>
-                    <label className="radio-label-container">
-                      <input
-                        type="radio"
-                        name="batch"
-                        value="weekday"
-                        checked={formData.batch === 'weekday'}
-                        onChange={handleInputChange}
-                      />
-                      <span className="custom-radio"></span>
-                      Weekday Batch
-                    </label>
-                  </div>
-                </div>
-
                 <div className="form-group-item">
                   <label htmlFor="message">Questions / Special Requirements (Optional)</label>
                   <textarea

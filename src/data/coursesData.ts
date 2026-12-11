@@ -35,7 +35,7 @@ export interface DetailedCourse {
   expertiseAreas?: string[];
   theme: 'blue' | 'purple' | 'indigo' | 'magenta' | 'orange' | 'teal';
   modules: CourseModule[];
-  industryProjects: ProjectDomain[];
+  industryProjects?: ProjectDomain[];
   programOutcome: string[];
   careers: CareerLevel[];
   whoShouldJoin: string[];
@@ -374,158 +374,6 @@ export const coursesData: Record<string, DetailedCourse> = {
         ],
       },
     ],
-    industryProjects: [
-      {
-        domain: 'Banking & Finance',
-        projects: [
-          {
-            title: 'Credit Risk Application Scorecard',
-            description: 'Develop Machine Learning models to predict whether a loan applicant is likely to repay or default using customer profile, income, credit bureau score, and financial history.',
-          },
-          {
-            title: 'IFRS 9 Expected Credit Loss (ECL)',
-            description: 'Build Probability of Default (PD), Loss Given Default (LGD), and Exposure at Default (EAD) models to estimate Expected Credit Loss for regulatory reporting and portfolio risk management.',
-          },
-          {
-            title: 'Credit Card Fraud Detection',
-            description: 'Detect fraudulent card transactions in real time using anomaly detection, Deep Learning, and behavioral analytics to minimize financial losses.',
-          },
-          {
-            title: 'Anti-Money Laundering (AML) Analytics',
-            description: 'Identify suspicious financial transactions, money laundering patterns, and high-risk customers using AI-driven transaction monitoring and network analysis.',
-          },
-          {
-            title: 'Agentic AI Loan Processing System',
-            description: 'Develop autonomous AI agents that automate document verification, credit assessment, loan approval workflows, customer communication, and compliance checks.',
-          },
-        ],
-      },
-      {
-        domain: 'Telecom',
-        projects: [
-          {
-            title: 'Customer Churn Prediction',
-            description: 'Predict subscribers likely to switch to competitors using usage behavior, recharge history, complaints, and service quality metrics.',
-          },
-          {
-            title: 'Network Fault Prediction',
-            description: 'Predict telecom network failures before they occur using equipment logs, IoT sensor data, and predictive maintenance algorithms.',
-          },
-          {
-            title: 'Telecom Fraud Detection',
-            description: 'Detect SIM fraud, subscription fraud, recharge fraud, and abnormal call patterns using Machine Learning and anomaly detection techniques.',
-          },
-          {
-            title: 'Customer Lifetime Value (CLV) Prediction',
-            description: 'Estimate the long-term value of each telecom customer to optimize retention strategies and marketing investments.',
-          },
-          {
-            title: 'Agentic AI Telecom Service Desk',
-            description: 'Build AI agents to automate complaint registration, technical troubleshooting, ticket routing, service updates, and customer support.',
-          },
-        ],
-      },
-      {
-        domain: 'E-Commerce',
-        projects: [
-          {
-            title: 'Product Recommendation Engine',
-            description: 'Recommend personalized products using collaborative filtering, customer browsing history, purchase behavior, and AI recommendation algorithms.',
-          },
-          {
-            title: 'Customer Churn Prediction',
-            description: 'Predict customers who are likely to stop shopping and recommend personalized offers to improve customer retention.',
-          },
-          {
-            title: 'Dynamic Pricing Optimization',
-            description: 'Optimize product pricing based on demand, competitor pricing, customer behavior, and inventory levels using AI models.',
-          },
-          {
-            title: 'Demand Forecasting',
-            description: 'Forecast future product demand to optimize inventory planning, procurement, and warehouse management.',
-          },
-          {
-            title: 'AI Shopping Assistant (RAG)',
-            description: 'Develop a Generative AI assistant using Retrieval-Augmented Generation (RAG) to answer customer queries about products, orders, returns, and promotions.',
-          },
-        ],
-      },
-      {
-        domain: 'Healthcare',
-        projects: [
-          {
-            title: 'Disease Risk Prediction',
-            description: 'Predict the likelihood of diseases such as diabetes, heart disease, cancer, and stroke using patient clinical and lifestyle data.',
-          },
-          {
-            title: 'Medical Image Analysis',
-            description: 'Detect diseases from X-rays, CT scans, MRI scans, and pathology images using Deep Learning and Computer Vision techniques.',
-          },
-          {
-            title: 'Patient Readmission Prediction',
-            description: 'Identify patients at risk of hospital readmission to improve treatment planning and reduce healthcare costs.',
-          },
-          {
-            title: 'Clinical Decision Support System',
-            description: 'Develop AI-powered systems that assist doctors with diagnosis, treatment recommendations, and patient risk assessment.',
-          },
-          {
-            title: 'Agentic AI Clinical Workflow Automation',
-            description: 'Build autonomous AI agents to automate appointment scheduling, patient follow-ups, report generation, and hospital workflow management.',
-          },
-        ],
-      },
-      {
-        domain: 'Manufacturing & Automobile',
-        projects: [
-          {
-            title: 'Predictive Maintenance',
-            description: 'Predict equipment failures before breakdown using IoT sensors, machine data, and Machine Learning models to reduce downtime.',
-          },
-          {
-            title: 'Quality Defect Detection',
-            description: 'Automate product quality inspection using Computer Vision and Deep Learning to identify manufacturing defects in real time.',
-          },
-          {
-            title: 'Supply Chain Analytics',
-            description: 'Optimize procurement, inventory, logistics, and supplier performance using predictive analytics and AI.',
-          },
-          {
-            title: 'Digital Twin Analytics',
-            description: 'Create virtual AI-powered replicas of machines and production lines to simulate, monitor, and optimize manufacturing operations.',
-          },
-          {
-            title: 'Connected Vehicle Analytics',
-            description: 'Analyze telematics, GPS, and vehicle sensor data to improve safety, predictive maintenance, fleet management, and customer experience.',
-          },
-        ],
-      },
-      {
-        domain: 'Pharmaceutical Industry',
-        projects: [
-          {
-            title: 'Drug Discovery Analytics',
-            description: 'Use AI and Machine Learning to identify potential drug molecules, predict drug interactions, and accelerate the drug discovery process.',
-          },
-          {
-            title: 'Clinical Trial Success Prediction',
-            description: 'Predict the probability of successful clinical trial outcomes using historical trial data, patient characteristics, and treatment information.',
-          },
-          {
-            title: 'Pharmacovigilance Analytics',
-            description: 'Detect drug safety issues by analyzing adverse event reports, medical literature, and patient feedback using AI and NLP.',
-          },
-          {
-            title: 'Adverse Drug Reaction (ADR) Prediction',
-            description: 'Predict patients who are at risk of experiencing adverse drug reactions using clinical history and pharmacological data.',
-          },
-          {
-            title: 'Agentic AI Pharmacovigilance Automation',
-            description: 'Develop autonomous AI agents that process adverse event reports, generate regulatory documentation, prioritize safety cases, and automate pharmacovigilance workflows.',
-          },
-        ],
-      },
-    ],
     programOutcome: [
       'Develop SQL and Python-based business solutions',
       'Build interactive dashboards using Excel AI, Power BI, and Tableau',
@@ -796,158 +644,6 @@ export const coursesData: Record<string, DetailedCourse> = {
         ],
       },
     ],
-    industryProjects: [
-      {
-        domain: 'Banking & Finance Analytics & AI',
-        projects: [
-          {
-            title: 'Credit Risk Analytics & Scorecard Development',
-            description: 'Develop application and behavioral scorecards to predict customer default risk using historical lending and credit bureau data.',
-          },
-          {
-            title: 'IFRS 9 Expected Credit Loss (ECL) Analytics',
-            description: 'Build Probability of Default (PD), Loss Given Default (LGD), and Exposure at Default (EAD) models for regulatory credit loss estimation.',
-          },
-          {
-            title: 'Fraud Detection & Transaction Monitoring',
-            description: 'Identify suspicious banking transactions using machine learning and anomaly detection to reduce financial fraud.',
-          },
-          {
-            title: 'Collections & Recovery Analytics',
-            description: 'Analyze delinquency trends, DPD buckets, collection efficiency, and recovery performance to optimize collection strategies.',
-          },
-          {
-            title: 'Gen AI Loan Processing Assistant',
-            description: 'Develop an AI-powered assistant to automate document verification, loan eligibility assessment, and customer query handling.',
-          },
-        ],
-      },
-      {
-        domain: 'Telecom Analytics & AI',
-        projects: [
-          {
-            title: 'Customer Churn Prediction',
-            description: 'Predict customers likely to leave using recharge history, usage behavior, complaints, and service quality metrics.',
-          },
-          {
-            title: 'Revenue & ARPU Analytics Dashboard',
-            description: 'Analyze Average Revenue Per User (ARPU), subscriber growth, recharge trends, and profitability across regions.',
-          },
-          {
-            title: 'Network Performance Analytics',
-            description: 'Monitor network uptime, call drops, internet speed, and service quality using real-time dashboards.',
-          },
-          {
-            title: 'Recharge Recommendation Engine',
-            description: 'Recommend personalized recharge plans based on customer usage patterns and spending behavior.',
-          },
-          {
-            title: 'AI Customer Support Chatbot',
-            description: 'Build a Gen AI chatbot to resolve telecom customer queries, troubleshoot issues, and automate support workflows.',
-          },
-        ],
-      },
-      {
-        domain: 'E-Commerce Analytics & AI',
-        projects: [
-          {
-            title: 'Sales & Profitability Dashboard',
-            description: 'Analyze sales, revenue, profit, discounts, and product performance across categories and regions.',
-          },
-          {
-            title: 'Customer Lifetime Value (CLV) Prediction',
-            description: 'Estimate long-term customer value to support retention strategies and targeted marketing campaigns.',
-          },
-          {
-            title: 'Recommendation Engine',
-            description: 'Develop personalized product recommendations using collaborative and content-based filtering techniques.',
-          },
-          {
-            title: 'Demand Forecasting & Inventory Optimization',
-            description: 'Forecast product demand to optimize inventory levels and reduce stockouts or excess inventory.',
-          },
-          {
-            title: 'Gen AI Shopping Assistant',
-            description: 'Create an AI assistant to provide product recommendations, order tracking, and personalized shopping experiences.',
-          },
-        ],
-      },
-      {
-        domain: 'Healthcare Analytics & AI',
-        projects: [
-          {
-            title: 'Hospital Performance Dashboard',
-            description: 'Analyze patient admissions, bed occupancy, treatment outcomes, and hospital operational KPIs.',
-          },
-          {
-            title: 'Disease Risk Prediction Model',
-            description: 'Predict the likelihood of chronic diseases using patient demographics, medical history, and laboratory data.',
-          },
-          {
-            title: 'Healthcare Claims Fraud Detection',
-            description: 'Detect fraudulent insurance claims using anomaly detection and predictive analytics.',
-          },
-          {
-            title: 'Clinical Decision Support System',
-            description: 'Build AI models to assist doctors with diagnosis recommendations and treatment planning.',
-          },
-          {
-            title: 'Gen AI Medical Assistant',
-            description: 'Develop a medical AI assistant to summarize patient records, answer clinical queries, and support healthcare professionals.',
-          },
-        ],
-      },
-      {
-        domain: 'Manufacturing & Automobile Analytics & AI',
-        projects: [
-          {
-            title: 'Production Performance Dashboard',
-            description: 'Monitor production output, machine utilization, downtime, quality metrics, and Overall Equipment Effectiveness (OEE).',
-          },
-          {
-            title: 'Predictive Maintenance Analytics',
-            description: 'Predict machine failures using sensor data to minimize downtime and maintenance costs.',
-          },
-          {
-            title: 'Supply Chain & Inventory Analytics',
-            description: 'Analyze procurement, supplier performance, logistics, and inventory turnover to improve operational efficiency.',
-          },
-          {
-            title: 'Quality Inspection using Computer Vision',
-            description: 'Build AI models to automatically detect manufacturing defects using image processing techniques.',
-          },
-          {
-            title: 'AI Production Planning Assistant',
-            description: 'Develop an AI assistant for production scheduling, inventory planning, and manufacturing workflow optimization.',
-          },
-        ],
-      },
-      {
-        domain: 'Pharmaceutical Analytics & AI',
-        projects: [
-          {
-            title: 'Clinical Trial Analytics Dashboard',
-            description: 'Monitor patient enrollment, trial progress, adverse events, and study performance using interactive dashboards.',
-          },
-          {
-            title: 'Pharmacovigilance Analytics',
-            description: 'Analyze adverse drug reactions and safety reports to support regulatory compliance and patient safety.',
-          },
-          {
-            title: 'Medicine Sales Forecasting',
-            description: 'Predict pharmaceutical sales using historical sales data, seasonality, and market demand trends.',
-          },
-          {
-            title: 'Drug Distribution & Inventory Analytics',
-            description: 'Optimize medicine inventory, warehouse operations, and distributor performance across supply chains.',
-          },
-          {
-            title: 'Gen AI Medical Knowledge Assistant',
-            description: 'Build an AI assistant to summarize clinical research, answer drug-related questions, and support medical professionals with evidence-based insights.',
-          },
-        ],
-      },
-    ],
     programOutcome: [
       'Manage and process enterprise data using SQL, Python, and SAS',
       'Develop advanced business reports and dashboards using Excel AI, Power BI, and Tableau',
@@ -1100,7 +796,7 @@ export const coursesData: Record<string, DetailedCourse> = {
               '3.1 DE Fundamentals: Data wrangling as the essential fuel for AI systems',
               '3.2 ETL vs ELT: Modern warehouse-first transformation patterns',
               '3.3 Data Lake vs Lakehouse: Delta Lake on object storage architectures',
-              '3.4 Medallion Architecture: Bronze (raw) â†’ Silver (cleaned) â†’ Gold (business-ready)',
+              '3.4 Medallion Architecture: Move data from Bronze (raw) to Silver (cleaned) to Gold (business-ready)',
               '3.5 Batch vs Streaming: Historical processing vs real-time AI ingestion',
               '3.6 Data Pipelines: Ingestion, transformation, loading, and validation flows',
               '3.7 Data Quality: Null checks, schema validation, freshness monitoring',
@@ -1169,7 +865,7 @@ export const coursesData: Record<string, DetailedCourse> = {
           {
             title: 'AI-First SDLC & Acceleration Tools',
             topics: [
-              '6.1 AI-First SDLC: Prompt â†’ Generate â†’ Review â†’ Refine â†’ Ship workflow',
+              '6.1 AI-First SDLC: Prompt, generate, review, refine, and ship',
               '6.2 Claude Code: Agentic CLI tool for reading/writing files, terminal execution, and bug fixes',
               '6.3 Cursor: AI-native IDE with multi-file generation and codebase-aware editing',
               '6.4 GitHub Copilot: Autocomplete, inline chat, and real-time coding acceleration',
@@ -1216,7 +912,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             topics: [
               '8.1 Neural Networks Explained: Neurons, layers, weights, biases, activation functions',
               '8.2 How Networks Learn: Forward pass, loss functions, backpropagation, and gradient descent intuition',
-              '8.3 Key Architectures: CNNs for vision, RNNs for sequence data â€” what and when to use',
+              '8.3 Key Architectures: When to use CNNs for vision and RNNs for sequence data',
               '8.4 Transformer Architecture: Self-attention mechanism, encoders, decoders, and multi-head attention',
               '8.5 From Deep Learning to GenAI: Why transformers enabled modern Large Language Models',
             ],
@@ -1233,7 +929,7 @@ export const coursesData: Record<string, DetailedCourse> = {
               '9.1 GenAI Evolution: From predictive AI to content-generating foundation models',
               '9.2 Tokens & Tokenization: How LLMs process text, token limits, and direct impact on operating costs',
               '9.3 Customizing AI: Pre-training vs Fine-tuning vs RAG; Open-source vs Closed-source proprietary models',
-              '9.4 AI Application Lifecycle: Idea â†’ Rapid Prototype â†’ Evaluation â†’ Production Deployment â†’ Live Monitoring',
+              '9.4 AI Application Lifecycle: Move from idea to rapid prototyping, evaluation, production deployment, and live monitoring',
             ],
           },
         ],
@@ -1276,7 +972,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             title: 'RAG Pipeline & Retrieval Optimization',
             topics: [
               '12.1 RAG Foundations: Vector embeddings, vector databases, and semantic similarity search principles',
-              '12.2 Building a RAG Pipeline: Document chunking strategies, ingest â†’ embed â†’ store â†’ retrieve â†’ generate workflow',
+              '12.2 Building a RAG Pipeline: Chunk, ingest, embed, and store documents, then retrieve relevant content and generate responses',
               '12.3 Retrieval Strategies: Top-K, Maximal Marginal Relevance (MMR), cross-encoder re-ranking, and metadata pre-filtering',
               '12.4 Advanced RAG Patterns: Self-querying, Hypothetical Document Embeddings (HyDE), Corrective RAG, and RAPTOR hierarchical indexing',
               '12.5 RAG Evaluation: Measuring faithfulness, answer relevance, context recall, and automated benchmarking with RAGAS',
@@ -1292,7 +988,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             title: 'Agent Architectures & Multi-Agent Frameworks',
             topics: [
               '13.1 What is an Agent?: LLM core + Tool execution + Memory state + Autonomous decision loop (JSON schema tool calling)',
-              '13.2 Agentic Patterns: ReAct (Reason â†’ Act â†’ Observe â†’ Repeat), goal decomposition, reflection, and short/long-term memory',
+              '13.2 Agentic Patterns: ReAct (reason, act, observe, and repeat), goal decomposition, reflection, and short- and long-term memory',
               '13.3 Multi-Agent Systems: Supervisor-worker patterns, peer collaboration, LangChain, and LangGraph stateful graphs',
               '13.4 Agent Observability: Tracing execution steps, recording tool calls, tracking latency, and measuring token usage',
             ],
@@ -1327,7 +1023,7 @@ export const coursesData: Record<string, DetailedCourse> = {
           {
             title: 'Docker, Kubernetes & CI/CD',
             topics: [
-              '15.1 DevOps for FDEs: The build â†’ ship â†’ run loop and why operational reliability matters for client trust',
+              '15.1 DevOps for FDEs: Build, ship, and run services reliably to earn client trust',
               '15.2 Git in Depth: Advanced branching models, merge vs rebase, merge conflict resolution, CI integration',
               '15.3 Docker Fundamentals: Images, containers, multi-stage Dockerfiles, volumes, container networking',
               '15.4 Docker Compose: Orchestrating multi-container AI stacks (API backend + database + vector store + cache)',
@@ -1353,7 +1049,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             topics: [
               '16.1 Cloud-Native Principles: Designing for failure, horizontal scalability, automated infrastructure',
               '16.2 AWS Well-Architected Framework: 5 pillars every FDE must apply before touching enterprise cloud environments',
-              '16.3 AI Platform Deployment: Choosing where AI runs â€” EC2, Lambda, ECS, Amazon Bedrock, and SageMaker',
+              '16.3 AI Platform Deployment: Choose where AI runs across EC2, Lambda, ECS, Amazon Bedrock, and SageMaker',
               '16.4 Microservices & APIs: Decoupling AI solutions into independently scalable and deployable services',
               '16.5 Docker & Kubernetes for AI at Scale: Portable containerization and cluster orchestration for high-volume inference',
               '16.6 Serverless for AI: AWS Lambda for event-driven, cost-effective inference tasks',
@@ -1367,7 +1063,7 @@ export const coursesData: Record<string, DetailedCourse> = {
           {
             title: 'Lab: End-to-End Cloud AI Deployment',
             topics: [
-              '16.12 Lab: Deploy an AI inference service end-to-end: containerize â†’ provision cloud infra â†’ deploy CI/CD â†’ setup live monitoring',
+              '16.12 Lab: Containerize an AI inference service, provision cloud infrastructure, deploy with CI/CD, and set up live monitoring',
             ],
           },
         ],
@@ -1431,10 +1127,10 @@ export const coursesData: Record<string, DetailedCourse> = {
             topics: [
               '19.1 What is an FDE?: Operating at the high-leverage intersection of software engineering, consulting, and AI',
               '19.2 FDE vs SWE: Building custom client solutions tuned to real constraints vs building generic products in isolation',
-              '19.3 The FDE Mindset: Speed > Perfection Â· Empathy > Assumptions Â· Shipping working solutions live',
+              '19.3 The FDE Mindset: Move quickly, understand client needs, and ship working solutions to production',
               '19.4 The 20/30/50 Balance: 20% AI Expert, 30% Engineer, 50% Problem-Solver, Communicator & Shipper',
               '19.5 Core Skillset: Deep synthesis across AI, Data, Cloud, Software Engineering, and Business Consulting',
-              '19.6 The 7-Stage FDE Playbook: Discover â†’ Translate â†’ Design â†’ Prototype â†’ Deploy â†’ Operate â†’ Deliver',
+              '19.6 The 7-Stage FDE Playbook: Discover, translate, design, prototype, deploy, operate, and deliver',
             ],
           },
         ],
@@ -1472,7 +1168,7 @@ export const coursesData: Record<string, DetailedCourse> = {
             topics: [
               '21.1 Conducting Client Workshops: Facilitating alignment sessions, unlocking stakeholder buy-in, extracting requirements',
               '21.2 Bilingual Communication: Articulating the same technical architecture in business impact and engineering terms',
-              '21.3 Technical Storytelling: Structuring problem â†’ journey â†’ outcome narratives that compel leadership action',
+              '21.3 Technical Storytelling: Explain the problem, the steps taken, and the outcome so leaders can decide what to do next',
               '21.4 Solution Presentation & Demos: Running live, high-impact product demonstrations that prove immediate business value',
               '21.5 Managing Expectations: Gracefully handling scope creep, negotiating realistic timelines, and saying no diplomatically',
               '21.6 Managing Difficult Stakeholders: Handling skeptics, conflicting executive priorities, and organizational friction',
@@ -1511,58 +1207,6 @@ export const coursesData: Record<string, DetailedCourse> = {
               '22.13 LinkedIn & Personal Branding: Building industry presence, attracting enterprise clients, and positioning for top FDE roles',
               '22.14 End-to-End Enterprise Delivery Framework: Complete synthesis of the FDE methodology from first contact to delivery',
             ],
-          },
-        ],
-      },
-    ],
-    industryProjects: [
-      {
-        domain: 'AI Track (8 Real-World Enterprise Projects)',
-        projects: [
-          {
-            title: 'Project 1: Enterprise Knowledge Assistant (Healthcare / Banking)',
-            description: 'Solve support desk overload in hospitals and banks by building an enterprise assistant that answers accurately from private client documents with exact citations, "I don\'t know" safe fallbacks, and PII filtering. (FDE Playbook: Discovery & Tech Spec â†’ RAG Pipeline Ingestion & Vector Store â†’ Grounding & Guardrails â†’ Containerization & Chat UI â†’ RAGAS Accuracy Evaluation & Handover).',
-          },
-          {
-            title: 'Project 2: Document Processing & Automation Agent (Insurance / Operations)',
-            description: 'Automate manual invoice, claim, and contract data entry with an autonomous document extraction agent that extracts structured JSON, validates against strict schemas, and pushes records to client databases via tool calling with human-in-the-loop approvals. (FDE Playbook: Workflow Mapping â†’ JSON Extraction Agent â†’ Tool Calling & DB Integration â†’ Human-in-the-Loop Safeguards â†’ Cloud Deployment & Observability).',
-          },
-          {
-            title: 'Project 3: Customer Support Copilot (SaaS / Technology)',
-            description: 'Relieve overwhelmed support agents by developing a real-time copilot that ingests product documentation, past tickets, and macros to draft context-aware ticket responses with agent review before sending. (FDE Playbook: Support Shadowing & Scoping â†’ Searchable Knowledge Layer â†’ React Copilot UI Dashboard â†’ FastAPI Streaming Backend â†’ Cloud CI/CD Live Pilot).',
-          },
-          {
-            title: 'Project 4: Sales & Operations Analytics Dashboard (General Business / Sales)',
-            description: 'Empower executive leadership to query live business data in plain English through an automated data pipeline and natural-language-to-SQL analytics dashboard with drill-down charting. (FDE Playbook: Decision Mapping â†’ Warehouse ETL/ELT Pipeline â†’ NL-to-SQL API Layer â†’ React Conversational Chart UI â†’ Monitored Cloud Deployment & Handover).',
-          },
-          {
-            title: 'Project 5: Multi-Agent Workflow Automation Platform (Logistics / Insurance)',
-            description: 'Replace fragmented multi-tool business workflows with a collaborative multi-agent system orchestrating intake, validation, intelligent routing, and approvals with fallback resilience. (FDE Playbook: Process Decomposition â†’ Supervisor-Worker Architecture â†’ API & DB Integrations â†’ Production Guardrails & Fallback Logic â†’ Monitored Enterprise Rollout).',
-          },
-          {
-            title: 'Project 6: AI Legal Contract Analyzer & Negotiation Assistant (Legal)',
-            description: 'Accelerate contract reviews for legal teams by building an AI system that flags high-risk clauses against firm playbooks, suggests redlines, and enforces human-in-the-loop sign-off with source clause citations. (FDE Playbook: Risk Definition with Lawyers â†’ Legal Retrieval Playbook â†’ Multi-Step Reasoning Pipeline â†’ Redline Review Guardrails â†’ Secure Internal Handover).',
-          },
-          {
-            title: 'Project 7: Autonomous Financial Research & Investment Analyst Agent (Finance / Investment)',
-            description: 'Automate intensive investment research through a multi-agent system synthesizing financial statements, news feeds, competitor metrics, and fact-checking into structured investment memos without hallucinated numbers. (FDE Playbook: Analyst Methodology Scoping â†’ Multi-Agent Research System â†’ Financial Data APIs & Web Tools â†’ Cross-Checking & Hallucination Prevention â†’ On-Demand Tool Delivery).',
-          },
-          {
-            title: 'Project 8: Multimodal Medical Diagnostic Assistant (Healthcare)',
-            description: 'Support clinicians with a safe second-opinion assistant combining vision models and clinical text LLMs to evaluate radiology images alongside patient history under HIPAA-aligned audit controls. (FDE Playbook: Clinician Scope Definition â†’ Multimodal Image-Text Pipeline â†’ Vision + LLM Synthesis â†’ Clinician Sign-Off & HIPAA Logging â†’ Clinical Evaluation & Validation).',
-          },
-        ],
-      },
-      {
-        domain: 'ML Track (2 Real-World Enterprise Projects)',
-        projects: [
-          {
-            title: 'Project 9: Real-Time Fraud Detection System (Banking / Fintech)',
-            description: 'Protect financial institutions from payment fraud with a high-throughput, millisecond-latency streaming pipeline and gradient-boosted classification model equipped with compliance explainability. (FDE Playbook: Rule Blind-Spot Analysis â†’ Real-Time Streaming Feature Pipeline â†’ Imbalanced XGBoost Model Training â†’ Millisecond API & Explainability â†’ Drift Monitoring & Audit Trail).',
-          },
-          {
-            title: 'Project 10: Predictive Maintenance for Industrial Equipment (Manufacturing)',
-            description: 'Prevent costly manufacturing factory downtime by ingesting streaming IoT sensor telemetry (vibration, temperature, pressure) and training time-series models forecasting remaining useful life (RUL). (FDE Playbook: Failure Definition Modeling â†’ Sensor Telemetry Ingestion Pipeline â†’ Time-Series RUL Forecasting Model â†’ React Machine Health Dashboard â†’ Factory Floor Rollout & Drift Tracking).',
           },
         ],
       },

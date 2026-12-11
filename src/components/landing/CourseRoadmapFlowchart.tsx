@@ -1,5 +1,8 @@
+import { DottedArrowDown } from '../DottedArrowDown';
+import '../HomeLearningRoadmap.css';
 import { fdeLanding } from '../../data/fdeLanding';
 import { apidaPhases } from '../../data/apidaPhases';
+import { getCourseRoadmapDetails } from '../../data/courseRoadmapDetails';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { RoadmapNodeIcon, type RoadmapGlyphType } from './RoadmapNodeIcons';
 import './CourseRoadmapFlowchart.css';
@@ -126,20 +129,20 @@ const APIDS_CONFIG: CourseRoadmapConfig = {
     { d: 'M1102 966L1238 966', color: '#c2410c', label: 'ready for work', labelX: 1170, labelY: 952, labelAnchor: 'middle' },
   ],
   nodes: [
-    { index: 1, badge: '01', x: 190, y: 156, palette: 'blue', glyph: 'excel', titleLines: ['Excel + AI'], subtitle: 'data + AI automation', phaseLabel: 'Phase 1 · Data Foundations', fullTitle: 'Excel + AI', description: 'Data management, analysis, visualization, statistical analysis and AI-powered automation.' },
-    { index: 2, badge: '02', x: 470, y: 156, palette: 'blue', glyph: 'sql', titleLines: ['SQL'], subtitle: 'query + transform', phaseLabel: 'Phase 1 · Data Foundations', fullTitle: 'SQL Programming', description: 'Database management, data extraction, transformation, analysis and reporting.' },
-    { index: 3, badge: '03', x: 750, y: 156, palette: 'blue', glyph: 'bi', titleLines: ['Power BI'], subtitle: 'dashboards + BI', phaseLabel: 'Phase 2 · Business Intelligence & Visualization', fullTitle: 'Power BI', description: 'Advanced data visualization, data modelling, interactive dashboards and business intelligence.' },
-    { index: 4, badge: '04', x: 1030, y: 156, palette: 'blue', glyph: 'sas', titleLines: ['SAS'], subtitle: 'stats + automation', phaseLabel: 'Phase 1 · Data Foundations', fullTitle: 'SAS Programming', description: 'Base to advanced data management, statistical programming and process automation.' },
-    { index: 5, badge: '05', x: 1310, y: 156, palette: 'blue', glyph: 'python', titleLines: ['Python'], subtitle: 'EDA + DSA', phaseLabel: 'Phase 1 · Data Foundations', fullTitle: 'Python Programming', description: 'Data management, exploratory data analysis, statistical analysis, data structures and algorithms (DSA).' },
-    { index: 6, badge: '06', x: 1310, y: 556, palette: 'violet', glyph: 'ml', titleLines: ['Machine Learning'], subtitle: 'predict + forecast', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Python — Machine Learning (ML)', description: 'Build predictive models, forecast business outcomes, identify risks and recommend strategic actions.' },
-    { index: 7, badge: '07', x: 1030, y: 556, palette: 'violet', glyph: 'dl', titleLines: ['Deep Learning'], subtitle: 'neural networks', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Python — Deep Learning (DL)', description: 'Build neural networks for complex pattern recognition, image processing and advanced predictions.' },
-    { index: 8, badge: '08', x: 750, y: 556, palette: 'violet', glyph: 'nlp', titleLines: ['NLP'], subtitle: 'text + sentiment', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Natural Language Processing (NLP)', description: 'Process unstructured text, perform sentiment analysis, extract information and understand human language.' },
-    { index: 9, badge: '09', x: 470, y: 556, palette: 'violet', glyph: 'llm', titleLines: ['LLM'], subtitle: 'GenAI, RAG, fine-tuning', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Large Language Models (LLM)', description: 'Develop Generative AI applications using prompt engineering, embeddings, RAG and model fine-tuning.' },
-    { index: 10, badge: '10', x: 190, y: 556, palette: 'violet', glyph: 'agent', titleLines: ['Agentic AI'], subtitle: 'agents + workflows', phaseLabel: 'Phase 3 · ML & AI', fullTitle: 'Agentic AI', description: 'Build intelligent AI agents capable of reasoning, planning, using tools and executing multi-step business workflows.' },
-    { index: 11, badge: '11', x: 190, y: 956, palette: 'teal', glyph: 'mlops', titleLines: ['MLOps'], subtitle: 'deploy + monitor models', phaseLabel: 'Phase 4 · Deployment & Data Eng', fullTitle: 'MLOps — Machine Learning Operations', description: 'Deploy, version, monitor, maintain and automate machine learning models in production environments.' },
-    { index: 12, badge: '12', x: 470, y: 956, palette: 'teal', glyph: 'llmops', titleLines: ['LLMOps'], subtitle: 'deploy + secure LLM apps', phaseLabel: 'Phase 4 · Deployment & Data Eng', fullTitle: 'LLMOps — Large Language Model Operations', description: 'Deploy, evaluate, monitor, secure and optimize enterprise Generative AI and LLM applications.' },
-    { index: 13, badge: '13', x: 750, y: 956, palette: 'teal', glyph: 'dataeng', titleLines: ['Data Engineering', '& AI'], subtitle: 'pipelines + cloud', phaseLabel: 'Phase 4 · Deployment & Data Eng', fullTitle: 'Data Engineering & AI', description: 'Build scalable data pipelines, ETL/ELT workflows, cloud data platforms, AI-ready infrastructure and automated data processing systems.' },
-    { index: 14, badge: '14', x: 1030, y: 956, palette: 'orange', glyph: 'consult', titleLines: ['Business Consulting', '& AI Strategy'], subtitle: 'ROI + strategy', phaseLabel: 'Phase 5 · Business Consulting', fullTitle: 'Business Consulting & AI Strategy', description: 'Understand business problems, gather client requirements, design data-driven solutions, evaluate ROI, present strategic recommendations and drive enterprise AI transformation.' },
+    { index: 1, badge: '01', x: 190, y: 156, palette: 'blue', glyph: 'excel', titleLines: ['Excel + AI'], subtitle: 'data + AI automation', phaseLabel: 'Phase 1 · Data Foundations & Analytics', fullTitle: 'Excel + AI', description: 'Data management, analysis, visualization, statistical analysis and AI-powered automation.' },
+    { index: 2, badge: '02', x: 470, y: 156, palette: 'blue', glyph: 'sql', titleLines: ['SQL'], subtitle: 'query + transform', phaseLabel: 'Phase 1 · Data Foundations & Analytics', fullTitle: 'SQL Programming', description: 'Database management, data extraction, transformation, analysis and reporting.' },
+    { index: 3, badge: '03', x: 750, y: 156, palette: 'blue', glyph: 'bi', titleLines: ['Power BI'], subtitle: 'dashboards + BI', phaseLabel: 'Phase 1 · Data Foundations & Analytics', fullTitle: 'Power BI', description: 'Advanced data visualization, data modelling, interactive dashboards and business intelligence.' },
+    { index: 4, badge: '04', x: 1030, y: 156, palette: 'blue', glyph: 'sas', titleLines: ['SAS'], subtitle: 'stats + automation', phaseLabel: 'Phase 1 · Data Foundations & Analytics', fullTitle: 'SAS Programming', description: 'Base to advanced data management, statistical programming and process automation.' },
+    { index: 5, badge: '05', x: 1310, y: 156, palette: 'blue', glyph: 'python', titleLines: ['Python'], subtitle: 'EDA + DSA', phaseLabel: 'Phase 1 · Data Foundations & Analytics', fullTitle: 'Python Programming', description: 'Data management, exploratory data analysis, statistical analysis, data structures and algorithms (DSA).' },
+    { index: 6, badge: '06', x: 1310, y: 556, palette: 'violet', glyph: 'ml', titleLines: ['Machine Learning'], subtitle: 'predict + forecast', phaseLabel: 'Phase 2 · Machine Learning & Artificial Intelligence', fullTitle: 'Python — Machine Learning (ML)', description: 'Build predictive models, forecast business outcomes, identify risks and recommend strategic actions.' },
+    { index: 7, badge: '07', x: 1030, y: 556, palette: 'violet', glyph: 'dl', titleLines: ['Deep Learning'], subtitle: 'neural networks', phaseLabel: 'Phase 2 · Machine Learning & Artificial Intelligence', fullTitle: 'Python — Deep Learning (DL)', description: 'Build neural networks for complex pattern recognition, image processing and advanced predictions.' },
+    { index: 8, badge: '08', x: 750, y: 556, palette: 'violet', glyph: 'nlp', titleLines: ['NLP'], subtitle: 'text + sentiment', phaseLabel: 'Phase 2 · Machine Learning & Artificial Intelligence', fullTitle: 'Natural Language Processing (NLP)', description: 'Process unstructured text, perform sentiment analysis, extract information and understand human language.' },
+    { index: 9, badge: '09', x: 470, y: 556, palette: 'violet', glyph: 'llm', titleLines: ['LLM'], subtitle: 'GenAI, RAG, fine-tuning', phaseLabel: 'Phase 2 · Machine Learning & Artificial Intelligence', fullTitle: 'Large Language Models (LLM)', description: 'Develop Generative AI applications using prompt engineering, embeddings, RAG and model fine-tuning.' },
+    { index: 10, badge: '10', x: 190, y: 556, palette: 'violet', glyph: 'agent', titleLines: ['Agentic AI'], subtitle: 'agents + workflows', phaseLabel: 'Phase 2 · Machine Learning & Artificial Intelligence', fullTitle: 'Agentic AI', description: 'Build intelligent AI agents capable of reasoning, planning, using tools and executing multi-step business workflows.' },
+    { index: 11, badge: '11', x: 190, y: 956, palette: 'teal', glyph: 'mlops', titleLines: ['MLOps'], subtitle: 'deploy + monitor models', phaseLabel: 'Phase 3 · Deployment & Data Engineering', fullTitle: 'MLOps — Machine Learning Operations', description: 'Deploy, version, monitor, maintain and automate machine learning models in production environments.' },
+    { index: 12, badge: '12', x: 470, y: 956, palette: 'teal', glyph: 'llmops', titleLines: ['LLMOps'], subtitle: 'deploy + secure LLM apps', phaseLabel: 'Phase 3 · Deployment & Data Engineering', fullTitle: 'LLMOps — Large Language Model Operations', description: 'Deploy, evaluate, monitor, secure and optimize enterprise Generative AI and LLM applications.' },
+    { index: 13, badge: '13', x: 750, y: 956, palette: 'teal', glyph: 'dataeng', titleLines: ['Data Engineering', '& AI'], subtitle: 'pipelines + cloud', phaseLabel: 'Phase 3 · Deployment & Data Engineering', fullTitle: 'Data Engineering & AI', description: 'Build scalable data pipelines, ETL/ELT workflows, cloud data platforms, AI-ready infrastructure and automated data processing systems.' },
+    { index: 14, badge: '14', x: 1030, y: 956, palette: 'orange', glyph: 'consult', titleLines: ['Business Consulting', '& AI Strategy'], subtitle: 'ROI + strategy', phaseLabel: 'Phase 4 · Consulting & Industry Impact', fullTitle: 'Business Consulting & AI Strategy', description: 'Understand business problems, gather client requirements, design data-driven solutions, evaluate ROI, present strategic recommendations and drive enterprise AI transformation.' },
     { index: 15, x: 1310, y: 956, palette: 'gold', glyph: 'star', titleLines: ['Industry-Ready', 'Professional'], subtitle: 'Manage to Consult' },
   ],
   callouts: [
@@ -602,18 +605,32 @@ export const CourseRoadmapFlowchart: React.FC<CourseRoadmapFlowchartProps> = ({
           <div className="phase-flow-mobile">
             {phases.map((phase, index) => (
               <details key={phase.title} style={{ '--phase-color': phase.color } as React.CSSProperties}>
-                <summary><span>Phase {index + 1}</span>{phase.title}</summary>
-                <ol start={Number(phase.modules[0])}>
-                  {moduleNodes.filter(node => phase.modules.includes(node.badge!)).map(node => (
-                    <li key={node.index}>
-                      <svg viewBox="-70 -55 140 110" width="74" height="58" aria-hidden="true">
-                        <RoadmapNodeIcon glyph={node.glyph} />
-                      </svg>
-                      <strong>{node.titleLines.join(' ')}</strong>
-                      <small>{node.subtitle}</small>
-                    </li>
-                  ))}
-                </ol>
+                <summary>
+                  <span>Phase {index + 1}</span>
+                  <strong>{phase.title}</strong>
+                </summary>
+                <div className="hlr-mobile-flow">
+                  <div className="hlr-mobile-steps" role="list">
+                    {moduleNodes.filter(node => phase.modules.includes(node.badge!)).map((node, stepIndex) => (
+                      <React.Fragment key={node.index}>
+                        {stepIndex > 0 && <DottedArrowDown />}
+                        <div className="hlr-step" role="listitem" style={{ '--step-index': stepIndex } as React.CSSProperties}>
+                          <div className="hlr-step-badge-row">
+                            <span className="hlr-step-badge">{node.badge}</span>
+                          </div>
+                          <div className="hlr-step-logo-box">
+                            <svg viewBox={node.glyph === 'sql' ? '-52 -47 140 110' : '-70 -55 140 110'}
+                              width="100" height="78" aria-hidden="true">
+                              <RoadmapNodeIcon glyph={node.glyph} />
+                            </svg>
+                          </div>
+                          <h3 className="hlr-step-title">{node.titleLines.join(' ')}</h3>
+                          <p className="hlr-step-subtitle">{node.subtitle}</p>
+                        </div>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
               </details>
             ))}
             <p>{config.nodes[config.nodes.length - 1].titleLines.join(' ')}</p>
@@ -729,7 +746,7 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
       eyebrow: 'Learning Roadmap',
       heading: 'Data Science and AI Deployment Curriculum',
       description:
-        'From Data Foundations to Enterprise AI Deployment and Business Consulting. The APIDS curriculum includes 14 modules across five phases.',
+        'From Data Foundations to Enterprise AI Deployment and Business Consulting. The APIDS curriculum includes 14 modules across four phases.',
     },
     apida: {
       eyebrow: 'Learning Roadmap',
@@ -838,8 +855,39 @@ export const CoursePhaseRoadmap: React.FC<CoursePhaseRoadmapProps> = ({
                   >
                     {phase.skills.map((skill) => (
                       <li key={skill.title} className="dv-phase-skill-item">
-                        <h4>{skill.title}</h4>
-                        <p>{skill.description}</p>
+                        {variant === 'course' ? (
+                          <details className="dv-phase-skill-details">
+                            <summary>
+                              <span className="dv-phase-skill-title">{skill.title}</span>
+                              <span className="dv-phase-skill-description">{skill.description}</span>
+                              <span className="dv-phase-chevron dv-phase-skill-chevron" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                  <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                              </span>
+                            </summary>
+                            <div className="dv-phase-syllabus">
+                              {getCourseRoadmapDetails(course, skill.title).map(section => (
+                                <div key={section.title}>
+                                  {section.title !== skill.title && <h4>{section.title}</h4>}
+                                  <h5>Topics covered</h5>
+                                  <ul className="dv-phase-topic-list">{section.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+                                  {!!section.applications?.length && (
+                                    <div className="dv-phase-applications">
+                                      <h5>Applications</h5>
+                                      <ul>{section.applications.map(application => <li key={application}>{application}</li>)}</ul>
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </details>
+                        ) : (
+                          <>
+                            <h4>{skill.title}</h4>
+                            <p>{skill.description}</p>
+                          </>
+                        )}
                       </li>
                     ))}
                   </ul>
