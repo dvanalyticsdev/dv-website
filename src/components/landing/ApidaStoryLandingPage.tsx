@@ -14,6 +14,7 @@ import { IndustryProjectPortfolio } from '../IndustryProjectLibrary';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { HeroAudience } from '../HeroAudience';
 import { ScrollContactBanner } from '../ScrollContactBanner';
+import { BatchDateTicker } from './BatchDateTicker';
 import { CourseBatchRegistration } from './CourseBatchRegistration';
 import { LearningPathExplorer } from '../LearningPathExplorer';
 import { SampleVideoSection } from '../SampleVideoSection';
@@ -607,7 +608,7 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0);
 
-      const anchors = ['about', 'curriculum', 'projects', 'success', 'faqs'];
+      const anchors = ['about', 'why-dv-analytics', 'curriculum', 'projects', 'success', 'faqs'];
       for (let i = anchors.length - 1; i >= 0; i--) {
         const el = document.getElementById(anchors[i]);
         if (el && el.getBoundingClientRect().top <= 160) {
@@ -859,6 +860,7 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
             {[
               { id: 'about', label: 'Overview' },
               { id: 'curriculum', label: 'Curriculum' },
+              { id: 'why-dv-analytics', label: 'Why Dv?' },
               { id: 'projects', label: 'Projects' },
               { id: 'success', label: 'Placements' },
               { id: 'faqs', label: 'FAQs' },
@@ -914,11 +916,14 @@ export const ApidaStoryLandingPage: React.FC<ApidaStoryLandingPageProps> = ({
           />
         </div>
 
+        <BatchDateTicker />
+
         {mobileMenuOpen && (
           <div className="af-mobile-menu">
             {[
               { id: 'about', label: 'Overview' },
               { id: 'curriculum', label: 'Curriculum' },
+              { id: 'why-dv-analytics', label: 'Why Dv?' },
               { id: 'projects', label: 'Projects' },
               { id: 'success', label: 'Placements' },
               { id: 'faqs', label: 'FAQs' },

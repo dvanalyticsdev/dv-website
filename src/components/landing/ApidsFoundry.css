@@ -209,7 +209,7 @@
 
 .af-nav-pill {
   pointer-events: auto;
-  max-width: var(--af-container);
+  max-width: 1340px;
   margin-inline: auto;
   height: 62px;
   padding: 0 12px 0 18px;
@@ -225,6 +225,10 @@
   gap: 18px;
   position: relative;
   overflow: hidden;
+}
+
+@media (min-width: 1121px) {
+  .af-nav-shell { padding-inline: clamp(20px, 2vw, 32px); }
 }
 
 .af-nav-progress {
@@ -354,7 +358,7 @@
 }
 
 .af-hero {
-  padding-top: clamp(104px, 11vw, 130px);
+  padding-top: calc(clamp(104px, 11vw, 130px) + 32px);
   padding-bottom: clamp(52px, 6.5vw, 84px);
   border-bottom: 1px solid var(--af-line);
   overflow: hidden;
@@ -783,21 +787,21 @@
   background: var(--af-paper);
   padding-block: clamp(54px, 6vw, 84px);
   border-bottom: 1px solid var(--af-line);
-  scroll-margin-top: 86px;
+  scroll-margin-top: 118px;
 }
 
 .af-sec-white {
   background: #ffffff;
   padding-block: clamp(54px, 6vw, 84px);
   border-bottom: 1px solid var(--af-line);
-  scroll-margin-top: 86px;
+  scroll-margin-top: 118px;
 }
 
 .af-sec-obsidian {
   background: var(--af-mist);
   padding-block: clamp(54px, 6vw, 84px);
   border-bottom: 1px solid var(--af-line);
-  scroll-margin-top: 86px;
+  scroll-margin-top: 118px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1479,7 +1483,7 @@
   background: #ffffff;
   padding-block: clamp(48px, 5.5vw, 76px);
   border-bottom: 1px solid var(--af-line);
-  scroll-margin-top: 86px;
+  scroll-margin-top: 118px;
 }
 
 .af-roadmap-plate .dv-roadmap-section {

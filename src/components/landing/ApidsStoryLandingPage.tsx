@@ -14,6 +14,7 @@ import { IndustryProjectPortfolio } from '../IndustryProjectLibrary';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { HeroAudience } from '../HeroAudience';
 import { ScrollContactBanner } from '../ScrollContactBanner';
+import { BatchDateTicker } from './BatchDateTicker';
 import { CourseBatchRegistration } from './CourseBatchRegistration';
 import { LearningPathExplorer } from '../LearningPathExplorer';
 import { SampleVideoSection } from '../SampleVideoSection';
@@ -143,6 +144,7 @@ const PHONE_HREF = 'tel:+918095881188';
 const NAV_ITEMS = [
   { id: 'about', label: 'Overview' },
   { id: 'curriculum', label: 'Curriculum' },
+  { id: 'why-dv-analytics', label: 'Why Dv?' },
   { id: 'projects', label: 'Projects' },
   { id: 'success', label: 'Placements' },
   { id: 'faqs', label: 'FAQs' },
@@ -796,10 +798,11 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
       setScrollProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
 
       const offset = 150;
-      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(NAV_ITEMS[i].id);
+      const anchors = ['about', 'why-dv-analytics', 'curriculum', 'projects', 'success', 'faqs'];
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const el = document.getElementById(anchors[i]);
         if (el && el.getBoundingClientRect().top <= offset) {
-          setActiveNav(NAV_ITEMS[i].id);
+          setActiveNav(anchors[i]);
           break;
         }
       }
@@ -1124,6 +1127,8 @@ export const ApidsStoryLandingPage: React.FC<ApidsStoryLandingPageProps> = ({
             aria-hidden="true"
           />
         </div>
+
+        <BatchDateTicker />
 
         {mobileMenuOpen && (
           <div className="af-mobile-menu">
